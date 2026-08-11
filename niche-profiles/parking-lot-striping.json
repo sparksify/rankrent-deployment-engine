@@ -1,0 +1,22 @@
+{
+  "id": "parking-lot-striping",
+  "heroValueProp": "Faded or non-compliant parking lot lines? We stripe, re-stripe, and mark lots across {area}.",
+  "ctaHeadline": "Get your lot striped right",
+  "serviceBlurb": "{service} for retail, HOA, and commercial lots.",
+  "problemContext": "{service} keeps a lot safe, organized, and compliant — worn or missing lines cause confusion and code issues.",
+  "localContext": "Heavy traffic and {region} sun wear striping over time, so periodic re-striping keeps {city} lots sharp and compliant.",
+  "process": [
+    { "title": "Assess", "body": "We measure the lot and review layout, stall counts, and accessibility needs." },
+    { "title": "Layout", "body": "We mark out stalls, aisles, and markings to spec before painting." },
+    { "title": "Stripe", "body": "Durable traffic paint is applied for crisp, long-lasting lines." },
+    { "title": "Inspect", "body": "We walk the finished lot to confirm spacing and compliance." }
+  ],
+  "faqs": [
+    { "q": "How long does parking lot striping take?", "a": "Most standard lots are completed in a day, and lines are ready to use once the paint cures." },
+    { "q": "How often should a parking lot be re-striped?", "a": "Many lots are re-striped every one to two years depending on traffic and weather." },
+    { "q": "Do you handle ADA-compliant stalls?", "a": "Yes — we lay out accessible stalls and access aisles to current standards." },
+    { "q": "Can you stripe over faded existing lines?", "a": "In most cases we can re-stripe directly; heavily worn lots may need a fresh layout." },
+    { "q": "Do you serve my area?", "a": "We cover {area}. Contact us to confirm your location." }
+  ],
+  "heroMotif": "striping"
+}

@@ -6,6 +6,7 @@ import { ClaimsGate, loadEvidenceStore } from "./claims.js";
 import { faqItemsFor, generateBlocks } from "./content.js";
 import { buildJsonLd } from "./schema.js";
 import { buildSeo, canonicalUrl } from "./seo.js";
+import { resolveNicheProfile } from "../niche/registry.js";
 import { titleCase } from "../util/text.js";
 
 export interface BuildModelOptions {
@@ -46,6 +47,9 @@ export function buildSiteModel(
 ): SiteModel {
   const origin = (opts.origin ?? `https://${bp.brand.domain}`).replace(/\/+$/, "");
   const claims = new ClaimsGate(loadEvidenceStore(asset));
+  // Resolve the niche profile (data-driven copy/art). Falls back to a credible
+  // generic default for any niche without a specific profile.
+  const profile = resolveNicheProfile(bp.business.niche);
 
   const toLink = (edge: LinkEdge): ResolvedLink | null => {
     const href = slugOf(bp.pages, edge.to);
@@ -75,9 +79,9 @@ export function buildSiteModel(
       .map((l) => ({ href: l.href, anchor: l.anchor }));
 
     const breadcrumbs = breadcrumbsFor(bp, page);
-    const blocks = generateBlocks({ bp, page, claims, recipe: bp.generator.recipe, contextualLinks });
-    const seo = buildSeo(bp, page, origin);
-    const faqItems = page.type === "faq" ? faqItemsFor(bp) : null;
+    const blocks = generateBlocks({ bp, page, claims, profile, recipe: bp.generator.recipe, contextualLinks });
+    const seo = buildSeo(bp, page, origin, profile);
+    const faqItems = page.type === "faq" ? faqItemsFor(bp, profile) : null;
     const jsonLd = buildJsonLd(bp, page, origin, breadcrumbs, claims, faqItems);
 
     return {
@@ -112,6 +116,7 @@ export function buildSiteModel(
       phoneToken: bp.conversion.phoneCtaToken,
       leadGatewayToken: bp.conversion.leadGatewayToken,
       serviceAreaLabel: bp.business.serviceAreaLabel,
+      heroMotif: profile.heroMotif,
       locale: "en-US",
     },
     nav,

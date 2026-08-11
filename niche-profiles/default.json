@@ -1,0 +1,21 @@
+{
+  "id": "default",
+  "heroValueProp": "Reliable {niche} for homes and businesses across {area}.",
+  "ctaHeadline": "Get a fast, free quote",
+  "serviceBlurb": "{service} for properties across {area}.",
+  "problemContext": "{service} done right the first time, with a clear scope and no surprises.",
+  "localContext": "Every {nicheLower} job is tailored to local conditions in {city}, {region}.",
+  "process": [
+    { "title": "Free assessment", "body": "We review the job on site and confirm what's needed." },
+    { "title": "Written quote", "body": "You get a clear scope and price before any work begins." },
+    { "title": "Scheduled service", "body": "We complete the work at a time that suits you." },
+    { "title": "Final walkthrough", "body": "We confirm you're happy before we call it done." }
+  ],
+  "faqs": [
+    { "q": "How long does the work take?", "a": "Most jobs are completed quickly; we'll give you a timeline with your quote." },
+    { "q": "How much does it cost?", "a": "Pricing depends on the scope. We provide a free, no-obligation quote." },
+    { "q": "Do you serve my area?", "a": "We cover {area}. Contact us to confirm your location." },
+    { "q": "How do I get started?", "a": "Call us or request a quote and we'll take it from there." }
+  ],
+  "heroMotif": "generic"
+}

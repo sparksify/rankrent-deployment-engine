@@ -1,0 +1,22 @@
+{
+  "id": "concrete-leveling",
+  "heroValueProp": "Sunken or uneven concrete? We lift and re-level slabs across {area}.",
+  "ctaHeadline": "Get your uneven concrete fixed",
+  "serviceBlurb": "{service} for residential and commercial slabs.",
+  "problemContext": "{service} restores a sunken or uneven slab to its intended position without full replacement.",
+  "localContext": "In {city}, expansive soils and freeze-thaw cycles are common reasons slabs settle unevenly over time.",
+  "process": [
+    { "title": "Assess", "body": "We inspect the slab and the soil conditions underneath it." },
+    { "title": "Inject", "body": "Material is pumped beneath the slab through small ports to fill voids." },
+    { "title": "Lift", "body": "The slab is raised back to level as the voids fill." },
+    { "title": "Finish", "body": "Ports are patched and the area is cleaned up." }
+  ],
+  "faqs": [
+    { "q": "How long does concrete leveling take?", "a": "Most residential jobs are completed in a few hours and the surface is usable soon after." },
+    { "q": "Is leveling cheaper than replacing the concrete?", "a": "It is typically less costly and less disruptive than tear-out and replacement when the slab is sound." },
+    { "q": "Why did my concrete sink in the first place?", "a": "Common causes include soil settlement, poor drainage, and freeze-thaw cycles seen around {city}." },
+    { "q": "How long does the repair last?", "a": "When the underlying cause is addressed, a properly leveled slab can stay stable for years." },
+    { "q": "Do you serve my area?", "a": "We cover {area}. Contact us to confirm your address." }
+  ],
+  "heroMotif": "slab"
+}

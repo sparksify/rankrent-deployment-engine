@@ -56,6 +56,7 @@ niches and geographies — the fixture is data, not a special case.
 - [Architecture](docs/architecture.md)
 - [ApprovedAsset.v1 contract](docs/approved-asset-contract.md)
 - [Site Blueprint](docs/site-blueprint.md)
+- [Niche profiles (multi-niche genericness)](docs/niche-profiles.md)
 - [Component & page-type model](docs/components-and-page-types.md)
 - [Provenance & claims integrity](docs/provenance-and-claims.md)
 - [QA gates](docs/qa-gates.md)

@@ -1,20 +1,37 @@
 ---
-// Illustrative line icon chosen deterministically from the service name.
-// Decorative (aria-hidden) — the visible service label conveys meaning.
+// Illustrative line icon chosen deterministically from the service name via
+// keyword matching across niches. Decorative (aria-hidden) — the visible
+// service label conveys meaning. The DEFAULT is niche-neutral (a check badge),
+// so an unmatched service in ANY niche gets a sensible icon rather than a
+// concrete-specific fallback.
 const { name = "" } = Astro.props;
 const n = name.toLowerCase();
 
-function pick(key: string): string {
-  if (key.includes("foam") || key.includes("polyurethane") || key.includes("injection"))
+function pick(k: string): string {
+  // --- Pavement / striping niche ---
+  if (k.includes("ada") || k.includes("handicap") || k.includes("accessible"))
+    return '<circle cx="12" cy="5.5" r="1.9"/><path d="M10.3 8.2c0 6 5 8 9 8"/><circle cx="10.5" cy="15.5" r="4.2"/>';
+  if (k.includes("stripe") || k.includes("striping") || k.includes("line"))
+    return '<path d="M6 4v16M12 4v16M18 4v16"/><path d="M4 12h16"/>';
+  if (k.includes("marking") || k.includes("pavement") || k.includes("stencil"))
+    return '<path d="M12 3v18"/><path d="M8 8l4-5 4 5"/><path d="M5 20h14"/>';
+  if (k.includes("sealcoat") || k.includes("seal") || k.includes("coat"))
+    return '<rect x="4" y="4" width="10" height="5" rx="1"/><path d="M14 6.5h3v4h-6v9"/><path d="M9 19h4"/>';
+  if (k.includes("fire lane") || k.includes("curb") || k.includes("paint"))
+    return '<path d="M5 20h14"/><path d="M7 20v-4h10v4"/><path d="M9 13l3-9 3 9"/>';
+  // --- Concrete-leveling niche ---
+  if (k.includes("foam") || k.includes("polyurethane") || k.includes("injection"))
     return '<path d="M12 3v5"/><path d="M9 8h6l-1 4H10z"/><path d="M12 12v4"/><circle cx="12" cy="19" r="2.4"/>';
-  if (key.includes("mud") || key.includes("slab jack") || key.includes("mudjack"))
+  if (k.includes("mud") || k.includes("mudjack") || k.includes("slab jack"))
     return '<path d="M4 17h16"/><path d="M7 17V9h6l4 4v4"/><circle cx="9" cy="20" r="1.6"/><circle cx="16" cy="20" r="1.6"/>';
-  if (key.includes("driveway"))
+  if (k.includes("leveling") || k.includes("concrete"))
+    return '<path d="M3 14h18v3H3z"/><path d="M8 15.5h8"/><path d="M6 14V9m12 5V9M6 9h12"/>';
+  if (k.includes("driveway"))
     return '<path d="M9 4h6l3 16H6z"/><path d="M11 8h2M10.5 12h3M10 16h4"/>';
-  if (key.includes("garage"))
+  if (k.includes("garage"))
     return '<path d="M4 20V9l8-4 8 4v11"/><path d="M7 20v-7h10v7"/><path d="M7 16h10"/>';
-  // default: concrete leveling — slab + level bubble
-  return '<path d="M3 14h18v3H3z"/><path d="M8 15.5h8"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><path d="M6 14V9m12 5V9M6 9h12"/>';
+  // --- Niche-neutral default ---
+  return '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 5-5"/>';
 }
 const d = pick(n);
 ---

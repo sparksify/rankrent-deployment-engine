@@ -1,25 +1,29 @@
 import type { Blueprint, PagePlan } from "../types/blueprint.js";
 import type { Block } from "../types/site-model.js";
 import type { ClaimsGate } from "./claims.js";
+import type { NicheProfile } from "../niche/types.js";
+import { fill } from "../niche/registry.js";
 import { titleCase } from "../util/text.js";
 
 /**
  * Deterministic content generation. Produces the ordered body blocks for a
- * page. All copy here is generic/service/educational — it never asserts a
- * business-specific trust claim. The ClaimsGate decides whether any
- * evidence-backed trust block may render; with no evidence we emit a
- * "commitment" block that makes only generatable statements.
+ * page.
  *
- * Copy is intentionally template-driven and varies by page type and recipe so
- * that different sites do not share identical DOM or wording.
+ * Niche-varying copy (value props, process steps, FAQs, context sentences)
+ * comes from the resolved NicheProfile — NOT hardcoded here — so the same code
+ * generates a concrete-leveling site, a parking-lot-striping site, or any other
+ * niche without a code change. All copy is generic/service/educational; it
+ * never asserts a business-specific trust claim. The ClaimsGate still decides
+ * whether any evidence-backed trust block may render.
  */
 
 interface Ctx {
   bp: Blueprint;
   page: PagePlan;
   claims: ClaimsGate;
+  profile: NicheProfile;
   recipe: string;
-  /** Body contextual links resolved by the model builder (href + anchor). */
+  /** Body contextual links resolved by the model builder (in-body "Related"). */
   contextualLinks: Array<{ href: string; anchor: string }>;
 }
 
@@ -29,12 +33,26 @@ const b = (component: string, recipe: string, props: Record<string, unknown>): B
   props,
 });
 
+/** Interpolation vars available to profile templates for this page. */
+function vars(bp: Blueprint, extra: Record<string, string> = {}): Record<string, string> {
+  return {
+    niche: bp.business.niche,
+    nicheLower: bp.business.niche.toLowerCase(),
+    service: bp.business.primaryService,
+    primaryService: bp.business.primaryService,
+    city: bp.business.city,
+    region: bp.business.region,
+    area: bp.business.serviceAreaLabel,
+    ...extra,
+  };
+}
+
 /** Trust/commitment block: evidence-backed claims if permitted, else generic. */
 function trustOrCommitment(ctx: Ctx): Block {
   const { bp, claims, recipe } = ctx;
   if (claims.hasAnyTrust()) {
     return b("trust", `${recipe}-evidence`, {
-      heading: "Why homeowners choose us",
+      heading: "Why customers choose us",
       // Only evidence-backed items would be assembled here (none in Phase 1).
       items: [],
       note: "evidence-backed",
@@ -46,7 +64,7 @@ function trustOrCommitment(ctx: Ctx): Block {
     items: [
       {
         title: "Free, no-pressure quotes",
-        body: "Tell us what's going on and we'll assess whether leveling is the right fix.",
+        body: "Tell us about the job and we'll recommend the right approach.",
       },
       {
         title: "Local service area",
@@ -70,35 +88,31 @@ function ctaBanner(ctx: Ctx, heading: string): Block {
 
 function relatedLinksBlock(ctx: Ctx): Block | null {
   if (ctx.contextualLinks.length === 0) return null;
-  return b("relatedLinks", ctx.recipe, {
-    heading: "Related",
-    links: ctx.contextualLinks,
-  });
+  return b("relatedLinks", ctx.recipe, { heading: "Related", links: ctx.contextualLinks });
 }
 
 function homepage(ctx: Ctx): Block[] {
-  const { bp, recipe } = ctx;
+  const { bp, profile, recipe } = ctx;
   const services = bp.services.filter((s) => s.kind !== "subservice");
   return [
     b("hero", `${recipe}-primary`, {
       heading: `${titleCase(bp.business.primaryService)} in ${bp.business.city}, ${bp.business.regionCode ?? bp.business.region}`,
-      sub: `Sunken or uneven concrete? We lift and re-level slabs across ${bp.business.serviceAreaLabel}.`,
+      sub: fill(profile.heroValueProp, vars(bp)),
       phoneToken: bp.conversion.phoneCtaToken,
       primaryCta: bp.conversion.primaryCta,
       imageRequirementId: "image:hero",
     }),
     b("serviceGrid", recipe, {
       heading: "Services we offer",
-      services: services.map((s) => ({ name: s.name, href: s.slug, blurb: `${s.name} for residential and commercial slabs.` })),
+      services: services.map((s) => ({
+        name: s.name,
+        href: s.slug,
+        blurb: fill(profile.serviceBlurb, vars(bp, { service: s.name })),
+      })),
     }),
     b("process", recipe, {
-      heading: "How concrete leveling works",
-      steps: [
-        { title: "Assess", body: "We inspect the slab and the soil conditions underneath it." },
-        { title: "Inject", body: "Material is pumped beneath the slab through small ports to fill voids." },
-        { title: "Lift", body: "The slab is raised back to level as the voids fill." },
-        { title: "Finish", body: "Ports are patched and the area is cleaned up." },
-      ],
+      heading: `How ${bp.business.primaryService.toLowerCase()} works`,
+      steps: profile.process,
     }),
     trustOrCommitment(ctx),
     b("serviceAreaList", recipe, {
@@ -110,41 +124,36 @@ function homepage(ctx: Ctx): Block[] {
       fields: bp.conversion.formFields,
       gatewayToken: bp.conversion.leadGatewayToken,
     }),
-    ctaBanner(ctx, "Get your uneven concrete fixed"),
+    ctaBanner(ctx, profile.ctaHeadline),
   ];
 }
 
 function servicePage(ctx: Ctx): Block[] {
-  const { bp, page, recipe } = ctx;
+  const { bp, page, profile, recipe } = ctx;
   const childSlugs = bp.services.filter((s) => s.parentId === page.serviceRef);
+  const v = vars(bp, { service: page.primaryEntity });
   const blocks: Block[] = [
     b("hero", `${recipe}-service`, {
       heading: `${page.primaryEntity} in ${bp.business.city}`,
-      sub: `Professional ${page.primaryEntity.toLowerCase()} for homes and businesses across ${bp.business.serviceAreaLabel}.`,
+      sub: `Professional ${page.primaryEntity.toLowerCase()} for properties across ${bp.business.serviceAreaLabel}.`,
       phoneToken: bp.conversion.phoneCtaToken,
       primaryCta: bp.conversion.primaryCta,
     }),
     b("richText", recipe, {
       heading: `What is ${page.primaryEntity.toLowerCase()}?`,
-      paragraphs: [
-        `${page.primaryEntity} restores a sunken or uneven slab to its intended position without full replacement.`,
-        `In ${bp.business.city}, expansive soils and freeze-thaw cycles are common reasons slabs settle unevenly over time.`,
-      ],
+      paragraphs: [fill(profile.problemContext, v), fill(profile.localContext, v)],
     }),
-    b("process", recipe, {
-      heading: "What to expect",
-      steps: [
-        { title: "Inspection", body: "We identify why the slab moved before recommending a fix." },
-        { title: "Treatment", body: `${page.primaryEntity} is performed with minimal disruption.` },
-        { title: "Cleanup", body: "The work area is left tidy and usable." },
-      ],
-    }),
+    b("process", recipe, { heading: "What to expect", steps: profile.process }),
   ];
   if (childSlugs.length) {
     blocks.push(
       b("serviceGrid", `${recipe}-children`, {
-        heading: "Related leveling services",
-        services: childSlugs.map((s) => ({ name: s.name, href: s.slug, blurb: `${s.name} specifics.` })),
+        heading: `Related ${bp.business.primaryService.toLowerCase()} services`,
+        services: childSlugs.map((s) => ({
+          name: s.name,
+          href: s.slug,
+          blurb: fill(profile.serviceBlurb, vars(bp, { service: s.name })),
+        })),
       }),
     );
   }
@@ -157,25 +166,26 @@ function servicePage(ctx: Ctx): Block[] {
       fields: bp.conversion.formFields,
       gatewayToken: bp.conversion.leadGatewayToken,
     }),
-    ctaBanner(ctx, `Ready to fix it? Talk to a ${bp.business.city} crew`),
+    ctaBanner(ctx, `Ready to get started? Talk to a ${bp.business.city} crew`),
   );
   return blocks;
 }
 
 function locationPage(ctx: Ctx): Block[] {
-  const { bp, page, recipe } = ctx;
+  const { bp, page, profile, recipe } = ctx;
+  const v = vars(bp, { city: page.primaryEntity });
   const blocks: Block[] = [
     b("hero", `${recipe}-location`, {
       heading: `${titleCase(bp.business.primaryService)} in ${page.primaryEntity}`,
-      sub: `Serving ${page.primaryEntity} and nearby neighborhoods with concrete leveling and slab repair.`,
+      sub: `Serving ${page.primaryEntity} and nearby areas with ${bp.business.niche.toLowerCase()}.`,
       phoneToken: bp.conversion.phoneCtaToken,
       primaryCta: bp.conversion.primaryCta,
     }),
     b("richText", recipe, {
-      heading: `Concrete leveling for ${page.primaryEntity}`,
+      heading: `${titleCase(bp.business.primaryService)} for ${page.primaryEntity}`,
       paragraphs: [
         `We provide ${bp.business.primaryService.toLowerCase()} throughout ${page.primaryEntity}.`,
-        `Local soil movement and drainage patterns influence how and why slabs settle here.`,
+        fill(profile.localContext, v),
       ],
     }),
     b("serviceGrid", `${recipe}-compact`, {
@@ -200,41 +210,22 @@ function locationPage(ctx: Ctx): Block[] {
 }
 
 /**
- * Canonical FAQ item set. Exported so the FAQ page block and the FAQPage
- * JSON-LD are generated from the SAME source (they must stay in sync for the
- * structured data to be valid and non-deceptive).
+ * Canonical FAQ item set for this niche (from the profile, interpolated).
+ * Exported so the FAQ page block and the FAQPage JSON-LD are generated from the
+ * SAME source (they must stay in sync for valid, non-deceptive structured data).
  */
-export function faqItemsFor(bp: Blueprint): Array<{ q: string; a: string }> {
-  return [
-    {
-      q: "How long does concrete leveling take?",
-      a: "Most residential jobs are completed in a few hours and the surface is usable soon after.",
-    },
-    {
-      q: "Is leveling cheaper than replacing the concrete?",
-      a: "It is typically less costly and less disruptive than tear-out and replacement when the slab is sound.",
-    },
-    {
-      q: "Why did my concrete sink in the first place?",
-      a: `Common causes include soil settlement, poor drainage, and freeze-thaw cycles seen around ${bp.business.city}.`,
-    },
-    {
-      q: "How long does the repair last?",
-      a: "When the underlying cause is addressed, a properly leveled slab can stay stable for years.",
-    },
-    {
-      q: "Do you serve my area?",
-      a: `We cover ${bp.business.serviceAreaLabel}. Contact us to confirm your address.`,
-    },
-  ];
+export function faqItemsFor(bp: Blueprint, profile: NicheProfile): Array<{ q: string; a: string }> {
+  const v = vars(bp);
+  return profile.faqs.map((f) => ({ q: fill(f.q, v), a: fill(f.a, v) }));
 }
 
 function faqPage(ctx: Ctx): Block[] {
-  const { bp, recipe } = ctx;
-  const faqs = faqItemsFor(bp);
+  const { bp, profile, recipe } = ctx;
   return [
-    b("pageHeader", recipe, { heading: `${titleCase(bp.business.primaryService)} — Frequently Asked Questions` }),
-    b("faq", recipe, { heading: "Common questions", items: faqs }),
+    b("pageHeader", recipe, {
+      heading: `${titleCase(bp.business.primaryService)} — Frequently Asked Questions`,
+    }),
+    b("faq", recipe, { heading: "Common questions", items: faqItemsFor(bp, profile) }),
     ctaBanner(ctx, "Still have questions? Ask us directly"),
   ];
 }
@@ -245,8 +236,8 @@ function aboutPage(ctx: Ctx): Block[] {
     b("pageHeader", recipe, { heading: `About ${bp.brand.siteName}` }),
     b("richText", recipe, {
       paragraphs: [
-        `${bp.brand.siteName} connects ${bp.business.city} property owners with concrete leveling and slab repair services.`,
-        `We focus on ${bp.business.serviceAreaLabel} and match each project to an appropriate leveling method.`,
+        `${bp.brand.siteName} connects ${bp.business.city} property owners and businesses with ${bp.business.niche.toLowerCase()} services.`,
+        `We focus on ${bp.business.serviceAreaLabel} and match each project to the right approach.`,
       ],
     }),
     trustOrCommitment(ctx),
@@ -277,14 +268,14 @@ function guidePage(ctx: Ctx): Block[] {
     b("guideBody", recipe, {
       paragraphs: [
         `This guide explains ${page.primaryEntity.toLowerCase()} for property owners in ${bp.business.city}.`,
-        `Understanding the cause helps you choose the right repair and avoid repeat problems.`,
-        `Local factors — soil type, drainage, and seasonal freeze-thaw — all play a role.`,
+        `Understanding the details helps you choose the right ${bp.business.niche.toLowerCase()} approach and avoid repeat problems.`,
+        `Local conditions in ${bp.business.city}, ${bp.business.region} all play a role.`,
       ],
     }),
   ];
   const related = relatedLinksBlock(ctx);
   if (related) blocks.push(related);
-  blocks.push(ctaBanner(ctx, `Have a slab problem in ${bp.business.city}?`));
+  blocks.push(ctaBanner(ctx, `Have a ${bp.business.niche.toLowerCase()} project in ${bp.business.city}?`));
   return blocks;
 }
 

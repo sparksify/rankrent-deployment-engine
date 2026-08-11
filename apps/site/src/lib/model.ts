@@ -60,6 +60,7 @@ export interface SiteModel {
     phoneToken: string;
     leadGatewayToken: string;
     serviceAreaLabel: string;
+    heroMotif: string;
     locale: string;
   };
   nav: ResolvedLink[];

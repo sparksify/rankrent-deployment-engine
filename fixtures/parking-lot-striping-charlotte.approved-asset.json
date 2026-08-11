@@ -1,0 +1,60 @@
+{
+  "contractVersion": "1.0",
+  "identity": {
+    "assetId": "asset_TEST_PARKING_LOT_STRIPING_CLT",
+    "codename": "parking-lot-striping-clt"
+  },
+  "targetMarket": {
+    "niche": "Parking Lot Striping",
+    "customerType": "commercial",
+    "urgency": "considered"
+  },
+  "primaryService": {
+    "name": "Parking Lot Striping",
+    "supportingServices": [
+      { "name": "ADA Stall Striping", "relationship": "sibling" },
+      { "name": "Pavement Markings", "relationship": "sibling" },
+      { "name": "Parking Lot Sealcoating", "relationship": "adjacent" },
+      { "name": "Re-Striping and Line Restoration", "relationship": "subservice" },
+      { "name": "Fire Lane Striping", "relationship": "subservice" }
+    ]
+  },
+  "primaryGeography": {
+    "city": "Charlotte",
+    "region": "North Carolina",
+    "regionCode": "NC",
+    "country": "US",
+    "geo": { "lat": 35.2271, "lng": -80.8431 },
+    "nearbyAreas": [
+      { "city": "Concord", "relationship": "neighboring-city" },
+      { "city": "Gastonia", "relationship": "neighboring-city" },
+      { "city": "Matthews", "relationship": "suburb" },
+      { "city": "Huntersville", "relationship": "suburb" }
+    ]
+  },
+  "primaryKeyword": {
+    "phrase": "parking lot striping charlotte nc",
+    "intent": "commercial",
+    "supportingKeywords": [
+      { "phrase": "parking lot striping cost", "intent": "commercial" },
+      { "phrase": "ada parking stall requirements", "intent": "informational" },
+      { "phrase": "how often should a parking lot be restriped", "intent": "informational" }
+    ]
+  },
+  "portfolio": {
+    "classification": "core",
+    "clusterId": "cluster_charlotte_pavement",
+    "buildTierHint": "standard"
+  },
+  "domainStrategy": {
+    "strategy": "partial-match",
+    "candidateDomain": "charlotteparkinglotstriping.com"
+  },
+  "experimentTags": ["playbook-v1", "template-recipe-a", "synthetic-test-fixture"],
+  "provenance": {
+    "approvedAt": "2026-08-11T15:00:00Z",
+    "approvedBy": "synthetic:deployment-engine-test",
+    "researchRunId": "synthetic_test_run_clt_striping",
+    "scoringRunId": "synthetic_test_scoring_clt_striping"
+  }
+}

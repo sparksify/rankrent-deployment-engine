@@ -1,51 +1,94 @@
 ---
-// Decorative, illustrative hero scene: a concrete slab lifted level above
-// layered soil, with foam injection + lift arrows. Purely illustrative — it is
-// NOT a photo of any real completed job, so it makes no trust claim. Colors
-// come from the per-site palette vars; earthy tones are fixed neutrals.
+// Decorative, illustrative hero scene selected by the niche profile's motif
+// (model.site.heroMotif). Purely illustrative diagrams — NOT photos of real
+// completed jobs — so they make no trust claim. Colors come from the per-site
+// palette; a generic motif covers any niche without a bespoke scene.
+import { model } from "../../lib/model.ts";
+const motif = model.site.heroMotif ?? "generic";
+const labels: Record<string, string> = {
+  slab: "Illustration of concrete leveling: a slab lifted level above the soil",
+  striping: "Illustration of a freshly striped parking lot with marked stalls",
+  generic: "Illustration representing a local service visit",
+};
+const label = labels[motif] ?? labels.generic;
 ---
 <div class="hero__art">
-  <svg viewBox="0 0 480 380" role="img" aria-label="Illustration of concrete leveling: a slab lifted level above the soil">
+  <svg viewBox="0 0 480 380" role="img" aria-label={label}>
     <defs>
       <clipPath id="panel"><rect x="8" y="8" width="464" height="364" rx="20" /></clipPath>
     </defs>
     <rect x="8" y="8" width="464" height="364" rx="20" fill="#fff" stroke="var(--brand-line)" />
     <g clip-path="url(#panel)">
-      <!-- sky -->
-      <rect x="8" y="8" width="464" height="200" fill="var(--brand-tint)" />
-      <circle cx="392" cy="70" r="30" fill="hsl(var(--accent-h) 88% 62% / 0.35)" />
-      <!-- soil layers -->
-      <rect x="8" y="208" width="464" height="164" fill="hsl(30 26% 76%)" />
-      <rect x="8" y="208" width="464" height="26" fill="hsl(30 30% 82%)" />
-      <path d="M8 262h464M8 300h464M8 336h464" stroke="hsl(30 22% 68%)" stroke-width="2" opacity="0.7" />
-      <!-- injected foam void under the slab -->
-      <g fill="var(--accent)" opacity="0.9">
-        <ellipse cx="200" cy="214" rx="70" ry="16" />
-        <circle cx="150" cy="212" r="10" /><circle cx="250" cy="214" r="12" /><circle cx="205" cy="222" r="9" />
-      </g>
-      <!-- concrete slab (level) -->
-      <g>
-        <rect x="70" y="168" width="300" height="30" rx="4" fill="hsl(215 12% 90%)" stroke="hsl(215 12% 78%)" />
-        <rect x="70" y="168" width="300" height="9" rx="4" fill="hsl(215 14% 96%)" />
-        <path d="M96 168v30M150 168v30M204 168v30M258 168v30M312 168v30" stroke="hsl(215 12% 82%)" stroke-width="1.5" />
-      </g>
-      <!-- level tool with centered bubble -->
-      <g>
-        <rect x="150" y="150" width="140" height="12" rx="6" fill="hsl(var(--brand-h) 58% 33%)" />
-        <rect x="212" y="152" width="16" height="8" rx="4" fill="hsl(var(--brand-h) 40% 88%)" />
-        <circle cx="220" cy="156" r="2.4" fill="var(--accent)" />
-      </g>
-      <!-- injection port + nozzle -->
-      <g stroke="hsl(var(--brand-h) 58% 33%)" stroke-width="5" stroke-linecap="round">
-        <path d="M330 120v46" />
-        <path d="M330 120h22" />
-      </g>
-      <circle cx="356" cy="120" r="7" fill="hsl(var(--brand-h) 58% 33%)" />
-      <!-- lift arrows -->
-      <g stroke="hsl(var(--brand-h) 58% 33%)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M104 250v-40m-12 14 12-14 12 14" />
-        <path d="M336 250v-40m-12 14 12-14 12 14" opacity="0.85" />
-      </g>
+
+      {motif === "slab" && (
+        <g>
+          <rect x="8" y="8" width="464" height="200" fill="var(--brand-tint)" />
+          <circle cx="392" cy="70" r="30" fill="hsl(var(--accent-h) 88% 62% / 0.35)" />
+          <rect x="8" y="208" width="464" height="164" fill="hsl(30 26% 76%)" />
+          <rect x="8" y="208" width="464" height="26" fill="hsl(30 30% 82%)" />
+          <path d="M8 262h464M8 300h464M8 336h464" stroke="hsl(30 22% 68%)" stroke-width="2" opacity="0.7" />
+          <g fill="var(--accent)" opacity="0.9">
+            <ellipse cx="200" cy="214" rx="70" ry="16" />
+            <circle cx="150" cy="212" r="10" /><circle cx="250" cy="214" r="12" /><circle cx="205" cy="222" r="9" />
+          </g>
+          <rect x="70" y="168" width="300" height="30" rx="4" fill="hsl(215 12% 90%)" stroke="hsl(215 12% 78%)" />
+          <rect x="70" y="168" width="300" height="9" rx="4" fill="hsl(215 14% 96%)" />
+          <path d="M96 168v30M150 168v30M204 168v30M258 168v30M312 168v30" stroke="hsl(215 12% 82%)" stroke-width="1.5" />
+          <rect x="150" y="150" width="140" height="12" rx="6" fill="hsl(var(--brand-h) 58% 33%)" />
+          <rect x="212" y="152" width="16" height="8" rx="4" fill="hsl(var(--brand-h) 40% 88%)" />
+          <circle cx="220" cy="156" r="2.4" fill="var(--accent)" />
+          <g stroke="hsl(var(--brand-h) 58% 33%)" stroke-width="5" stroke-linecap="round">
+            <path d="M330 120v46" /><path d="M330 120h22" />
+          </g>
+          <circle cx="356" cy="120" r="7" fill="hsl(var(--brand-h) 58% 33%)" />
+          <g stroke="hsl(var(--brand-h) 58% 33%)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M104 250v-40m-12 14 12-14 12 14" />
+            <path d="M336 250v-40m-12 14 12-14 12 14" opacity="0.85" />
+          </g>
+        </g>
+      )}
+
+      {motif === "striping" && (
+        <g>
+          <rect x="8" y="8" width="464" height="364" fill="var(--brand-tint)" />
+          <rect x="34" y="40" width="412" height="300" rx="12" fill="hsl(220 10% 27%)" />
+          <g stroke="#f4f6f8" stroke-width="4" stroke-linecap="round">
+            <path d="M70 60v96M126 60v96M182 60v96M238 60v96M294 60v96M350 60v96M406 60v96" />
+          </g>
+          <rect x="70" y="60" width="56" height="96" fill="hsl(var(--brand-h) 60% 45% / 0.85)" />
+          <g fill="#fff">
+            <circle cx="92" cy="86" r="6" />
+            <path d="M88 96c0 8 6 12 12 12l6 10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" />
+            <circle cx="98" cy="118" r="12" fill="none" stroke="#fff" stroke-width="4" />
+          </g>
+          <path d="M70 60v96M126 60v96" stroke="#f4f6f8" stroke-width="4" />
+          <path d="M40 200h400" stroke="hsl(48 92% 55%)" stroke-width="4" stroke-dasharray="18 14" />
+          <g stroke="#f4f6f8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M240 232v-20m-10 12 10-12 10 12" />
+          </g>
+          <g stroke="#f4f6f8" stroke-width="4" stroke-linecap="round">
+            <path d="M70 244v96M126 244v96M182 244v96M238 244v96M294 244v96M350 244v96M406 244v96" />
+          </g>
+          <g fill="var(--accent)"><path d="M150 322l7 18h-14z" /><path d="M330 322l7 18h-14z" /></g>
+        </g>
+      )}
+
+      {(motif !== "slab" && motif !== "striping") && (
+        <g>
+          <rect x="8" y="8" width="464" height="364" fill="var(--brand-tint)" />
+          <rect x="70" y="90" width="250" height="210" rx="14" fill="#fff" stroke="var(--brand-line)" />
+          <rect x="70" y="90" width="250" height="46" rx="14" fill="hsl(var(--brand-h) 58% 33%)" />
+          <circle cx="94" cy="113" r="7" fill="var(--accent)" />
+          <g stroke="hsl(var(--brand-h) 30% 82%)" stroke-width="10" stroke-linecap="round">
+            <path d="M100 168h190M100 200h190M100 232h120" />
+          </g>
+          <g fill="var(--accent)"><circle cx="330" cy="250" r="46" /></g>
+          <path d="M312 250l12 12 22-24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M360 120c0 20-22 34-22 34s-22-14-22-34a22 22 0 0 1 44 0Z" fill="hsl(var(--brand-h) 58% 33%)" />
+          <circle cx="338" cy="120" r="8" fill="#fff" />
+        </g>
+      )}
+
     </g>
   </svg>
 </div>

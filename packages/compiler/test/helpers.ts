@@ -11,9 +11,17 @@ export const FIXTURE = resolve(
   REPO_ROOT,
   "fixtures/concrete-leveling-colorado-springs.approved-asset.json",
 );
+export const STRIPING_FIXTURE = resolve(
+  REPO_ROOT,
+  "fixtures/parking-lot-striping-charlotte.approved-asset.json",
+);
 
 export function fixture(): ApprovedAsset {
   return loadApprovedAsset(FIXTURE);
+}
+
+export function stripingFixture(): ApprovedAsset {
+  return loadApprovedAsset(STRIPING_FIXTURE);
 }
 
 export function compile(asset: ApprovedAsset = fixture()) {

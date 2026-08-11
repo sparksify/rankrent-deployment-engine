@@ -75,6 +75,8 @@ export interface SiteModel {
     phoneToken: string;
     leadGatewayToken: string;
     serviceAreaLabel: string;
+    /** Hero art motif id (from the niche profile) consumed by the renderer. */
+    heroMotif: string;
     locale: string;
   };
   /** Global navigation derived from the link graph (primary-nav edges). */
