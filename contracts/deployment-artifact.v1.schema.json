@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rankrent.dev/contracts/deployment-artifact.v1.schema.json",
+  "title": "DeploymentArtifact",
+  "description": "Immutable, versioned record (v1) produced after a site passes QA and builds. It is the audit trail linking a deployed static build back to exactly what generated it (asset, blueprint, playbook, niche profile, source commit, content hash) and to where/how it was deployed. It must NOT rely on mutable 'latest' state and must NEVER contain secrets/credentials.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifactVersion",
+    "assetId",
+    "buildId",
+    "builtAt",
+    "versions",
+    "provenance",
+    "source",
+    "build",
+    "qa",
+    "deployment"
+  ],
+  "properties": {
+    "artifactVersion": { "type": "string", "const": "1.0" },
+    "assetId": { "type": "string", "minLength": 1, "description": "ApprovedAsset identity.assetId." },
+    "codename": { "type": "string", "description": "Optional human-friendly asset codename." },
+    "buildId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deterministic id derived from the content hash — same content ⇒ same buildId."
+    },
+    "builtAt": { "type": "string", "format": "date-time", "description": "ISO-8601 build timestamp." },
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compiler", "blueprint", "siteModel", "playbookId", "playbookVersion", "nicheProfileId", "nicheProfileHash"],
+      "properties": {
+        "compiler": { "type": "string", "description": "Compiler engine version." },
+        "blueprint": { "type": "string" },
+        "siteModel": { "type": "string" },
+        "playbookId": { "type": "string" },
+        "playbookVersion": { "type": "string" },
+        "nicheProfileId": { "type": "string" },
+        "nicheProfileHash": { "type": "string", "description": "sha256 of the resolved niche profile JSON." }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Upstream research/scoring/evidence ids carried from the ApprovedAsset.",
+      "additionalProperties": false,
+      "required": ["researchRunId", "approvedAt"],
+      "properties": {
+        "researchRunId": { "type": "string" },
+        "scoringRunId": { "type": ["string", "null"] },
+        "evidenceBundleId": { "type": ["string", "null"] },
+        "approvedAt": { "type": "string" },
+        "approvedBy": { "type": ["string", "null"] }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "fixture"],
+      "properties": {
+        "commit": { "type": "string", "description": "git HEAD sha of the compiler repo at build time." },
+        "commitDirty": { "type": "boolean", "description": "True if the working tree had uncommitted changes." },
+        "fixture": { "type": "string", "description": "Path/identifier of the ApprovedAsset fixture consumed." }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contentHash", "outputDir", "pageCount", "fileCount", "bytes"],
+      "properties": {
+        "contentHash": { "type": "string", "description": "sha256 over the sorted static output (path+bytes)." },
+        "outputDir": { "type": "string", "description": "Immutable static output location for this build." },
+        "pageCount": { "type": "integer" },
+        "fileCount": { "type": "integer" },
+        "bytes": { "type": "integer" },
+        "mode": { "type": "string", "enum": ["preview", "production"], "description": "Build safety mode." }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ok", "errors", "warnings", "checks"],
+      "properties": {
+        "ok": { "type": "boolean" },
+        "errors": { "type": "integer" },
+        "warnings": { "type": "integer" },
+        "checks": { "type": "integer" }
+      }
+    },
+    "quality": {
+      "type": ["object", "null"],
+      "description": "Objective quality-gate results (accessibility/performance/SEO/best-practice), when run.",
+      "additionalProperties": true
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment", "target", "status"],
+      "properties": {
+        "environment": { "type": "string", "enum": ["local", "preview", "production"] },
+        "target": { "type": "string", "description": "Adapter name (e.g. cloudflare-workers-static-assets, local-emulation)." },
+        "status": {
+          "type": "string",
+          "enum": ["built", "deployed", "skipped-no-credentials", "blocked", "failed", "superseded", "rolled-back"]
+        },
+        "deployedVersionId": { "type": ["string", "null"], "description": "Host version/deployment id for rollback (Cloudflare version id, or buildId for local)." },
+        "url": { "type": ["string", "null"], "description": "Preview/deployment URL if produced." },
+        "smoke": {
+          "type": ["object", "null"],
+          "additionalProperties": true,
+          "description": "Post-deployment smoke test result."
+        },
+        "supersededBy": { "type": ["string", "null"], "description": "buildId of a later deployment that replaced this one." },
+        "rolledBackFrom": { "type": ["string", "null"], "description": "When this record represents a rollback, the buildId it rolled back from." }
+      }
+    }
+  }
+}

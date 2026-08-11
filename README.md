@@ -37,6 +37,26 @@ npm test                                                                        
 npm run dev:site
 ```
 
+### Phase 2 — deploy to preview (no production)
+
+```bash
+# One command: validate → blueprint → compile → QA → immutable build →
+# artifact → quality gates → deploy → smoke → history record.
+npm run rrde -- deploy-preview fixtures/concrete-leveling-colorado-springs.approved-asset.json --target local
+
+# Cloudflare workers.dev preview (requires CLOUDFLARE_API_TOKEN in the env):
+npm run rrde -- deploy-preview <fixture> --target preview
+
+npm run rrde -- history  <assetId>            # inspect the deployment audit trail
+npm run rrde -- rollback <assetId> <buildId>  # roll a preview back to a known-good build
+npm run rrde -- quality  --dir apps/site/dist # objective quality gates
+```
+
+`local` runs the full workflow (real HTTP smoke + rollback) against a local
+Workers-Static-Assets emulation with no credentials. Production deploys are
+intentionally **disabled** in Phase 2 (hard-guarded). See
+[docs/deployment.md](docs/deployment.md#phase-2--deployment-operationalization).
+
 The proof fixture is `Concrete Leveling × Colorado Springs, CO`. All code is generic across
 niches and geographies — the fixture is data, not a special case.
 
@@ -61,7 +81,8 @@ niches and geographies — the fixture is data, not a special case.
 - [Component & page-type model](docs/components-and-page-types.md)
 - [Provenance & claims integrity](docs/provenance-and-claims.md)
 - [QA gates](docs/qa-gates.md)
-- [Deployment architecture](docs/deployment.md)
+- [Deployment architecture + Phase 2 operations](docs/deployment.md)
+- `contracts/deployment-artifact.v1.schema.json` — immutable deployment record
 - [Future boundaries](docs/future-boundaries.md)
 
 ## What remains to reach one-command production deployment

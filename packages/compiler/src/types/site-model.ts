@@ -85,6 +85,8 @@ export interface SiteModel {
     playbookVersion: string;
     /** Footer/internal-link presentation variant. */
     footerStyle: string;
+    /** Deploy safety mode: preview (inert conversion) or production. */
+    deployMode: "preview" | "production";
     locale: string;
   };
   /** Global navigation derived from the link graph (primary-nav edges). */

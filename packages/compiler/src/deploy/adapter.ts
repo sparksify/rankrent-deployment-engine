@@ -1,39 +1,73 @@
-import type { SiteModel } from "../types/site-model.js";
+import type { DeploymentStatus } from "./artifact.js";
 
 /**
- * Deployment adapter boundary. The compiler is NOT permanently coupled to any
- * one host: it produces a static build and hands it to whatever adapter is
- * configured. Cloudflare is the Phase 1 implementation; others can be added
- * without touching the compiler.
+ * Deployment adapter boundary. The Site Compiler and the deploy pipeline depend
+ * ONLY on this interface — never on a specific host. Cloudflare Workers Static
+ * Assets is the Phase 2 implementation; a future large-scale mechanism (e.g.
+ * Workers for Platforms) can implement the same interface without any change to
+ * the compiler. Hosting is an operational concern, not a compiler concern.
  */
 
-export interface DeployContext {
-  /** Absolute path to the built static output directory (Astro dist). */
-  distDir: string;
-  /** Absolute path to the site app root (where host config is written). */
-  siteDir: string;
-  model: SiteModel;
-  /** Target environment. Phase 1 supports "preview" (non-production). */
-  environment: "preview" | "production";
-  /** When true, do not execute network/deploy commands — just report intent. */
+export type Environment = "local" | "preview" | "production";
+
+export interface DeployRequest {
+  /** Immutable build directory to publish (contains its own wrangler.jsonc). */
+  buildDir: string;
+  /** Stable worker/site name derived from the asset. */
+  workerName: string;
+  environment: Environment;
+  /** When true, do not perform any network action — report intent only. */
   dryRun: boolean;
 }
 
-export interface DeployResult {
-  ok: boolean;
-  environment: string;
-  /** Human-readable steps taken or that would be taken. */
-  steps: string[];
+export interface DeployOutcome {
+  status: DeploymentStatus;
+  /** Host version/deployment id needed for rollback (or buildId for local). */
+  versionId: string | null;
   /** Deployment/preview URL if one was produced. */
-  url?: string;
-  /** Any error message when ok === false. */
+  url: string | null;
+  steps: string[];
   error?: string;
 }
 
 export interface DeployAdapter {
   readonly name: string;
-  /** Write host-specific config (e.g. wrangler.jsonc) into the site dir. */
-  prepare(ctx: DeployContext): Promise<string[]>;
-  /** Perform (or simulate) the deployment. */
-  deploy(ctx: DeployContext): Promise<DeployResult>;
+  supports(environment: Environment): boolean;
+  /** Write any host-specific config into the build dir. */
+  prepare(req: DeployRequest): Promise<string[]>;
+  deploy(req: DeployRequest): Promise<DeployOutcome>;
+  /** Roll the active deployment back to a previously published version. */
+  rollback(req: DeployRequest, versionId: string): Promise<DeployOutcome>;
+}
+
+/**
+ * Local emulation "adapter": the immutable build is the active local
+ * deployment. No network. The pipeline serves the build dir over HTTP (via the
+ * real Workers runtime `wrangler dev`, or the local static server) to run smoke
+ * tests. The versionId is the buildId — content-addressed and immutable.
+ */
+export class LocalEmulationAdapter implements DeployAdapter {
+  readonly name = "local-emulation";
+  supports(env: Environment): boolean {
+    return env === "local";
+  }
+  async prepare(): Promise<string[]> {
+    return ["local emulation: immutable build is the active local version"];
+  }
+  async deploy(req: DeployRequest): Promise<DeployOutcome> {
+    return {
+      status: "deployed",
+      versionId: req.buildDir.split("/").pop() ?? "local",
+      url: null,
+      steps: [`local emulation active for ${req.buildDir}`],
+    };
+  }
+  async rollback(req: DeployRequest, versionId: string): Promise<DeployOutcome> {
+    return {
+      status: "rolled-back",
+      versionId,
+      url: null,
+      steps: [`local emulation rolled back to version ${versionId}`],
+    };
+  }
 }

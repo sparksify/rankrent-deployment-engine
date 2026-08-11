@@ -8,6 +8,7 @@ export const ENGINE = "rrde";
 export const ENGINE_VERSION = "0.1.0";
 export const BLUEPRINT_VERSION = "1.0.0";
 export const SITE_MODEL_VERSION = "1.0.0";
+export const DEPLOY_ARTIFACT_VERSION = "1.0";
 
 /** Default deterministic playbook + component recipe used in Phase 1. */
 export const DEFAULT_PLAYBOOK = "local-lead-gen.v1";

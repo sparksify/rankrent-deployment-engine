@@ -21,6 +21,7 @@
     "playbookId": "local-service-conversion.v1",
     "playbookVersion": "1.0.0",
     "footerStyle": "mega",
+    "deployMode": "preview",
     "locale": "en-US"
   },
   "nav": [

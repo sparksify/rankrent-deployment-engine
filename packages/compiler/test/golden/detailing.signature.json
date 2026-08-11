@@ -1,0 +1,332 @@
+{
+  "playbookId": "local-service-compact.v1",
+  "playbookVersion": "1.0.0",
+  "heroMotif": "generic",
+  "pageInventory": [
+    "/:homepage",
+    "/about:about",
+    "/contact:contact",
+    "/faq:faq",
+    "/service-areas/boise:location",
+    "/service-areas/meridian:location",
+    "/service-areas/nampa:location",
+    "/services/ceramic-coating:service",
+    "/services/interior-detailing:service",
+    "/services/mobile-auto-detailing:service",
+    "/services/mobile-auto-detailing/headlight-restoration:subservice"
+  ],
+  "homepageStructure": [
+    "hero",
+    "serviceGrid",
+    "trust",
+    "leadForm",
+    "ctaBanner"
+  ],
+  "nav": [
+    "/services/mobile-auto-detailing",
+    "/service-areas/boise",
+    "/about",
+    "/faq",
+    "/contact"
+  ],
+  "footerLinkCount": 10,
+  "sitemap": [
+    "https://example.test/",
+    "https://example.test/about",
+    "https://example.test/contact",
+    "https://example.test/faq",
+    "https://example.test/service-areas/boise",
+    "https://example.test/service-areas/meridian",
+    "https://example.test/service-areas/nampa",
+    "https://example.test/services/ceramic-coating",
+    "https://example.test/services/interior-detailing",
+    "https://example.test/services/mobile-auto-detailing",
+    "https://example.test/services/mobile-auto-detailing/headlight-restoration"
+  ],
+  "pages": {
+    "/": {
+      "type": "homepage",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "serviceGrid",
+        "trust",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "WebSite",
+        "LocalBusiness"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Mobile Auto Detailing in Boise, ID | Boise Mobile Auto…",
+        "description": "Reliable Mobile Auto Detailing for homes and businesses across Boise & surrounding Idaho. Serving Boise & surrounding Idaho. Get a free quote.",
+        "canonical": "https://example.test/",
+        "robots": "index,follow"
+      }
+    },
+    "/about": {
+      "type": "about",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "pageHeader",
+        "richText",
+        "trust",
+        "ctaBanner"
+      ],
+      "schema": [
+        "LocalBusiness",
+        "AboutPage",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": false,
+        "phone": true
+      },
+      "seo": {
+        "title": "About Boise Mobile Auto Detailing | Mobile Auto Detailing in…",
+        "description": "Boise Mobile Auto Detailing provides mobile auto detailing across Boise & surrounding Idaho. Learn about our approach.",
+        "canonical": "https://example.test/about",
+        "robots": "index,follow"
+      }
+    },
+    "/contact": {
+      "type": "contact",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "pageHeader",
+        "contactInfo",
+        "leadForm"
+      ],
+      "schema": [
+        "LocalBusiness",
+        "ContactPage",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Contact Boise Mobile Auto Detailing | Free Mobile Auto…",
+        "description": "Contact Boise Mobile Auto Detailing for a free mobile auto detailing estimate in Boise and Boise & surrounding Idaho.",
+        "canonical": "https://example.test/contact",
+        "robots": "index,follow"
+      }
+    },
+    "/faq": {
+      "type": "faq",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "pageHeader",
+        "faq",
+        "ctaBanner"
+      ],
+      "schema": [
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": false,
+        "phone": true
+      },
+      "seo": {
+        "title": "Mobile Auto Detailing FAQs | Boise Mobile Auto Detailing",
+        "description": "Answers to common questions about mobile auto detailing in Boise: cost, process, timing, and service area.",
+        "canonical": "https://example.test/faq",
+        "robots": "index,follow"
+      }
+    },
+    "/service-areas/boise": {
+      "type": "location",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "serviceGrid",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": false,
+        "phone": true
+      },
+      "seo": {
+        "title": "Mobile Auto Detailing in Boise, ID — Local Crew | Boise…",
+        "description": "Mobile Auto Detailing in Boise. Local service, free quotes, and a clear scope before work begins.",
+        "canonical": "https://example.test/service-areas/boise",
+        "robots": "index,follow"
+      }
+    },
+    "/service-areas/meridian": {
+      "type": "location",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "serviceGrid",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": false,
+        "phone": true
+      },
+      "seo": {
+        "title": "Mobile Auto Detailing in Meridian, ID — Local Crew | Boise…",
+        "description": "Mobile Auto Detailing in Meridian. Local service, free quotes, and a clear scope before work begins.",
+        "canonical": "https://example.test/service-areas/meridian",
+        "robots": "index,follow"
+      }
+    },
+    "/service-areas/nampa": {
+      "type": "location",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "serviceGrid",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": false,
+        "phone": true
+      },
+      "seo": {
+        "title": "Mobile Auto Detailing in Nampa, ID — Local Crew | Boise…",
+        "description": "Mobile Auto Detailing in Nampa. Local service, free quotes, and a clear scope before work begins.",
+        "canonical": "https://example.test/service-areas/nampa",
+        "robots": "index,follow"
+      }
+    },
+    "/services/ceramic-coating": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "leadForm"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Ceramic Coating Services in Boise, ID | Boise Mobile Auto…",
+        "description": "Ceramic Coating for homes and businesses in Boise. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/ceramic-coating",
+        "robots": "index,follow"
+      }
+    },
+    "/services/interior-detailing": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "leadForm"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Interior Detailing Services in Boise, ID | Boise Mobile Auto…",
+        "description": "Interior Detailing for homes and businesses in Boise. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/interior-detailing",
+        "robots": "index,follow"
+      }
+    },
+    "/services/mobile-auto-detailing": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "serviceGrid",
+        "leadForm"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Mobile Auto Detailing Services in Boise, ID | Boise Mobile…",
+        "description": "Mobile Auto Detailing for homes and businesses in Boise. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/mobile-auto-detailing",
+        "robots": "index,follow"
+      }
+    },
+    "/services/mobile-auto-detailing/headlight-restoration": {
+      "type": "subservice",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "leadForm"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Headlight Restoration Services in Boise, ID | Boise Mobile…",
+        "description": "Headlight Restoration for homes and businesses in Boise. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/mobile-auto-detailing/headlight-restoration",
+        "robots": "index,follow"
+      }
+    }
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "playbookId": "local-service-authority.v1",
+  "playbookVersion": "1.0.0",
+  "heroMotif": "striping",
+  "pageInventory": [
+    "/:homepage",
+    "/about:about",
+    "/contact:contact",
+    "/faq:faq",
+    "/guides/ada-parking-stall-requirements:guide",
+    "/guides/how-often-should-a-parking-lot-be-restriped:guide",
+    "/guides/parking-lot-striping-cost:guide",
+    "/service-areas/charlotte:location",
+    "/service-areas/concord:location",
+    "/service-areas/gastonia:location",
+    "/service-areas/huntersville:location",
+    "/service-areas/matthews:location",
+    "/services/ada-stall-striping:service",
+    "/services/parking-lot-sealcoating:service",
+    "/services/parking-lot-striping:service",
+    "/services/parking-lot-striping/fire-lane-striping:subservice",
+    "/services/parking-lot-striping/re-striping-and-line-restoration:subservice",
+    "/services/pavement-markings:service"
+  ],
+  "homepageStructure": [
+    "hero",
+    "process",
+    "serviceGrid",
+    "relatedLinks",
+    "trust",
+    "serviceAreaList",
+    "faq",
+    "ctaBanner",
+    "leadForm"
+  ],
+  "nav": [
+    "/services/parking-lot-striping",
+    "/service-areas/charlotte",
+    "/about",
+    "/faq",
+    "/contact"
+  ],
+  "footerLinkCount": 17,
+  "sitemap": [
+    "https://example.test/",
+    "https://example.test/about",
+    "https://example.test/contact",
+    "https://example.test/faq",
+    "https://example.test/guides/ada-parking-stall-requirements",
+    "https://example.test/guides/how-often-should-a-parking-lot-be-restriped",
+    "https://example.test/guides/parking-lot-striping-cost",
+    "https://example.test/service-areas/charlotte",
+    "https://example.test/service-areas/concord",
+    "https://example.test/service-areas/gastonia",
+    "https://example.test/service-areas/huntersville",
+    "https://example.test/service-areas/matthews",
+    "https://example.test/services/ada-stall-striping",
+    "https://example.test/services/parking-lot-sealcoating",
+    "https://example.test/services/parking-lot-striping",
+    "https://example.test/services/parking-lot-striping/fire-lane-striping",
+    "https://example.test/services/parking-lot-striping/re-striping-and-line-restoration",
+    "https://example.test/services/pavement-markings"
+  ],
+  "pages": {
+    "/": {
+      "type": "homepage",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "process",
+        "serviceGrid",
+        "relatedLinks",
+        "trust",
+        "serviceAreaList",
+        "faq",
+        "ctaBanner",
+        "leadForm"
+      ],
+      "schema": [
+        "WebSite",
+        "LocalBusiness"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Parking Lot Striping in Charlotte, NC | Charlotte Parking…",
+        "description": "Faded or non-compliant parking lot lines? We stripe, re-stripe, and mark lots across Charlotte & surrounding North Carolina. Serving Charlotte & surrounding…",
+        "canonical": "https://example.test/",
+        "robots": "index,follow"
+      }
+    },
+    "/about": {
+      "type": "about",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "pageHeader",
+        "richText",
+        "trust",
+        "ctaBanner"
+      ],
+      "schema": [
+        "LocalBusiness",
+        "AboutPage",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": false,
+        "phone": true
+      },
+      "seo": {
+        "title": "About Charlotte Parking Lot Striping | Parking Lot Striping…",
+        "description": "Charlotte Parking Lot Striping provides parking lot striping across Charlotte & surrounding North Carolina. Learn about our approach.",
+        "canonical": "https://example.test/about",
+        "robots": "index,follow"
+      }
+    },
+    "/contact": {
+      "type": "contact",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "pageHeader",
+        "contactInfo",
+        "leadForm"
+      ],
+      "schema": [
+        "LocalBusiness",
+        "ContactPage",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Contact Charlotte Parking Lot Striping | Free Parking Lot…",
+        "description": "Contact Charlotte Parking Lot Striping for a free parking lot striping estimate in Charlotte and Charlotte & surrounding North Carolina.",
+        "canonical": "https://example.test/contact",
+        "robots": "index,follow"
+      }
+    },
+    "/faq": {
+      "type": "faq",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "pageHeader",
+        "faq",
+        "ctaBanner"
+      ],
+      "schema": [
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": false,
+        "phone": true
+      },
+      "seo": {
+        "title": "Parking Lot Striping FAQs | Charlotte Parking Lot Striping",
+        "description": "Answers to common questions about parking lot striping in Charlotte: cost, process, timing, and service area.",
+        "canonical": "https://example.test/faq",
+        "robots": "index,follow"
+      }
+    },
+    "/guides/ada-parking-stall-requirements": {
+      "type": "guide",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "pageHeader",
+        "guideBody",
+        "relatedLinks",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": false,
+        "phone": true
+      },
+      "seo": {
+        "title": "Ada Parking Stall Requirements | Charlotte Parking Lot…",
+        "description": "Ada Parking Stall Requirements: practical guidance for Charlotte property owners, with local context.",
+        "canonical": "https://example.test/guides/ada-parking-stall-requirements",
+        "robots": "index,follow"
+      }
+    },
+    "/guides/how-often-should-a-parking-lot-be-restriped": {
+      "type": "guide",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "pageHeader",
+        "guideBody",
+        "relatedLinks",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": false,
+        "phone": true
+      },
+      "seo": {
+        "title": "How Often Should a Parking Lot Be Restriped | Charlotte…",
+        "description": "How Often Should a Parking Lot Be Restriped: practical guidance for Charlotte property owners, with local context.",
+        "canonical": "https://example.test/guides/how-often-should-a-parking-lot-be-restriped",
+        "robots": "index,follow"
+      }
+    },
+    "/guides/parking-lot-striping-cost": {
+      "type": "guide",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "pageHeader",
+        "guideBody",
+        "relatedLinks",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": false,
+        "phone": true
+      },
+      "seo": {
+        "title": "Parking Lot Striping Cost | Charlotte Parking Lot Striping",
+        "description": "Parking Lot Striping Cost: practical guidance for Charlotte property owners, with local context.",
+        "canonical": "https://example.test/guides/parking-lot-striping-cost",
+        "robots": "index,follow"
+      }
+    },
+    "/service-areas/charlotte": {
+      "type": "location",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "serviceGrid",
+        "trust",
+        "relatedLinks",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Parking Lot Striping in Charlotte, NC — Local Crew |…",
+        "description": "Parking Lot Striping in Charlotte. Local service, free quotes, and a clear scope before work begins.",
+        "canonical": "https://example.test/service-areas/charlotte",
+        "robots": "index,follow"
+      }
+    },
+    "/service-areas/concord": {
+      "type": "location",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "serviceGrid",
+        "trust",
+        "relatedLinks",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Parking Lot Striping in Concord, NC — Local Crew | Charlotte…",
+        "description": "Parking Lot Striping in Concord. Local service, free quotes, and a clear scope before work begins.",
+        "canonical": "https://example.test/service-areas/concord",
+        "robots": "index,follow"
+      }
+    },
+    "/service-areas/gastonia": {
+      "type": "location",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "serviceGrid",
+        "trust",
+        "relatedLinks",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Parking Lot Striping in Gastonia, NC — Local Crew |…",
+        "description": "Parking Lot Striping in Gastonia. Local service, free quotes, and a clear scope before work begins.",
+        "canonical": "https://example.test/service-areas/gastonia",
+        "robots": "index,follow"
+      }
+    },
+    "/service-areas/huntersville": {
+      "type": "location",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "serviceGrid",
+        "trust",
+        "relatedLinks",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Parking Lot Striping in Huntersville, NC — Local Crew |…",
+        "description": "Parking Lot Striping in Huntersville. Local service, free quotes, and a clear scope before work begins.",
+        "canonical": "https://example.test/service-areas/huntersville",
+        "robots": "index,follow"
+      }
+    },
+    "/service-areas/matthews": {
+      "type": "location",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "serviceGrid",
+        "trust",
+        "relatedLinks",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Parking Lot Striping in Matthews, NC — Local Crew |…",
+        "description": "Parking Lot Striping in Matthews. Local service, free quotes, and a clear scope before work begins.",
+        "canonical": "https://example.test/service-areas/matthews",
+        "robots": "index,follow"
+      }
+    },
+    "/services/ada-stall-striping": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "process",
+        "faq",
+        "relatedLinks",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Ada Stall Striping Services in Charlotte, NC | Charlotte…",
+        "description": "Ada Stall Striping for homes and businesses in Charlotte. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/ada-stall-striping",
+        "robots": "index,follow"
+      }
+    },
+    "/services/parking-lot-sealcoating": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "process",
+        "faq",
+        "relatedLinks",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Parking Lot Sealcoating Services in Charlotte, NC |…",
+        "description": "Parking Lot Sealcoating for homes and businesses in Charlotte. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/parking-lot-sealcoating",
+        "robots": "index,follow"
+      }
+    },
+    "/services/parking-lot-striping": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "process",
+        "faq",
+        "serviceGrid",
+        "relatedLinks",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Parking Lot Striping Services in Charlotte, NC | Charlotte…",
+        "description": "Parking Lot Striping for homes and businesses in Charlotte. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/parking-lot-striping",
+        "robots": "index,follow"
+      }
+    },
+    "/services/parking-lot-striping/fire-lane-striping": {
+      "type": "subservice",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "process",
+        "faq",
+        "relatedLinks",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Fire Lane Striping Services in Charlotte, NC | Charlotte…",
+        "description": "Fire Lane Striping for homes and businesses in Charlotte. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/parking-lot-striping/fire-lane-striping",
+        "robots": "index,follow"
+      }
+    },
+    "/services/parking-lot-striping/re-striping-and-line-restoration": {
+      "type": "subservice",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "process",
+        "faq",
+        "relatedLinks",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Re-striping and Line Restoration Services in Charlotte, NC |…",
+        "description": "Re-striping and Line Restoration for homes and businesses in Charlotte. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/parking-lot-striping/re-striping-and-line-restoration",
+        "robots": "index,follow"
+      }
+    },
+    "/services/pavement-markings": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "process",
+        "faq",
+        "relatedLinks",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Pavement Markings Services in Charlotte, NC | Charlotte…",
+        "description": "Pavement Markings for homes and businesses in Charlotte. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/pavement-markings",
+        "robots": "index,follow"
+      }
+    }
+  }
+}

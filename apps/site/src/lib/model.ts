@@ -66,6 +66,7 @@ export interface SiteModel {
     playbookId: string;
     playbookVersion: string;
     footerStyle: string;
+    deployMode: "preview" | "production";
     locale: string;
   };
   nav: ResolvedLink[];

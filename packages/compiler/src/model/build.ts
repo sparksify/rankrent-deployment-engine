@@ -13,6 +13,12 @@ import { titleCase } from "../util/text.js";
 export interface BuildModelOptions {
   /** Absolute site origin for canonicals/OG/sitemap, e.g. https://example.com */
   origin?: string;
+  /**
+   * Deploy safety mode. "preview" (default) makes conversion placeholders
+   * visibly inert so a preview visitor cannot believe they submitted a real
+   * request; "production" is reserved for a future credentialed release path.
+   */
+  deployMode?: "preview" | "production";
 }
 
 /** Resolve a page id to its slug for link href construction. */
@@ -127,6 +133,7 @@ export function buildSiteModel(
       playbookId: bp.playbookId,
       playbookVersion: bp.playbookVersion,
       footerStyle: playbook.footerStyle,
+      deployMode: opts.deployMode ?? "preview",
       locale: "en-US",
     },
     nav,

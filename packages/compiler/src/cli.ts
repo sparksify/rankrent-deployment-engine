@@ -9,7 +9,10 @@ import type { InternalLinkStrategy } from "./types/blueprint.js";
 import { buildSiteModel } from "./model/build.js";
 import { runQa } from "./qa/qa.js";
 import type { SiteModel } from "./types/site-model.js";
-import { CloudflareStaticAssetsAdapter } from "./deploy/cloudflare.js";
+import { deploySite, rollbackSite } from "./deploy/pipeline.js";
+import { runQualityGates } from "./quality/gates.js";
+import { FileDeploymentHistory } from "./deploy/history.js";
+import type { Environment } from "./deploy/adapter.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, "../../.."); // src -> compiler -> packages -> root
@@ -149,25 +152,87 @@ function cmdBuild(): void {
   process.exit(ok ? 0 : 1);
 }
 
-async function cmdDeploy(flags: Flags): Promise<void> {
-  const model = loadModel(flags);
-  const adapter = new CloudflareStaticAssetsAdapter();
-  const environment = flags.production ? "production" : "preview";
-  const result = await adapter.deploy({
-    distDir: DIST,
-    siteDir: SITE_DIR,
-    model,
+async function cmdDeploy(flags: Flags, defaultEnv: Environment): Promise<void> {
+  const fixture = resolveFixture((flags._ as string[])[1]);
+  // Environment: default per command; production requires explicit --production.
+  const environment: Environment = flags.production ? "production" : (flags.target as Environment) ?? defaultEnv;
+  const report = await deploySite({
+    fixture,
     environment,
-    dryRun: Boolean(flags["dry-run"]) || !flags.production && !flags.live,
+    playbookId: flags.playbook as string | undefined,
+    linkStrategy: flags.strategy as InternalLinkStrategy | undefined,
+    origin: flags.origin as string | undefined,
+    strictQuality: Boolean(flags["strict-quality"]),
+    now: new Date().toISOString(),
   });
-  console.log(`\nDeploy adapter: ${adapter.name} (${result.environment})`);
-  result.steps.forEach((s) => console.log(`  · ${s}`));
-  if (result.url) console.log(`  → ${result.url}`);
-  if (!result.ok) {
-    console.error(`✗ Deploy failed: ${result.error}`);
-    process.exit(1);
+  console.log(`\n=== deploy (${environment}) ===`);
+  report.messages.forEach((m) => console.log(m.startsWith("  ") ? m : `• ${m}`));
+  if (report.artifact) {
+    const a = report.artifact;
+    console.log(`\nartifact: ${a.buildId}`);
+    console.log(`  status:  ${a.deployment.status} @ ${a.deployment.target}`);
+    console.log(`  version: ${a.deployment.deployedVersionId ?? "(n/a)"}`);
+    if (a.deployment.url) console.log(`  url:     ${a.deployment.url}`);
+    console.log(`  content: ${a.build.contentHash.slice(0, 16)}… (${a.build.pageCount} pages)`);
   }
-  console.log("✓ Deploy step complete");
+  if (report.smoke) {
+    console.log(`\nsmoke ${report.smoke.ok ? "PASS" : "FAIL"} (${report.smoke.passed}/${report.smoke.passed + report.smoke.failed}):`);
+    for (const c of report.smoke.checks) console.log(`  ${c.ok ? "✓" : "✗"} ${c.name} — ${c.detail}`);
+  }
+  console.log(report.ok ? "\n✓ deploy-preview complete" : `\n✗ halted at: ${report.stage}`);
+  process.exit(report.ok ? 0 : 1);
+}
+
+async function cmdRollback(flags: Flags): Promise<void> {
+  const args = flags._ as string[];
+  const assetId = args[1];
+  const target = args[2];
+  if (!assetId || !target) {
+    console.error("Usage: rrde rollback <assetId> <buildId>");
+    process.exit(2);
+  }
+  const report = await rollbackSite(assetId, target, new Date().toISOString());
+  report.messages.forEach((m) => console.log(m.startsWith("  ") ? m : `• ${m}`));
+  if (report.smoke) {
+    console.log(`\nsmoke ${report.smoke.ok ? "PASS" : "FAIL"} (${report.smoke.passed}/${report.smoke.passed + report.smoke.failed})`);
+    for (const c of report.smoke.checks) console.log(`  ${c.ok ? "✓" : "✗"} ${c.name} — ${c.detail}`);
+  }
+  console.log(report.ok ? "\n✓ rollback complete" : `\n✗ rollback failed at: ${report.stage}`);
+  process.exit(report.ok ? 0 : 1);
+}
+
+function cmdHistory(flags: Flags): void {
+  const assetId = (flags._ as string[])[1];
+  const history = new FileDeploymentHistory();
+  if (!assetId) {
+    console.error("Usage: rrde history <assetId>");
+    process.exit(2);
+  }
+  const records = history.list(assetId);
+  const activeId = history.active(assetId)?.buildId;
+  console.log(`Deployment history for ${assetId} (${records.length} records):\n`);
+  for (const r of records) {
+    const flag = r.buildId === activeId && !r.deployment.supersededBy ? " ← ACTIVE" : "";
+    console.log(`  ${r.builtAt}  ${r.buildId}  [${r.deployment.environment}/${r.deployment.status}]${flag}`);
+    console.log(`      playbook ${r.versions.playbookId}@${r.versions.playbookVersion} · compiler ${r.versions.compiler} · commit ${r.source.commit.slice(0, 8)}`);
+    console.log(`      smoke ${r.deployment.smoke ? ((r.deployment.smoke as any).ok ? "pass" : "FAIL") : "n/a"}` +
+      (r.deployment.supersededBy ? ` · superseded-by ${r.deployment.supersededBy}` : "") +
+      (r.deployment.rolledBackFrom ? ` · rolled-back-from ${r.deployment.rolledBackFrom}` : ""));
+  }
+}
+
+function cmdQuality(flags: Flags): void {
+  const model = loadModel(flags);
+  const dir = (flags.dir as string) ?? DIST;
+  const q = runQualityGates(dir, model);
+  console.log(`\nQuality gates (${dir}):`);
+  for (const cat of Object.keys(q.thresholds) as Array<keyof typeof q.thresholds>) {
+    const ok = q.scores[cat] >= q.thresholds[cat];
+    console.log(`  ${ok ? "✓" : "✗"} ${cat}: ${q.scores[cat]} (min ${q.thresholds[cat]})`);
+  }
+  for (const c of q.checks.filter((c) => !c.ok)) console.log(`    ✗ ${c.id}: ${c.detail}`);
+  console.log(q.ok ? "✓ quality gates passed" : `✗ below threshold: ${q.categoriesBelowThreshold.join(", ")}`);
+  process.exit(q.ok ? 0 : 1);
 }
 
 async function cmdPipeline(flags: Flags): Promise<void> {
@@ -201,22 +266,40 @@ async function main(): Promise<void> {
       return cmdQa(flags);
     case "build":
       return cmdBuild();
-    case "deploy":
-      return cmdDeploy(flags);
     case "pipeline":
       return cmdPipeline(flags);
+    case "deploy-preview":
+      return cmdDeploy(flags, "preview");
+    case "deploy-local":
+      return cmdDeploy(flags, "local");
+    case "deploy":
+      return cmdDeploy(flags, (flags.target as Environment) ?? "local");
+    case "rollback":
+      return cmdRollback(flags);
+    case "history":
+      return cmdHistory(flags);
+    case "quality":
+      return cmdQuality(flags);
     default:
       console.log(
         [
           "RankRent Deployment Engine (rrde)",
           "",
-          "Usage:",
+          "Generation:",
           "  rrde blueprint <fixture> [--strategy s] [--out path]",
-          "  rrde compile   <fixture> [--origin https://…] [--strategy s]",
+          "  rrde compile   <fixture> [--origin https://…] [--playbook id]",
           "  rrde qa        [--model path]",
           "  rrde build",
-          "  rrde deploy    [--preview|--production] [--dry-run] [--live]",
-          "  rrde pipeline  <fixture> [--origin …]",
+          "",
+          "Deployment (Phase 2):",
+          "  rrde deploy-preview <fixture> [--target local|preview] [--playbook id] [--strict-quality]",
+          "      local  = real HTTP smoke via local Workers-assets emulation (no creds)",
+          "      preview= Cloudflare workers.dev (requires CLOUDFLARE_API_TOKEN)",
+          "  rrde rollback <assetId> <buildId>   roll a preview back to a known-good build",
+          "  rrde history  <assetId>             inspect deployment history",
+          "  rrde quality  [--dir dist]          run objective quality gates",
+          "",
+          "Production deploy is intentionally disabled in Phase 2 (guarded).",
         ].join("\n"),
       );
   }

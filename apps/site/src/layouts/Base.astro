@@ -36,6 +36,11 @@ const themeVars = `--brand-h:${brandH};--accent-h:${accentH}`;
     ))}
   </head>
   <body>
+    {model.site.deployMode === "preview" && (
+      <div class="preview-ribbon" role="note">
+        Preview build — not a live service. Do not submit real requests; forms and phone numbers are inactive.
+      </div>
+    )}
     <Header />
     <Breadcrumbs crumbs={page.breadcrumbs} />
     <main>

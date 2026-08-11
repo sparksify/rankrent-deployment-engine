@@ -1,30 +1,40 @@
 ---
 import Icon from "./art/Icon.astro";
+import { model } from "../lib/model.ts";
 // Lead form posts to the deploy-controlled lead gateway token (resolved at
-// deploy time). No renter identity is hard-coded. Progressive enhancement: the
-// form is a plain HTML POST and needs no client JS to submit.
-const { heading, fields = [], gatewayToken, recipe = "recipe-a" } = Astro.props;
+// deploy time). No renter identity is hard-coded. In PREVIEW mode the form is
+// rendered visibly INACTIVE: the submit is disabled and the action is an inert
+// in-page anchor, so a preview visitor cannot believe they submitted a real
+// service request and no data can reach any endpoint.
+const { heading, fields = [], gatewayToken, recipe = "inline" } = Astro.props;
+const preview = model.site.deployMode === "preview";
 const isFull = (f: any) => f.type === "textarea" || f.type === "select";
+const action = preview ? "#preview-form-inactive" : gatewayToken;
 ---
 <section class="section section--alt" data-recipe={recipe}>
   <div class="container" style="max-width:640px">
     {heading && <div class="section__head center" style="margin-inline:auto"><h2>{heading}</h2></div>}
     <div class="form-card">
-      <form class="lead two" method="post" action={gatewayToken} data-lead-gateway={gatewayToken}>
+      {preview && (
+        <p class="form-preview-note" role="note">
+          <Icon name="spark" /> Preview site — this form is inactive and sends nothing.
+        </p>
+      )}
+      <form class="lead two" method="post" action={action} data-lead-gateway={gatewayToken} data-preview={preview ? "1" : undefined}>
         {fields.map((f: any) => (
           <label class:list={{ full: isFull(f) }}>
             {f.label}{f.required && " *"}
             {f.type === "textarea" ? (
-              <textarea name={f.name} required={f.required} rows="4"></textarea>
+              <textarea name={f.name} required={f.required && !preview} rows="4" disabled={preview}></textarea>
             ) : f.type === "select" ? (
-              <select name={f.name} required={f.required}><option value="">Select…</option></select>
+              <select name={f.name} required={f.required && !preview} disabled={preview}><option value="">Select…</option></select>
             ) : (
-              <input type={f.type} name={f.name} required={f.required} />
+              <input type={f.type} name={f.name} required={f.required && !preview} disabled={preview} />
             )}
           </label>
         ))}
-        <button class="btn btn--primary full" type="submit" style="justify-content:center">
-          Request my free quote <Icon name="arrow" />
+        <button class="btn btn--primary full" type="submit" style="justify-content:center" disabled={preview}>
+          {preview ? "Submissions disabled in preview" : "Request my free quote"} {!preview && <Icon name="arrow" />}
         </button>
         <p class="muted full" style="font-size:0.82rem;margin:0.2rem 0 0">We'll only use your details to respond to your request.</p>
       </form>

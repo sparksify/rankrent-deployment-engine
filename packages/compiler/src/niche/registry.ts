@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { slugify } from "../util/text.js";
@@ -38,4 +39,10 @@ export function resolveNicheProfile(niche: string): NicheProfile {
 /** Minimal {token} interpolation; unknown tokens resolve to empty string. */
 export function fill(template: string, vars: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? "");
+}
+
+/** sha256 of the RESOLVED niche profile (default-merged) — for the deploy artifact. */
+export function hashNicheProfile(niche: string): string {
+  const profile = resolveNicheProfile(niche);
+  return createHash("sha256").update(JSON.stringify(profile)).digest("hex");
 }

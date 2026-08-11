@@ -23,11 +23,12 @@ try {
 export default defineConfig({
   site,
   output: "static",
-  trailingSlash: "ignore",
-  // Minimize client JS: no framework integrations. Static HTML/CSS only.
+  // Slash-less clean URLs, consistent across canonicals, sitemap, internal
+  // links, and Cloudflare Workers Static Assets serving (no 307 redirect hops).
+  // `build.format: "file"` emits `foo.html`; Cloudflare serves `/foo` at 200.
+  trailingSlash: "never",
   integrations: [sitemap()],
   build: {
-    // Emit clean directory-style URLs (dir/index.html) for pretty paths.
-    format: "directory",
+    format: "file",
   },
 });
