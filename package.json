@@ -1,0 +1,24 @@
+{
+  "name": "rankrent-deployment-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SEO site compiler: Approved RankRent opportunity -> Site Blueprint -> production static website -> deployment.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "rrde": "npm run --workspace @rrde/compiler rrde --",
+    "blueprint": "npm run --workspace @rrde/compiler blueprint --",
+    "compile": "npm run --workspace @rrde/compiler compile --",
+    "qa": "npm run --workspace @rrde/compiler qa --",
+    "build:site": "npm run --workspace @rrde/site build",
+    "dev:site": "npm run --workspace @rrde/site dev",
+    "test": "npm run --workspace @rrde/compiler test",
+    "pipeline": "npm run --workspace @rrde/compiler pipeline --"
+  }
+}

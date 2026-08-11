@@ -1,0 +1,17 @@
+---
+// `primaryCta` is accepted (part of the block contract) but the hero always
+// surfaces both a call and a quote action, so it is not branched on here.
+const { heading, sub, phoneToken, recipe = "recipe-a" } = Astro.props;
+---
+<section class="hero" data-recipe={recipe}>
+  <div class="container">
+    <h1>{heading}</h1>
+    {sub && <p>{sub}</p>}
+    <div class="actions">
+      {phoneToken && (
+        <a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call">Call now</a>
+      )}
+      <a class="btn btn--ghost" href="/contact">Get a free quote</a>
+    </div>
+  </div>
+</section>

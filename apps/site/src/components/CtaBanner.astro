@@ -1,0 +1,12 @@
+---
+const { heading, phoneToken, recipe = "recipe-a" } = Astro.props;
+---
+<section class="section cta-banner" data-recipe={recipe}>
+  <div class="container">
+    <h2>{heading}</h2>
+    <div class="actions" style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+      {phoneToken && <a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call">Call now</a>}
+      <a class="btn btn--ghost" style="color:#fff;border-color:#fff" href="/contact">Request a quote</a>
+    </div>
+  </div>
+</section>

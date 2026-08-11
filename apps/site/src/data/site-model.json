@@ -1,0 +1,3402 @@
+{
+  "siteModelVersion": "1.0.0",
+  "generator": {
+    "engine": "rrde",
+    "engineVersion": "0.1.0",
+    "playbook": "local-lead-gen.v1",
+    "recipe": "recipe-a"
+  },
+  "assetId": "asset_01HZX_CONCRETE_LEVELING_COS",
+  "site": {
+    "name": "Colorado Springs Concrete Leveling",
+    "tagline": "Concrete Leveling across Colorado Springs and the surrounding Colorado area.",
+    "domain": "coloradospringsconcreteleveling.com",
+    "origin": "https://coloradospringsconcreteleveling.com",
+    "phoneToken": "{{TRACKING_PHONE}}",
+    "leadGatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}",
+    "serviceAreaLabel": "Colorado Springs & surrounding Colorado",
+    "locale": "en-US"
+  },
+  "nav": [
+    {
+      "href": "/services/concrete-leveling",
+      "targetPageId": "page:service-concrete-leveling",
+      "anchor": "Concrete Leveling in Colorado Springs",
+      "rel": "primary-nav"
+    },
+    {
+      "href": "/service-areas/colorado-springs",
+      "targetPageId": "page:geo-colorado-springs",
+      "anchor": "Concrete Leveling in Colorado Springs",
+      "rel": "primary-nav"
+    },
+    {
+      "href": "/about",
+      "targetPageId": "page:about",
+      "anchor": "About Colorado Springs Concrete Leveling",
+      "rel": "primary-nav"
+    },
+    {
+      "href": "/faq",
+      "targetPageId": "page:faq",
+      "anchor": "Concrete Leveling FAQs",
+      "rel": "primary-nav"
+    },
+    {
+      "href": "/contact",
+      "targetPageId": "page:contact",
+      "anchor": "Contact — Free Concrete Leveling Quote",
+      "rel": "primary-nav"
+    }
+  ],
+  "footerLinks": [
+    {
+      "href": "/services/concrete-leveling",
+      "targetPageId": "page:service-concrete-leveling",
+      "anchor": "Concrete Leveling",
+      "rel": "footer"
+    },
+    {
+      "href": "/services/polyurethane-foam-injection",
+      "targetPageId": "page:service-polyurethane-foam-injection",
+      "anchor": "Polyurethane Foam Injection",
+      "rel": "footer"
+    },
+    {
+      "href": "/services/mudjacking",
+      "targetPageId": "page:service-mudjacking",
+      "anchor": "Mudjacking",
+      "rel": "footer"
+    },
+    {
+      "href": "/services/concrete-leveling/driveway-leveling",
+      "targetPageId": "page:service-driveway-leveling",
+      "anchor": "Driveway Leveling",
+      "rel": "footer"
+    },
+    {
+      "href": "/services/concrete-leveling/garage-floor-leveling",
+      "targetPageId": "page:service-garage-floor-leveling",
+      "anchor": "Garage Floor Leveling",
+      "rel": "footer"
+    },
+    {
+      "href": "/service-areas/colorado-springs",
+      "targetPageId": "page:geo-colorado-springs",
+      "anchor": "Colorado Springs",
+      "rel": "footer"
+    },
+    {
+      "href": "/service-areas/monument",
+      "targetPageId": "page:geo-monument",
+      "anchor": "Monument",
+      "rel": "footer"
+    },
+    {
+      "href": "/service-areas/fountain",
+      "targetPageId": "page:geo-fountain",
+      "anchor": "Fountain",
+      "rel": "footer"
+    },
+    {
+      "href": "/service-areas/falcon",
+      "targetPageId": "page:geo-falcon",
+      "anchor": "Falcon",
+      "rel": "footer"
+    },
+    {
+      "href": "/guides/why-does-concrete-sink",
+      "targetPageId": "page:guide:why-does-concrete-sink",
+      "anchor": "Why Does Concrete Sink",
+      "rel": "footer"
+    },
+    {
+      "href": "/guides/mudjacking-vs-polyurethane",
+      "targetPageId": "page:guide:mudjacking-vs-polyurethane",
+      "anchor": "Mudjacking vs Polyurethane",
+      "rel": "footer"
+    },
+    {
+      "href": "/guides/cost-to-level-a-concrete-driveway",
+      "targetPageId": "page:guide:cost-to-level-a-concrete-driveway",
+      "anchor": "Cost to Level a Concrete Driveway",
+      "rel": "footer"
+    },
+    {
+      "href": "/about",
+      "targetPageId": "page:about",
+      "anchor": "About",
+      "rel": "footer"
+    },
+    {
+      "href": "/faq",
+      "targetPageId": "page:faq",
+      "anchor": "FAQ",
+      "rel": "footer"
+    },
+    {
+      "href": "/contact",
+      "targetPageId": "page:contact",
+      "anchor": "Contact",
+      "rel": "footer"
+    }
+  ],
+  "pages": [
+    {
+      "id": "page:home",
+      "type": "homepage",
+      "slug": "/",
+      "seo": {
+        "title": "Concrete Leveling in Colorado Springs, CO | Colorado Springs…",
+        "description": "Sunken or uneven concrete in Colorado Springs? Professional concrete leveling and slab repair across Colorado Springs & surrounding Colorado. Get a free…",
+        "canonical": "https://coloradospringsconcreteleveling.com/",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Concrete Leveling in Colorado Springs, CO | Colorado Springs…",
+          "description": "Sunken or uneven concrete in Colorado Springs? Professional concrete leveling and slab repair across Colorado Springs & surrounding Colorado. Get a free…",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "hero",
+          "recipe": "recipe-a-primary",
+          "props": {
+            "heading": "Concrete Leveling in Colorado Springs, CO",
+            "sub": "Sunken or uneven concrete? We lift and re-level slabs across Colorado Springs & surrounding Colorado.",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call",
+            "imageRequirementId": "image:hero"
+          }
+        },
+        {
+          "component": "serviceGrid",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Services we offer",
+            "services": [
+              {
+                "name": "Concrete Leveling",
+                "href": "/services/concrete-leveling",
+                "blurb": "Concrete Leveling for residential and commercial slabs."
+              },
+              {
+                "name": "Polyurethane Foam Injection",
+                "href": "/services/polyurethane-foam-injection",
+                "blurb": "Polyurethane Foam Injection for residential and commercial slabs."
+              },
+              {
+                "name": "Mudjacking",
+                "href": "/services/mudjacking",
+                "blurb": "Mudjacking for residential and commercial slabs."
+              }
+            ]
+          }
+        },
+        {
+          "component": "process",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "How concrete leveling works",
+            "steps": [
+              {
+                "title": "Assess",
+                "body": "We inspect the slab and the soil conditions underneath it."
+              },
+              {
+                "title": "Inject",
+                "body": "Material is pumped beneath the slab through small ports to fill voids."
+              },
+              {
+                "title": "Lift",
+                "body": "The slab is raised back to level as the voids fill."
+              },
+              {
+                "title": "Finish",
+                "body": "Ports are patched and the area is cleaned up."
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "serviceAreaList",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Areas we serve",
+            "areas": [
+              {
+                "city": "Colorado Springs",
+                "href": "/service-areas/colorado-springs"
+              },
+              {
+                "city": "Monument",
+                "href": "/service-areas/monument"
+              },
+              {
+                "city": "Fountain",
+                "href": "/service-areas/fountain"
+              },
+              {
+                "city": "Falcon",
+                "href": "/service-areas/falcon"
+              }
+            ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Request a free quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Get your uneven concrete fixed",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "Colorado Springs Concrete Leveling",
+          "url": "https://coloradospringsconcreteleveling.com/"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "@id": "https://coloradospringsconcreteleveling.com/#business",
+          "name": "Colorado Springs Concrete Leveling",
+          "url": "https://coloradospringsconcreteleveling.com/",
+          "telephone": "{{TRACKING_PHONE}}",
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "knowsAbout": [
+            "Concrete Leveling",
+            "Polyurethane Foam Injection",
+            "Mudjacking",
+            "Driveway Leveling",
+            "Garage Floor Leveling"
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:service-concrete-leveling",
+      "type": "service",
+      "slug": "/services/concrete-leveling",
+      "seo": {
+        "title": "Concrete Leveling Services in Colorado Springs, CO |…",
+        "description": "Concrete Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://coloradospringsconcreteleveling.com/services/concrete-leveling",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Concrete Leveling Services in Colorado Springs, CO |…",
+          "description": "Concrete Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/services/concrete-leveling",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Services",
+          "href": ""
+        },
+        {
+          "label": "Concrete Leveling",
+          "href": "/services/concrete-leveling"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "hero",
+          "recipe": "recipe-a-service",
+          "props": {
+            "heading": "Concrete Leveling in Colorado Springs",
+            "sub": "Professional concrete leveling for homes and businesses across Colorado Springs & surrounding Colorado.",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        },
+        {
+          "component": "richText",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "What is concrete leveling?",
+            "paragraphs": [
+              "Concrete Leveling restores a sunken or uneven slab to its intended position without full replacement.",
+              "In Colorado Springs, expansive soils and freeze-thaw cycles are common reasons slabs settle unevenly over time."
+            ]
+          }
+        },
+        {
+          "component": "process",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "What to expect",
+            "steps": [
+              {
+                "title": "Inspection",
+                "body": "We identify why the slab moved before recommending a fix."
+              },
+              {
+                "title": "Treatment",
+                "body": "Concrete Leveling is performed with minimal disruption."
+              },
+              {
+                "title": "Cleanup",
+                "body": "The work area is left tidy and usable."
+              }
+            ]
+          }
+        },
+        {
+          "component": "serviceGrid",
+          "recipe": "recipe-a-children",
+          "props": {
+            "heading": "Related leveling services",
+            "services": [
+              {
+                "name": "Driveway Leveling",
+                "href": "/services/concrete-leveling/driveway-leveling",
+                "blurb": "Driveway Leveling specifics."
+              },
+              {
+                "name": "Garage Floor Leveling",
+                "href": "/services/concrete-leveling/garage-floor-leveling",
+                "blurb": "Garage Floor Leveling specifics."
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/services/concrete-leveling/driveway-leveling",
+                "anchor": "Driveway Leveling"
+              },
+              {
+                "href": "/services/concrete-leveling/garage-floor-leveling",
+                "anchor": "Garage Floor Leveling"
+              },
+              {
+                "href": "/services/polyurethane-foam-injection",
+                "anchor": "Polyurethane Foam Injection"
+              },
+              {
+                "href": "/services/mudjacking",
+                "anchor": "Mudjacking"
+              },
+              {
+                "href": "/service-areas/colorado-springs",
+                "anchor": "Colorado Springs"
+              },
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              }
+            ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Request a concrete leveling quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Ready to fix it? Talk to a Colorado Springs crew",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Concrete Leveling",
+          "serviceType": "Concrete Leveling",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "Colorado Springs Concrete Leveling",
+            "url": "https://coloradospringsconcreteleveling.com/"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "url": "https://coloradospringsconcreteleveling.com/services/concrete-leveling"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Concrete Leveling",
+              "item": "https://coloradospringsconcreteleveling.com/services/concrete-leveling"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:service-polyurethane-foam-injection",
+      "type": "service",
+      "slug": "/services/polyurethane-foam-injection",
+      "seo": {
+        "title": "Polyurethane Foam Injection Services in Colorado Springs, CO…",
+        "description": "Polyurethane Foam Injection for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://coloradospringsconcreteleveling.com/services/polyurethane-foam-injection",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Polyurethane Foam Injection Services in Colorado Springs, CO…",
+          "description": "Polyurethane Foam Injection for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/services/polyurethane-foam-injection",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Services",
+          "href": ""
+        },
+        {
+          "label": "Polyurethane Foam Injection",
+          "href": "/services/polyurethane-foam-injection"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "hero",
+          "recipe": "recipe-a-service",
+          "props": {
+            "heading": "Polyurethane Foam Injection in Colorado Springs",
+            "sub": "Professional polyurethane foam injection for homes and businesses across Colorado Springs & surrounding Colorado.",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        },
+        {
+          "component": "richText",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "What is polyurethane foam injection?",
+            "paragraphs": [
+              "Polyurethane Foam Injection restores a sunken or uneven slab to its intended position without full replacement.",
+              "In Colorado Springs, expansive soils and freeze-thaw cycles are common reasons slabs settle unevenly over time."
+            ]
+          }
+        },
+        {
+          "component": "process",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "What to expect",
+            "steps": [
+              {
+                "title": "Inspection",
+                "body": "We identify why the slab moved before recommending a fix."
+              },
+              {
+                "title": "Treatment",
+                "body": "Polyurethane Foam Injection is performed with minimal disruption."
+              },
+              {
+                "title": "Cleanup",
+                "body": "The work area is left tidy and usable."
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/services/concrete-leveling",
+                "anchor": "Concrete Leveling"
+              },
+              {
+                "href": "/services/mudjacking",
+                "anchor": "Mudjacking"
+              },
+              {
+                "href": "/service-areas/colorado-springs",
+                "anchor": "Colorado Springs"
+              },
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              }
+            ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Request a polyurethane foam injection quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Ready to fix it? Talk to a Colorado Springs crew",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Polyurethane Foam Injection",
+          "serviceType": "Polyurethane Foam Injection",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "Colorado Springs Concrete Leveling",
+            "url": "https://coloradospringsconcreteleveling.com/"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "url": "https://coloradospringsconcreteleveling.com/services/polyurethane-foam-injection"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Polyurethane Foam Injection",
+              "item": "https://coloradospringsconcreteleveling.com/services/polyurethane-foam-injection"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:service-mudjacking",
+      "type": "service",
+      "slug": "/services/mudjacking",
+      "seo": {
+        "title": "Mudjacking Services in Colorado Springs, CO | Colorado…",
+        "description": "Mudjacking for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://coloradospringsconcreteleveling.com/services/mudjacking",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Mudjacking Services in Colorado Springs, CO | Colorado…",
+          "description": "Mudjacking for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/services/mudjacking",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Services",
+          "href": ""
+        },
+        {
+          "label": "Mudjacking",
+          "href": "/services/mudjacking"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "hero",
+          "recipe": "recipe-a-service",
+          "props": {
+            "heading": "Mudjacking in Colorado Springs",
+            "sub": "Professional mudjacking for homes and businesses across Colorado Springs & surrounding Colorado.",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        },
+        {
+          "component": "richText",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "What is mudjacking?",
+            "paragraphs": [
+              "Mudjacking restores a sunken or uneven slab to its intended position without full replacement.",
+              "In Colorado Springs, expansive soils and freeze-thaw cycles are common reasons slabs settle unevenly over time."
+            ]
+          }
+        },
+        {
+          "component": "process",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "What to expect",
+            "steps": [
+              {
+                "title": "Inspection",
+                "body": "We identify why the slab moved before recommending a fix."
+              },
+              {
+                "title": "Treatment",
+                "body": "Mudjacking is performed with minimal disruption."
+              },
+              {
+                "title": "Cleanup",
+                "body": "The work area is left tidy and usable."
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/services/concrete-leveling",
+                "anchor": "Concrete Leveling"
+              },
+              {
+                "href": "/services/polyurethane-foam-injection",
+                "anchor": "Polyurethane Foam Injection"
+              },
+              {
+                "href": "/service-areas/colorado-springs",
+                "anchor": "Colorado Springs"
+              },
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              }
+            ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Request a mudjacking quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Ready to fix it? Talk to a Colorado Springs crew",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Mudjacking",
+          "serviceType": "Mudjacking",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "Colorado Springs Concrete Leveling",
+            "url": "https://coloradospringsconcreteleveling.com/"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "url": "https://coloradospringsconcreteleveling.com/services/mudjacking"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Mudjacking",
+              "item": "https://coloradospringsconcreteleveling.com/services/mudjacking"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:service-driveway-leveling",
+      "type": "subservice",
+      "slug": "/services/concrete-leveling/driveway-leveling",
+      "seo": {
+        "title": "Driveway Leveling Services in Colorado Springs, CO |…",
+        "description": "Driveway Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://coloradospringsconcreteleveling.com/services/concrete-leveling/driveway-leveling",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Driveway Leveling Services in Colorado Springs, CO |…",
+          "description": "Driveway Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/services/concrete-leveling/driveway-leveling",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Services",
+          "href": ""
+        },
+        {
+          "label": "Concrete Leveling",
+          "href": "/services/concrete-leveling"
+        },
+        {
+          "label": "Driveway Leveling",
+          "href": "/services/concrete-leveling/driveway-leveling"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "hero",
+          "recipe": "recipe-a-service",
+          "props": {
+            "heading": "Driveway Leveling in Colorado Springs",
+            "sub": "Professional driveway leveling for homes and businesses across Colorado Springs & surrounding Colorado.",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        },
+        {
+          "component": "richText",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "What is driveway leveling?",
+            "paragraphs": [
+              "Driveway Leveling restores a sunken or uneven slab to its intended position without full replacement.",
+              "In Colorado Springs, expansive soils and freeze-thaw cycles are common reasons slabs settle unevenly over time."
+            ]
+          }
+        },
+        {
+          "component": "process",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "What to expect",
+            "steps": [
+              {
+                "title": "Inspection",
+                "body": "We identify why the slab moved before recommending a fix."
+              },
+              {
+                "title": "Treatment",
+                "body": "Driveway Leveling is performed with minimal disruption."
+              },
+              {
+                "title": "Cleanup",
+                "body": "The work area is left tidy and usable."
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              }
+            ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Request a driveway leveling quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Ready to fix it? Talk to a Colorado Springs crew",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Driveway Leveling",
+          "serviceType": "Driveway Leveling",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "Colorado Springs Concrete Leveling",
+            "url": "https://coloradospringsconcreteleveling.com/"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "url": "https://coloradospringsconcreteleveling.com/services/concrete-leveling/driveway-leveling"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Concrete Leveling",
+              "item": "https://coloradospringsconcreteleveling.com/services/concrete-leveling"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Driveway Leveling",
+              "item": "https://coloradospringsconcreteleveling.com/services/concrete-leveling/driveway-leveling"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:service-garage-floor-leveling",
+      "type": "subservice",
+      "slug": "/services/concrete-leveling/garage-floor-leveling",
+      "seo": {
+        "title": "Garage Floor Leveling Services in Colorado Springs, CO |…",
+        "description": "Garage Floor Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://coloradospringsconcreteleveling.com/services/concrete-leveling/garage-floor-leveling",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Garage Floor Leveling Services in Colorado Springs, CO |…",
+          "description": "Garage Floor Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/services/concrete-leveling/garage-floor-leveling",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Services",
+          "href": ""
+        },
+        {
+          "label": "Concrete Leveling",
+          "href": "/services/concrete-leveling"
+        },
+        {
+          "label": "Garage Floor Leveling",
+          "href": "/services/concrete-leveling/garage-floor-leveling"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "hero",
+          "recipe": "recipe-a-service",
+          "props": {
+            "heading": "Garage Floor Leveling in Colorado Springs",
+            "sub": "Professional garage floor leveling for homes and businesses across Colorado Springs & surrounding Colorado.",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        },
+        {
+          "component": "richText",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "What is garage floor leveling?",
+            "paragraphs": [
+              "Garage Floor Leveling restores a sunken or uneven slab to its intended position without full replacement.",
+              "In Colorado Springs, expansive soils and freeze-thaw cycles are common reasons slabs settle unevenly over time."
+            ]
+          }
+        },
+        {
+          "component": "process",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "What to expect",
+            "steps": [
+              {
+                "title": "Inspection",
+                "body": "We identify why the slab moved before recommending a fix."
+              },
+              {
+                "title": "Treatment",
+                "body": "Garage Floor Leveling is performed with minimal disruption."
+              },
+              {
+                "title": "Cleanup",
+                "body": "The work area is left tidy and usable."
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              }
+            ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Request a garage floor leveling quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Ready to fix it? Talk to a Colorado Springs crew",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Garage Floor Leveling",
+          "serviceType": "Garage Floor Leveling",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "Colorado Springs Concrete Leveling",
+            "url": "https://coloradospringsconcreteleveling.com/"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "url": "https://coloradospringsconcreteleveling.com/services/concrete-leveling/garage-floor-leveling"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Services"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Concrete Leveling",
+              "item": "https://coloradospringsconcreteleveling.com/services/concrete-leveling"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Garage Floor Leveling",
+              "item": "https://coloradospringsconcreteleveling.com/services/concrete-leveling/garage-floor-leveling"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:geo-colorado-springs",
+      "type": "location",
+      "slug": "/service-areas/colorado-springs",
+      "seo": {
+        "title": "Concrete Leveling in Colorado Springs, CO — Local Crew |…",
+        "description": "Concrete leveling and slab repair in Colorado Springs. Local service, free quotes, and clear scope before work begins.",
+        "canonical": "https://coloradospringsconcreteleveling.com/service-areas/colorado-springs",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Concrete Leveling in Colorado Springs, CO — Local Crew |…",
+          "description": "Concrete leveling and slab repair in Colorado Springs. Local service, free quotes, and clear scope before work begins.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/service-areas/colorado-springs",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Service Areas",
+          "href": ""
+        },
+        {
+          "label": "Colorado Springs",
+          "href": "/service-areas/colorado-springs"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "hero",
+          "recipe": "recipe-a-location",
+          "props": {
+            "heading": "Concrete Leveling in Colorado Springs",
+            "sub": "Serving Colorado Springs and nearby neighborhoods with concrete leveling and slab repair.",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        },
+        {
+          "component": "richText",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Concrete leveling for Colorado Springs",
+            "paragraphs": [
+              "We provide concrete leveling throughout Colorado Springs.",
+              "Local soil movement and drainage patterns influence how and why slabs settle here."
+            ]
+          }
+        },
+        {
+          "component": "serviceGrid",
+          "recipe": "recipe-a-compact",
+          "props": {
+            "heading": "Services available here",
+            "services": [
+              {
+                "name": "Concrete Leveling",
+                "href": "/services/concrete-leveling",
+                "blurb": ""
+              },
+              {
+                "name": "Polyurethane Foam Injection",
+                "href": "/services/polyurethane-foam-injection",
+                "blurb": ""
+              },
+              {
+                "name": "Mudjacking",
+                "href": "/services/mudjacking",
+                "blurb": ""
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/services/concrete-leveling",
+                "anchor": "Concrete Leveling"
+              },
+              {
+                "href": "/services/polyurethane-foam-injection",
+                "anchor": "Polyurethane Foam Injection"
+              },
+              {
+                "href": "/services/mudjacking",
+                "anchor": "Mudjacking"
+              },
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              },
+              {
+                "href": "/service-areas/monument",
+                "anchor": "Monument"
+              },
+              {
+                "href": "/service-areas/fountain",
+                "anchor": "Fountain"
+              }
+            ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Get a quote in Colorado Springs",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Serving Colorado Springs — get a free estimate",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Colorado Springs",
+          "serviceType": "Colorado Springs",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "Colorado Springs Concrete Leveling",
+            "url": "https://coloradospringsconcreteleveling.com/"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "url": "https://coloradospringsconcreteleveling.com/service-areas/colorado-springs"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Colorado Springs",
+              "item": "https://coloradospringsconcreteleveling.com/service-areas/colorado-springs"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:geo-monument",
+      "type": "location",
+      "slug": "/service-areas/monument",
+      "seo": {
+        "title": "Concrete Leveling in Monument, CO — Local Crew | Colorado…",
+        "description": "Concrete leveling and slab repair in Monument. Local service, free quotes, and clear scope before work begins.",
+        "canonical": "https://coloradospringsconcreteleveling.com/service-areas/monument",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Concrete Leveling in Monument, CO — Local Crew | Colorado…",
+          "description": "Concrete leveling and slab repair in Monument. Local service, free quotes, and clear scope before work begins.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/service-areas/monument",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Service Areas",
+          "href": ""
+        },
+        {
+          "label": "Monument",
+          "href": "/service-areas/monument"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "hero",
+          "recipe": "recipe-a-location",
+          "props": {
+            "heading": "Concrete Leveling in Monument",
+            "sub": "Serving Monument and nearby neighborhoods with concrete leveling and slab repair.",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        },
+        {
+          "component": "richText",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Concrete leveling for Monument",
+            "paragraphs": [
+              "We provide concrete leveling throughout Monument.",
+              "Local soil movement and drainage patterns influence how and why slabs settle here."
+            ]
+          }
+        },
+        {
+          "component": "serviceGrid",
+          "recipe": "recipe-a-compact",
+          "props": {
+            "heading": "Services available here",
+            "services": [
+              {
+                "name": "Concrete Leveling",
+                "href": "/services/concrete-leveling",
+                "blurb": ""
+              },
+              {
+                "name": "Polyurethane Foam Injection",
+                "href": "/services/polyurethane-foam-injection",
+                "blurb": ""
+              },
+              {
+                "name": "Mudjacking",
+                "href": "/services/mudjacking",
+                "blurb": ""
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/services/concrete-leveling",
+                "anchor": "Concrete Leveling"
+              },
+              {
+                "href": "/services/polyurethane-foam-injection",
+                "anchor": "Polyurethane Foam Injection"
+              },
+              {
+                "href": "/services/mudjacking",
+                "anchor": "Mudjacking"
+              },
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              },
+              {
+                "href": "/service-areas/colorado-springs",
+                "anchor": "Colorado Springs"
+              },
+              {
+                "href": "/service-areas/fountain",
+                "anchor": "Fountain"
+              }
+            ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Get a quote in Monument",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Serving Monument — get a free estimate",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Monument",
+          "serviceType": "Monument",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "Colorado Springs Concrete Leveling",
+            "url": "https://coloradospringsconcreteleveling.com/"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "url": "https://coloradospringsconcreteleveling.com/service-areas/monument"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Monument",
+              "item": "https://coloradospringsconcreteleveling.com/service-areas/monument"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:geo-fountain",
+      "type": "location",
+      "slug": "/service-areas/fountain",
+      "seo": {
+        "title": "Concrete Leveling in Fountain, CO — Local Crew | Colorado…",
+        "description": "Concrete leveling and slab repair in Fountain. Local service, free quotes, and clear scope before work begins.",
+        "canonical": "https://coloradospringsconcreteleveling.com/service-areas/fountain",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Concrete Leveling in Fountain, CO — Local Crew | Colorado…",
+          "description": "Concrete leveling and slab repair in Fountain. Local service, free quotes, and clear scope before work begins.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/service-areas/fountain",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Service Areas",
+          "href": ""
+        },
+        {
+          "label": "Fountain",
+          "href": "/service-areas/fountain"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "hero",
+          "recipe": "recipe-a-location",
+          "props": {
+            "heading": "Concrete Leveling in Fountain",
+            "sub": "Serving Fountain and nearby neighborhoods with concrete leveling and slab repair.",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        },
+        {
+          "component": "richText",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Concrete leveling for Fountain",
+            "paragraphs": [
+              "We provide concrete leveling throughout Fountain.",
+              "Local soil movement and drainage patterns influence how and why slabs settle here."
+            ]
+          }
+        },
+        {
+          "component": "serviceGrid",
+          "recipe": "recipe-a-compact",
+          "props": {
+            "heading": "Services available here",
+            "services": [
+              {
+                "name": "Concrete Leveling",
+                "href": "/services/concrete-leveling",
+                "blurb": ""
+              },
+              {
+                "name": "Polyurethane Foam Injection",
+                "href": "/services/polyurethane-foam-injection",
+                "blurb": ""
+              },
+              {
+                "name": "Mudjacking",
+                "href": "/services/mudjacking",
+                "blurb": ""
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/services/concrete-leveling",
+                "anchor": "Concrete Leveling"
+              },
+              {
+                "href": "/services/polyurethane-foam-injection",
+                "anchor": "Polyurethane Foam Injection"
+              },
+              {
+                "href": "/services/mudjacking",
+                "anchor": "Mudjacking"
+              },
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              },
+              {
+                "href": "/service-areas/colorado-springs",
+                "anchor": "Colorado Springs"
+              },
+              {
+                "href": "/service-areas/monument",
+                "anchor": "Monument"
+              }
+            ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Get a quote in Fountain",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Serving Fountain — get a free estimate",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Fountain",
+          "serviceType": "Fountain",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "Colorado Springs Concrete Leveling",
+            "url": "https://coloradospringsconcreteleveling.com/"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "url": "https://coloradospringsconcreteleveling.com/service-areas/fountain"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Fountain",
+              "item": "https://coloradospringsconcreteleveling.com/service-areas/fountain"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:geo-falcon",
+      "type": "location",
+      "slug": "/service-areas/falcon",
+      "seo": {
+        "title": "Concrete Leveling in Falcon, CO — Local Crew | Colorado…",
+        "description": "Concrete leveling and slab repair in Falcon. Local service, free quotes, and clear scope before work begins.",
+        "canonical": "https://coloradospringsconcreteleveling.com/service-areas/falcon",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Concrete Leveling in Falcon, CO — Local Crew | Colorado…",
+          "description": "Concrete leveling and slab repair in Falcon. Local service, free quotes, and clear scope before work begins.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/service-areas/falcon",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Service Areas",
+          "href": ""
+        },
+        {
+          "label": "Falcon",
+          "href": "/service-areas/falcon"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "hero",
+          "recipe": "recipe-a-location",
+          "props": {
+            "heading": "Concrete Leveling in Falcon",
+            "sub": "Serving Falcon and nearby neighborhoods with concrete leveling and slab repair.",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        },
+        {
+          "component": "richText",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Concrete leveling for Falcon",
+            "paragraphs": [
+              "We provide concrete leveling throughout Falcon.",
+              "Local soil movement and drainage patterns influence how and why slabs settle here."
+            ]
+          }
+        },
+        {
+          "component": "serviceGrid",
+          "recipe": "recipe-a-compact",
+          "props": {
+            "heading": "Services available here",
+            "services": [
+              {
+                "name": "Concrete Leveling",
+                "href": "/services/concrete-leveling",
+                "blurb": ""
+              },
+              {
+                "name": "Polyurethane Foam Injection",
+                "href": "/services/polyurethane-foam-injection",
+                "blurb": ""
+              },
+              {
+                "name": "Mudjacking",
+                "href": "/services/mudjacking",
+                "blurb": ""
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/services/concrete-leveling",
+                "anchor": "Concrete Leveling"
+              },
+              {
+                "href": "/services/polyurethane-foam-injection",
+                "anchor": "Polyurethane Foam Injection"
+              },
+              {
+                "href": "/services/mudjacking",
+                "anchor": "Mudjacking"
+              },
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              },
+              {
+                "href": "/service-areas/colorado-springs",
+                "anchor": "Colorado Springs"
+              },
+              {
+                "href": "/service-areas/monument",
+                "anchor": "Monument"
+              }
+            ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Get a quote in Falcon",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Serving Falcon — get a free estimate",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "name": "Falcon",
+          "serviceType": "Falcon",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "Colorado Springs Concrete Leveling",
+            "url": "https://coloradospringsconcreteleveling.com/"
+          },
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "url": "https://coloradospringsconcreteleveling.com/service-areas/falcon"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Service Areas"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Falcon",
+              "item": "https://coloradospringsconcreteleveling.com/service-areas/falcon"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:about",
+      "type": "about",
+      "slug": "/about",
+      "seo": {
+        "title": "About Colorado Springs Concrete Leveling | Concrete Leveling…",
+        "description": "Colorado Springs Concrete Leveling provides concrete leveling and slab repair across Colorado Springs & surrounding Colorado. Learn about our approach.",
+        "canonical": "https://coloradospringsconcreteleveling.com/about",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "About Colorado Springs Concrete Leveling | Concrete Leveling…",
+          "description": "Colorado Springs Concrete Leveling provides concrete leveling and slab repair across Colorado Springs & surrounding Colorado. Learn about our approach.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/about",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "About",
+          "href": "/about"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "pageHeader",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "About Colorado Springs Concrete Leveling"
+          }
+        },
+        {
+          "component": "richText",
+          "recipe": "recipe-a",
+          "props": {
+            "paragraphs": [
+              "Colorado Springs Concrete Leveling connects Colorado Springs property owners with concrete leveling and slab repair services.",
+              "We focus on Colorado Springs & surrounding Colorado and match each project to an appropriate leveling method."
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "recipe-a-commitment",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being done and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Tell us about your project",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "@id": "https://coloradospringsconcreteleveling.com/#business",
+          "name": "Colorado Springs Concrete Leveling",
+          "url": "https://coloradospringsconcreteleveling.com/",
+          "telephone": "{{TRACKING_PHONE}}",
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "knowsAbout": [
+            "Concrete Leveling",
+            "Polyurethane Foam Injection",
+            "Mudjacking",
+            "Driveway Leveling",
+            "Garage Floor Leveling"
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "url": "https://coloradospringsconcreteleveling.com/about"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "About",
+              "item": "https://coloradospringsconcreteleveling.com/about"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:contact",
+      "type": "contact",
+      "slug": "/contact",
+      "seo": {
+        "title": "Contact Colorado Springs Concrete Leveling | Free Concrete…",
+        "description": "Contact Colorado Springs Concrete Leveling for a free concrete leveling estimate in Colorado Springs and Colorado Springs & surrounding Colorado.",
+        "canonical": "https://coloradospringsconcreteleveling.com/contact",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Contact Colorado Springs Concrete Leveling | Free Concrete…",
+          "description": "Contact Colorado Springs Concrete Leveling for a free concrete leveling estimate in Colorado Springs and Colorado Springs & surrounding Colorado.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/contact",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "pageHeader",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Contact us for a free quote"
+          }
+        },
+        {
+          "component": "contactInfo",
+          "recipe": "recipe-a",
+          "props": {
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "serviceArea": "Colorado Springs & surrounding Colorado"
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "recipe-a-full",
+          "props": {
+            "heading": "Request a free estimate",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "@id": "https://coloradospringsconcreteleveling.com/#business",
+          "name": "Colorado Springs Concrete Leveling",
+          "url": "https://coloradospringsconcreteleveling.com/",
+          "telephone": "{{TRACKING_PHONE}}",
+          "areaServed": [
+            {
+              "@type": "City",
+              "name": "Colorado Springs"
+            },
+            {
+              "@type": "City",
+              "name": "Monument"
+            },
+            {
+              "@type": "City",
+              "name": "Fountain"
+            },
+            {
+              "@type": "City",
+              "name": "Falcon"
+            }
+          ],
+          "knowsAbout": [
+            "Concrete Leveling",
+            "Polyurethane Foam Injection",
+            "Mudjacking",
+            "Driveway Leveling",
+            "Garage Floor Leveling"
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "url": "https://coloradospringsconcreteleveling.com/contact"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Contact",
+              "item": "https://coloradospringsconcreteleveling.com/contact"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:faq",
+      "type": "faq",
+      "slug": "/faq",
+      "seo": {
+        "title": "Concrete Leveling FAQs | Colorado Springs Concrete Leveling",
+        "description": "Answers to common questions about concrete leveling in Colorado Springs: cost, process, durability, and service area.",
+        "canonical": "https://coloradospringsconcreteleveling.com/faq",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Concrete Leveling FAQs | Colorado Springs Concrete Leveling",
+          "description": "Answers to common questions about concrete leveling in Colorado Springs: cost, process, durability, and service area.",
+          "type": "website",
+          "url": "https://coloradospringsconcreteleveling.com/faq",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "FAQ",
+          "href": "/faq"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "pageHeader",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Concrete Leveling — Frequently Asked Questions"
+          }
+        },
+        {
+          "component": "faq",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Common questions",
+            "items": [
+              {
+                "q": "How long does concrete leveling take?",
+                "a": "Most residential jobs are completed in a few hours and the surface is usable soon after."
+              },
+              {
+                "q": "Is leveling cheaper than replacing the concrete?",
+                "a": "It is typically less costly and less disruptive than tear-out and replacement when the slab is sound."
+              },
+              {
+                "q": "Why did my concrete sink in the first place?",
+                "a": "Common causes include soil settlement, poor drainage, and freeze-thaw cycles seen around Colorado Springs."
+              },
+              {
+                "q": "How long does the repair last?",
+                "a": "When the underlying cause is addressed, a properly leveled slab can stay stable for years."
+              },
+              {
+                "q": "Do you serve my area?",
+                "a": "We cover Colorado Springs & surrounding Colorado. Contact us to confirm your address."
+              }
+            ]
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Still have questions? Ask us directly",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How long does concrete leveling take?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most residential jobs are completed in a few hours and the surface is usable soon after."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is leveling cheaper than replacing the concrete?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is typically less costly and less disruptive than tear-out and replacement when the slab is sound."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why did my concrete sink in the first place?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Common causes include soil settlement, poor drainage, and freeze-thaw cycles seen around Colorado Springs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long does the repair last?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "When the underlying cause is addressed, a properly leveled slab can stay stable for years."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you serve my area?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We cover Colorado Springs & surrounding Colorado. Contact us to confirm your address."
+              }
+            }
+          ]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "FAQ",
+              "item": "https://coloradospringsconcreteleveling.com/faq"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:guide:why-does-concrete-sink",
+      "type": "guide",
+      "slug": "/guides/why-does-concrete-sink",
+      "seo": {
+        "title": "Why Does Concrete Sink | Colorado Springs Concrete Leveling",
+        "description": "Why Does Concrete Sink: practical guidance for Colorado Springs property owners, with local context on why slabs settle.",
+        "canonical": "https://coloradospringsconcreteleveling.com/guides/why-does-concrete-sink",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Why Does Concrete Sink | Colorado Springs Concrete Leveling",
+          "description": "Why Does Concrete Sink: practical guidance for Colorado Springs property owners, with local context on why slabs settle.",
+          "type": "article",
+          "url": "https://coloradospringsconcreteleveling.com/guides/why-does-concrete-sink",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Guides",
+          "href": ""
+        },
+        {
+          "label": "Why Does Concrete Sink",
+          "href": "/guides/why-does-concrete-sink"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "pageHeader",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Why Does Concrete Sink"
+          }
+        },
+        {
+          "component": "guideBody",
+          "recipe": "recipe-a",
+          "props": {
+            "paragraphs": [
+              "This guide explains why does concrete sink for property owners in Colorado Springs.",
+              "Understanding the cause helps you choose the right repair and avoid repeat problems.",
+              "Local factors — soil type, drainage, and seasonal freeze-thaw — all play a role."
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/services/concrete-leveling",
+                "anchor": "Concrete Leveling"
+              },
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              }
+            ]
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Have a slab problem in Colorado Springs?",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "Why Does Concrete Sink",
+          "about": "Why Does Concrete Sink",
+          "url": "https://coloradospringsconcreteleveling.com/guides/why-does-concrete-sink",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Colorado Springs Concrete Leveling"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Why Does Concrete Sink",
+              "item": "https://coloradospringsconcreteleveling.com/guides/why-does-concrete-sink"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:guide:mudjacking-vs-polyurethane",
+      "type": "guide",
+      "slug": "/guides/mudjacking-vs-polyurethane",
+      "seo": {
+        "title": "Mudjacking vs Polyurethane | Colorado Springs Concrete…",
+        "description": "Mudjacking vs Polyurethane: practical guidance for Colorado Springs property owners, with local context on why slabs settle.",
+        "canonical": "https://coloradospringsconcreteleveling.com/guides/mudjacking-vs-polyurethane",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Mudjacking vs Polyurethane | Colorado Springs Concrete…",
+          "description": "Mudjacking vs Polyurethane: practical guidance for Colorado Springs property owners, with local context on why slabs settle.",
+          "type": "article",
+          "url": "https://coloradospringsconcreteleveling.com/guides/mudjacking-vs-polyurethane",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Guides",
+          "href": ""
+        },
+        {
+          "label": "Mudjacking vs Polyurethane",
+          "href": "/guides/mudjacking-vs-polyurethane"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "pageHeader",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Mudjacking vs Polyurethane"
+          }
+        },
+        {
+          "component": "guideBody",
+          "recipe": "recipe-a",
+          "props": {
+            "paragraphs": [
+              "This guide explains mudjacking vs polyurethane for property owners in Colorado Springs.",
+              "Understanding the cause helps you choose the right repair and avoid repeat problems.",
+              "Local factors — soil type, drainage, and seasonal freeze-thaw — all play a role."
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/services/concrete-leveling",
+                "anchor": "Concrete Leveling"
+              },
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              }
+            ]
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Have a slab problem in Colorado Springs?",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "Mudjacking vs Polyurethane",
+          "about": "Mudjacking vs Polyurethane",
+          "url": "https://coloradospringsconcreteleveling.com/guides/mudjacking-vs-polyurethane",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Colorado Springs Concrete Leveling"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Mudjacking vs Polyurethane",
+              "item": "https://coloradospringsconcreteleveling.com/guides/mudjacking-vs-polyurethane"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    },
+    {
+      "id": "page:guide:cost-to-level-a-concrete-driveway",
+      "type": "guide",
+      "slug": "/guides/cost-to-level-a-concrete-driveway",
+      "seo": {
+        "title": "Cost to Level a Concrete Driveway | Colorado Springs…",
+        "description": "Cost to Level a Concrete Driveway: practical guidance for Colorado Springs property owners, with local context on why slabs settle.",
+        "canonical": "https://coloradospringsconcreteleveling.com/guides/cost-to-level-a-concrete-driveway",
+        "robots": "index,follow",
+        "openGraph": {
+          "title": "Cost to Level a Concrete Driveway | Colorado Springs…",
+          "description": "Cost to Level a Concrete Driveway: practical guidance for Colorado Springs property owners, with local context on why slabs settle.",
+          "type": "article",
+          "url": "https://coloradospringsconcreteleveling.com/guides/cost-to-level-a-concrete-driveway",
+          "siteName": "Colorado Springs Concrete Leveling"
+        }
+      },
+      "breadcrumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Guides",
+          "href": ""
+        },
+        {
+          "label": "Cost to Level a Concrete Driveway",
+          "href": "/guides/cost-to-level-a-concrete-driveway"
+        }
+      ],
+      "blocks": [
+        {
+          "component": "pageHeader",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Cost to Level a Concrete Driveway"
+          }
+        },
+        {
+          "component": "guideBody",
+          "recipe": "recipe-a",
+          "props": {
+            "paragraphs": [
+              "This guide explains cost to level a concrete driveway for property owners in Colorado Springs.",
+              "Understanding the cause helps you choose the right repair and avoid repeat problems.",
+              "Local factors — soil type, drainage, and seasonal freeze-thaw — all play a role."
+            ]
+          }
+        },
+        {
+          "component": "relatedLinks",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Related",
+            "links": [
+              {
+                "href": "/services/concrete-leveling",
+                "anchor": "Concrete Leveling"
+              },
+              {
+                "href": "/contact",
+                "anchor": "Get a free quote"
+              }
+            ]
+          }
+        },
+        {
+          "component": "ctaBanner",
+          "recipe": "recipe-a",
+          "props": {
+            "heading": "Have a slab problem in Colorado Springs?",
+            "phoneToken": "{{TRACKING_PHONE}}",
+            "primaryCta": "call"
+          }
+        }
+      ],
+      "jsonLd": [
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "Cost to Level a Concrete Driveway",
+          "about": "Cost to Level a Concrete Driveway",
+          "url": "https://coloradospringsconcreteleveling.com/guides/cost-to-level-a-concrete-driveway",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Colorado Springs Concrete Leveling"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://coloradospringsconcreteleveling.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Guides"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Cost to Level a Concrete Driveway",
+              "item": "https://coloradospringsconcreteleveling.com/guides/cost-to-level-a-concrete-driveway"
+            }
+          ]
+        }
+      ],
+      "indexable": true
+    }
+  ],
+  "sitemap": [
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/",
+      "changefreq": "weekly",
+      "priority": 1
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/services/concrete-leveling",
+      "changefreq": "weekly",
+      "priority": 0.8
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/services/polyurethane-foam-injection",
+      "changefreq": "weekly",
+      "priority": 0.8
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/services/mudjacking",
+      "changefreq": "weekly",
+      "priority": 0.8
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/services/concrete-leveling/driveway-leveling",
+      "changefreq": "weekly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/services/concrete-leveling/garage-floor-leveling",
+      "changefreq": "weekly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/service-areas/colorado-springs",
+      "changefreq": "weekly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/service-areas/monument",
+      "changefreq": "weekly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/service-areas/fountain",
+      "changefreq": "weekly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/service-areas/falcon",
+      "changefreq": "weekly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/about",
+      "changefreq": "weekly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/contact",
+      "changefreq": "weekly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/faq",
+      "changefreq": "monthly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/guides/why-does-concrete-sink",
+      "changefreq": "monthly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/guides/mudjacking-vs-polyurethane",
+      "changefreq": "monthly",
+      "priority": 0.6
+    },
+    {
+      "loc": "https://coloradospringsconcreteleveling.com/guides/cost-to-level-a-concrete-driveway",
+      "changefreq": "monthly",
+      "priority": 0.6
+    }
+  ],
+  "provenance": {
+    "assetId": "asset_01HZX_CONCRETE_LEVELING_COS",
+    "researchRunId": "research_run_2026_07_cos_concrete",
+    "scoringRunId": "scoring_run_2026_07_cos_concrete",
+    "evidenceBundleId": null,
+    "approvedAt": "2026-08-01T17:30:00Z",
+    "hasTrustEvidence": false
+  }
+}

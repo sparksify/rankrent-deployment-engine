@@ -1,0 +1,40 @@
+---
+import { model } from "../lib/model.ts";
+const { footerLinks, pages, site } = model;
+
+const typeOf = (id: string) => pages.find((p) => p.id === id)?.type;
+const group = (types: string[]) =>
+  footerLinks.filter((l) => types.includes(typeOf(l.targetPageId) ?? ""));
+
+const services = group(["service", "subservice"]);
+const areas = group(["location"]);
+const resources = group(["guide", "faq", "about", "contact"]);
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h3>{site.name}</h3>
+        <p style="color:#cfe0ec">{site.tagline}</p>
+        <p><a class="btn btn--call" href={`tel:${site.phoneToken}`} data-cta="call">Call now</a></p>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <ul>{services.map((l) => <li><a href={l.href}>{l.anchor}</a></li>)}</ul>
+      </div>
+      <div>
+        <h3>Service Areas</h3>
+        <ul>{areas.map((l) => <li><a href={l.href}>{l.anchor}</a></li>)}</ul>
+      </div>
+      <div>
+        <h3>More</h3>
+        <ul>{resources.map((l) => <li><a href={l.href}>{l.anchor}</a></li>)}</ul>
+      </div>
+    </div>
+    <div class="legal">
+      <div class="container" style="padding:0">
+        <p>{site.name} — serving {site.serviceAreaLabel}. This is a lead-generation site.</p>
+      </div>
+    </div>
+  </div>
+</footer>

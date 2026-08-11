@@ -1,0 +1,13 @@
+---
+const { heading, areas = [], recipe = "recipe-a" } = Astro.props;
+---
+<section class="section" data-recipe={recipe}>
+  <div class="container">
+    {heading && <h2>{heading}</h2>}
+    <div class="grid grid--3">
+      {areas.map((a: any) => (
+        <a class="card" href={a.href}><h3>{a.city}</h3></a>
+      ))}
+    </div>
+  </div>
+</section>

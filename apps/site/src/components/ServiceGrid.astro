@@ -1,0 +1,17 @@
+---
+const { heading, services = [], recipe = "recipe-a" } = Astro.props;
+const alt = recipe.includes("children");
+---
+<section class:list={["section", { "section--alt": alt }]} data-recipe={recipe}>
+  <div class="container">
+    {heading && <h2>{heading}</h2>}
+    <div class="grid grid--3">
+      {services.map((s: any) => (
+        <a class="card" href={s.href}>
+          <h3>{s.name}</h3>
+          {s.blurb && <p class="muted">{s.blurb}</p>}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

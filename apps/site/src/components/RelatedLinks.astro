@@ -1,0 +1,15 @@
+---
+const { heading, links = [], recipe = "recipe-a" } = Astro.props;
+---
+{links.length > 0 && (
+  <section class="section section--alt" data-recipe={recipe}>
+    <div class="container">
+      {heading && <h2>{heading}</h2>}
+      <ul>
+        {links.map((l: any) => (
+          <li><a href={l.href}>{l.anchor || l.href}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

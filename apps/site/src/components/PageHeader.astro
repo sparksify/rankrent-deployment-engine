@@ -1,0 +1,8 @@
+---
+const { heading, recipe = "recipe-a" } = Astro.props;
+---
+<section class="section" data-recipe={recipe}>
+  <div class="container">
+    <h1>{heading}</h1>
+  </div>
+</section>

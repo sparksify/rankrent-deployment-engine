@@ -1,0 +1,41 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { model } from "../lib/model.ts";
+
+const { page } = Astro.props;
+const seo = page.seo;
+const jsonLd: Record<string, any>[] = page.jsonLd ?? [];
+---
+<!doctype html>
+<html lang={model.site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <meta name="robots" content={seo.robots} />
+    <link rel="canonical" href={seo.canonical} />
+
+    <meta property="og:title" content={seo.openGraph.title} />
+    <meta property="og:description" content={seo.openGraph.description} />
+    <meta property="og:type" content={seo.openGraph.type} />
+    <meta property="og:url" content={seo.openGraph.url} />
+    <meta property="og:site_name" content={seo.openGraph.siteName} />
+    <meta name="twitter:card" content="summary" />
+
+    {jsonLd.map((node) => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(node)} />
+    ))}
+  </head>
+  <body>
+    <Header />
+    <Breadcrumbs crumbs={page.breadcrumbs} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

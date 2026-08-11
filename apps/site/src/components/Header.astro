@@ -1,0 +1,13 @@
+---
+import { model } from "../lib/model.ts";
+const { nav, site } = model;
+---
+<header class="site-header">
+  <div class="container">
+    <a class="brand-name" href="/">{site.name}</a>
+    <nav aria-label="Primary">
+      {nav.map((l) => <a href={l.href}>{l.anchor}</a>)}
+      <a class="btn btn--call" href={`tel:${site.phoneToken}`} data-cta="call">Call now</a>
+    </nav>
+  </div>
+</header>

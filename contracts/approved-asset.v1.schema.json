@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rankrent.dev/contracts/approved-asset.v1.schema.json",
+  "title": "ApprovedAsset",
+  "description": "Versioned contract (v1) that forms the ONLY boundary between RankRent Intelligence V2 (research/scoring/approval) and RankRent Deployment Engine (site compilation). It describes an APPROVED opportunity to be deployed. It intentionally excludes deployment-specific concerns (hosting, DNS, tracking numbers, component recipes) — those belong to the Deployment Engine, not the contract. Intelligence responsibilities (discovery, scoring, portfolio construction) are also out of scope; by the time an asset reaches this contract those decisions are already made.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "identity",
+    "targetMarket",
+    "primaryService",
+    "primaryGeography",
+    "primaryKeyword",
+    "portfolio",
+    "provenance"
+  ],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Semantic version of the ApprovedAsset contract this document conforms to."
+    },
+    "identity": {
+      "type": "object",
+      "description": "Stable identifiers for the approved asset. NOT a brand/site name — the Deployment Engine derives brand identity in the Blueprint. These are opaque handles for correlation.",
+      "additionalProperties": false,
+      "required": ["assetId"],
+      "properties": {
+        "assetId": {
+          "type": "string",
+          "description": "Globally unique, stable identifier for this approved asset. Used for correlation, versioning, and telemetry across both systems.",
+          "minLength": 1
+        },
+        "codename": {
+          "type": "string",
+          "description": "Optional human-friendly slug for logs and dashboards (e.g. 'concrete-leveling-cos'). Not user-facing."
+        }
+      }
+    },
+    "targetMarket": {
+      "type": "object",
+      "description": "The market/vertical this asset serves. Describes the industry, not the individual business (there is no renter yet at deploy time).",
+      "additionalProperties": false,
+      "required": ["niche"],
+      "properties": {
+        "niche": {
+          "type": "string",
+          "description": "The service industry / vertical, e.g. 'Concrete Leveling'.",
+          "minLength": 1
+        },
+        "customerType": {
+          "type": "string",
+          "enum": ["residential", "commercial", "both"],
+          "description": "Primary end-customer type the market serves."
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["emergency", "high", "considered", "low"],
+          "description": "Buyer urgency profile — informs conversion architecture (e.g. emergency niches emphasize call CTAs)."
+        }
+      }
+    },
+    "primaryService": {
+      "type": "object",
+      "description": "The primary service the asset ranks/converts for, plus optional supporting service seeds that inform the service hierarchy. The Deployment Engine owns final page-tree expansion.",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Canonical primary service name, e.g. 'Concrete Leveling'.",
+          "minLength": 1
+        },
+        "supportingServices": {
+          "type": "array",
+          "description": "Optional related service seeds (e.g. 'Polyjacking', 'Slab Jacking'). Seeds only — not a final page list.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "relationship": {
+                "type": "string",
+                "enum": ["sibling", "subservice", "adjacent"],
+                "description": "How this service relates to the primary service."
+              }
+            }
+          }
+        }
+      }
+    },
+    "primaryGeography": {
+      "type": "object",
+      "description": "The primary geography the asset targets, plus optional nearby-area seeds for the service-area hierarchy.",
+      "additionalProperties": false,
+      "required": ["city", "region", "country"],
+      "properties": {
+        "city": { "type": "string", "minLength": 1, "description": "Primary city, e.g. 'Colorado Springs'." },
+        "region": { "type": "string", "minLength": 1, "description": "State/province, e.g. 'Colorado' (or ISO subdivision code 'CO')." },
+        "regionCode": { "type": "string", "description": "Short region code, e.g. 'CO'. Optional; used in metadata/schema." },
+        "country": { "type": "string", "minLength": 1, "description": "Country name or ISO code, e.g. 'US'." },
+        "geo": {
+          "type": "object",
+          "description": "Optional approximate centroid for the primary geography. Used for schema areaServed only; never presented as a business address.",
+          "additionalProperties": false,
+          "required": ["lat", "lng"],
+          "properties": {
+            "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+            "lng": { "type": "number", "minimum": -180, "maximum": 180 }
+          }
+        },
+        "nearbyAreas": {
+          "type": "array",
+          "description": "Optional nearby cities/neighborhoods that seed service-area pages. Seeds only.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["city"],
+            "properties": {
+              "city": { "type": "string", "minLength": 1 },
+              "relationship": {
+                "type": "string",
+                "enum": ["suburb", "neighboring-city", "county", "neighborhood"],
+                "description": "Relationship to the primary geography."
+              }
+            }
+          }
+        }
+      }
+    },
+    "primaryKeyword": {
+      "type": "object",
+      "description": "The head keyword the asset is approved to compete for, with optional supporting keyword seeds. Keyword MARKET SELECTION happened upstream; this is the already-chosen target.",
+      "additionalProperties": false,
+      "required": ["phrase"],
+      "properties": {
+        "phrase": {
+          "type": "string",
+          "description": "Primary target phrase, e.g. 'concrete leveling colorado springs'.",
+          "minLength": 1
+        },
+        "intent": {
+          "type": "string",
+          "enum": ["transactional", "commercial", "informational", "navigational"],
+          "description": "Dominant search intent of the primary keyword."
+        },
+        "supportingKeywords": {
+          "type": "array",
+          "description": "Optional supporting keyword seeds that inform supporting/guide page topics. Seeds only; the Blueprint owns final topical coverage.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["phrase"],
+            "properties": {
+              "phrase": { "type": "string", "minLength": 1 },
+              "intent": {
+                "type": "string",
+                "enum": ["transactional", "commercial", "informational", "navigational"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "portfolio": {
+      "type": "object",
+      "description": "Portfolio classification decided upstream. Informs build tier and future cluster routing but does not itself trigger cluster orchestration.",
+      "additionalProperties": false,
+      "required": ["classification"],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": ["flagship", "core", "experimental", "defensive"],
+          "description": "Role of this asset within the RankRent portfolio."
+        },
+        "clusterId": {
+          "type": "string",
+          "description": "Optional identifier grouping several City x Service assets that may later route to the same operator. Presence does NOT imply multi-site orchestration in Phase 1."
+        },
+        "buildTierHint": {
+          "type": "string",
+          "enum": ["minimal", "standard", "authority"],
+          "description": "Suggested build depth. 'minimal' = lean proof, 'standard' = full local site, 'authority' = expanded topical coverage. A hint; the Blueprint may adjust."
+        }
+      }
+    },
+    "domainStrategy": {
+      "type": "object",
+      "description": "Optional domain intent known at approval time. Registrar/DNS automation is a later operational capability; this only carries the strategy and candidate, if any.",
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": ["exact-match", "partial-match", "brandable", "undecided"],
+          "description": "Domain-selection strategy chosen upstream."
+        },
+        "candidateDomain": {
+          "type": "string",
+          "description": "Optional candidate domain if already identified, e.g. 'coloradospringsconcreteleveling.com'. May be absent."
+        }
+      }
+    },
+    "experimentTags": {
+      "type": "array",
+      "description": "Free-form tags marking this asset as part of an experiment cohort (playbook A/B tests, template variants, etc.). Enables later performance attribution.",
+      "items": { "type": "string" }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Identifiers linking this approved asset back to the upstream research/scoring/evidence runs that produced it. Required so deployed sites remain auditable and so trust claims can be traced to evidence.",
+      "additionalProperties": false,
+      "required": ["approvedAt", "researchRunId"],
+      "properties": {
+        "approvedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp of the approval decision."
+        },
+        "approvedBy": {
+          "type": "string",
+          "description": "Identifier of the human or system that approved the asset."
+        },
+        "researchRunId": {
+          "type": "string",
+          "description": "Identifier of the upstream research run in RankRent Intelligence V2.",
+          "minLength": 1
+        },
+        "scoringRunId": {
+          "type": "string",
+          "description": "Optional identifier of the scoring run that ranked this opportunity."
+        },
+        "evidenceBundleId": {
+          "type": "string",
+          "description": "Optional identifier of an evidence bundle. When present, it is the authority the claims system consults to permit provenance-gated trust claims."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+---
+const { crumbs = [] } = Astro.props;
+---
+{crumbs.length > 1 && (
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <div class="container">
+      {crumbs.map((c: any, i: number) => (
+        i === crumbs.length - 1 ? (
+          <span aria-current="page">{c.label}</span>
+        ) : (
+          <>
+            {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+            <span aria-hidden="true"> › </span>
+          </>
+        )
+      ))}
+    </div>
+  </nav>
+)}
