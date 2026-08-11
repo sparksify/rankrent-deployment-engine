@@ -1,17 +1,32 @@
 ---
 import Icon from "./art/Icon.astro";
-const { heading, areas = [], recipe = "recipe-a" } = Astro.props;
+// recipe: grid | columns | inline — changes DOM layout.
+const { heading, areas = [], recipe = "grid" } = Astro.props;
 ---
 <section class="section" data-recipe={recipe}>
   <div class="container">
     {heading && <div class="section__head"><h2>{heading}</h2></div>}
-    <div class="grid grid--3">
-      {areas.map((a: any) => (
-        <a class="card" href={a.href} style="display:flex;align-items:center;gap:0.7rem">
-          <div class="icon-chip" style="width:38px;height:38px;margin:0"><Icon name="pin" /></div>
-          <h3 style="margin:0">{a.city}</h3>
-        </a>
-      ))}
-    </div>
+    {recipe === "inline" ? (
+      <p class="area-inline">
+        {areas.map((a: any, i: number) => (
+          <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={a.href}>{a.city}</a></>
+        ))}
+      </p>
+    ) : recipe === "columns" ? (
+      <ul class="area-columns">
+        {areas.map((a: any) => (
+          <li><a href={a.href}><Icon name="pin" /> {a.city}</a></li>
+        ))}
+      </ul>
+    ) : (
+      <div class="grid grid--3">
+        {areas.map((a: any) => (
+          <a class="card area-card" href={a.href}>
+            <div class="icon-chip icon-chip--sm"><Icon name="pin" /></div>
+            <h3>{a.city}</h3>
+          </a>
+        ))}
+      </div>
+    )}
   </div>
 </section>

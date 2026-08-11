@@ -77,6 +77,14 @@ export interface SiteModel {
     serviceAreaLabel: string;
     /** Hero art motif id (from the niche profile) consumed by the renderer. */
     heroMotif: string;
+    /** Configurable conversion microcopy. */
+    callCtaLabel: string;
+    quoteCtaLabel: string;
+    /** Structural playbook applied to this site. */
+    playbookId: string;
+    playbookVersion: string;
+    /** Footer/internal-link presentation variant. */
+    footerStyle: string;
     locale: string;
   };
   /** Global navigation derived from the link graph (primary-nav edges). */

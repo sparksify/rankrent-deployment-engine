@@ -1,0 +1,42 @@
+{
+  "id": "local-service-conversion.v1",
+  "version": "1.0.0",
+  "label": "Local Service — Conversion",
+  "description": "Conversion-first structure: lead form surfaces high on the page, trust and CTAs are frequent, service grid and geography are prominent. Best for transactional/commercial intent.",
+  "footerStyle": "mega",
+  "layouts": {
+    "homepage": {
+      "sections": [
+        { "section": "hero", "recipe": "split" },
+        { "section": "services", "recipe": "grid" },
+        { "section": "leadForm", "recipe": "inline" },
+        { "section": "trust", "recipe": "cards" },
+        { "section": "process", "recipe": "row" },
+        { "section": "serviceAreas", "recipe": "grid" },
+        { "section": "cta", "recipe": "band" }
+      ]
+    },
+    "service": {
+      "sections": [
+        { "section": "hero", "recipe": "service" },
+        { "section": "intro" },
+        { "section": "leadForm", "recipe": "inline" },
+        { "section": "process", "recipe": "row" },
+        { "section": "trust", "recipe": "cards" },
+        { "section": "services", "recipe": "children" },
+        { "section": "relatedLinks" },
+        { "section": "cta", "recipe": "band" }
+      ]
+    },
+    "location": {
+      "sections": [
+        { "section": "hero", "recipe": "location" },
+        { "section": "leadForm", "recipe": "inline" },
+        { "section": "intro" },
+        { "section": "services", "recipe": "compact" },
+        { "section": "trust", "recipe": "cards" },
+        { "section": "cta", "recipe": "band" }
+      ]
+    }
+  }
+}

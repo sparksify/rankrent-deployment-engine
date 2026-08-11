@@ -1,23 +1,20 @@
 import type { ApprovedAsset } from "../contract/types.js";
 import type { Blueprint, InternalLinkStrategy } from "../types/blueprint.js";
-import {
-  BLUEPRINT_VERSION,
-  DEFAULT_PLAYBOOK,
-  DEFAULT_RECIPE,
-  ENGINE,
-  ENGINE_VERSION,
-} from "../version.js";
+import { BLUEPRINT_VERSION, DEFAULT_RECIPE, ENGINE, ENGINE_VERSION } from "../version.js";
 import { deriveBrand } from "./brand.js";
 import { buildGeographyHierarchy, buildServiceHierarchy } from "./hierarchy.js";
 import { buildLinkGraph } from "./links.js";
 import { buildPageInventory } from "./pages.js";
 import { buildConversionPlan, buildRequirements } from "./requirements.js";
 import { buildSchemaPlan } from "./schema-plan.js";
+import { resolvePlaybook } from "../playbook/registry.js";
 
 export interface BlueprintOptions {
   /** Override the internal-link strategy; otherwise derived from intent. */
   linkStrategy?: InternalLinkStrategy;
   recipe?: string;
+  /** Explicit playbook id override; otherwise selected deterministically from the asset. */
+  playbookId?: string;
 }
 
 /** Choose a default link strategy from the primary keyword intent. */
@@ -42,17 +39,21 @@ export function generateBlueprint(asset: ApprovedAsset, opts: BlueprintOptions =
   const reqs = buildRequirements(asset, pages);
   const conversion = buildConversionPlan(asset, pages);
   const brand = deriveBrand(asset);
+  const { playbook, selection } = resolvePlaybook(asset, opts.playbookId);
 
   return {
     blueprintVersion: BLUEPRINT_VERSION,
     generator: {
       engine: ENGINE,
       engineVersion: ENGINE_VERSION,
-      playbook: DEFAULT_PLAYBOOK,
+      playbook: playbook.id,
       recipe: opts.recipe ?? DEFAULT_RECIPE,
     },
     assetId: asset.identity.assetId,
     clusterId: asset.portfolio.clusterId,
+    playbookId: playbook.id,
+    playbookVersion: playbook.version,
+    playbookSelection: selection.reason,
     brand,
     business: {
       niche: asset.targetMarket.niche,

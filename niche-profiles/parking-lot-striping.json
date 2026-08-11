@@ -18,5 +18,13 @@
     { "q": "Can you stripe over faded existing lines?", "a": "In most cases we can re-stripe directly; heavily worn lots may need a fresh layout." },
     { "q": "Do you serve my area?", "a": "We cover {area}. Contact us to confirm your location." }
   ],
+  "commitments": [
+    { "title": "Free lot assessment", "body": "We measure the lot and recommend a striping plan before any work." },
+    { "title": "Serving commercial lots", "body": "Retail, HOA, and facility lots throughout {area}." },
+    { "title": "ADA-aware layouts", "body": "We lay out accessible stalls and aisles to current standards." }
+  ],
+  "heroChips": ["Free quotes", "ADA-aware layouts", "Serving commercial lots"],
+  "callCtaLabel": "Call now",
+  "quoteCtaLabel": "Get a free quote",
   "heroMotif": "striping"
 }

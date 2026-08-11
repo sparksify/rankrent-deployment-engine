@@ -1,39 +1,53 @@
 ---
-// Illustrative line icon chosen deterministically from the service name via
-// keyword matching across niches. Decorative (aria-hidden) — the visible
-// service label conveys meaning. The DEFAULT is niche-neutral (a check badge),
-// so an unmatched service in ANY niche gets a sensible icon rather than a
-// concrete-specific fallback.
-const { name = "" } = Astro.props;
+// Illustrative line icon for a service. The MAPPING (service → icon key) is
+// data-overridable: the compiler may pass an explicit `icon` key resolved from
+// a niche profile's `serviceIconHints`. Absent that, a niche-neutral KEYWORD
+// fallback runs, and finally a generic check badge. The vector SHAPES stay here
+// (they are presentation assets). Decorative (aria-hidden) — the label conveys
+// meaning.
+const { name = "", icon } = Astro.props;
 const n = name.toLowerCase();
 
-function pick(k: string): string {
-  // --- Pavement / striping niche ---
-  if (k.includes("ada") || k.includes("handicap") || k.includes("accessible"))
-    return '<circle cx="12" cy="5.5" r="1.9"/><path d="M10.3 8.2c0 6 5 8 9 8"/><circle cx="10.5" cy="15.5" r="4.2"/>';
-  if (k.includes("stripe") || k.includes("striping") || k.includes("line"))
-    return '<path d="M6 4v16M12 4v16M18 4v16"/><path d="M4 12h16"/>';
-  if (k.includes("marking") || k.includes("pavement") || k.includes("stencil"))
-    return '<path d="M12 3v18"/><path d="M8 8l4-5 4 5"/><path d="M5 20h14"/>';
-  if (k.includes("sealcoat") || k.includes("seal") || k.includes("coat"))
-    return '<rect x="4" y="4" width="10" height="5" rx="1"/><path d="M14 6.5h3v4h-6v9"/><path d="M9 19h4"/>';
-  if (k.includes("fire lane") || k.includes("curb") || k.includes("paint"))
-    return '<path d="M5 20h14"/><path d="M7 20v-4h10v4"/><path d="M9 13l3-9 3 9"/>';
-  // --- Concrete-leveling niche ---
-  if (k.includes("foam") || k.includes("polyurethane") || k.includes("injection"))
-    return '<path d="M12 3v5"/><path d="M9 8h6l-1 4H10z"/><path d="M12 12v4"/><circle cx="12" cy="19" r="2.4"/>';
-  if (k.includes("mud") || k.includes("mudjack") || k.includes("slab jack"))
-    return '<path d="M4 17h16"/><path d="M7 17V9h6l4 4v4"/><circle cx="9" cy="20" r="1.6"/><circle cx="16" cy="20" r="1.6"/>';
-  if (k.includes("leveling") || k.includes("concrete"))
-    return '<path d="M3 14h18v3H3z"/><path d="M8 15.5h8"/><path d="M6 14V9m12 5V9M6 9h12"/>';
-  if (k.includes("driveway"))
-    return '<path d="M9 4h6l3 16H6z"/><path d="M11 8h2M10.5 12h3M10 16h4"/>';
-  if (k.includes("garage"))
-    return '<path d="M4 20V9l8-4 8 4v11"/><path d="M7 20v-7h10v7"/><path d="M7 16h10"/>';
-  // --- Niche-neutral default ---
-  return '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 5-5"/>';
+const SHAPES: Record<string, string> = {
+  // pavement / striping
+  ada: '<circle cx="12" cy="5.5" r="1.9"/><path d="M10.3 8.2c0 6 5 8 9 8"/><circle cx="10.5" cy="15.5" r="4.2"/>',
+  stripe: '<path d="M6 4v16M12 4v16M18 4v16"/><path d="M4 12h16"/>',
+  marking: '<path d="M12 3v18"/><path d="M8 8l4-5 4 5"/><path d="M5 20h14"/>',
+  seal: '<rect x="4" y="4" width="10" height="5" rx="1"/><path d="M14 6.5h3v4h-6v9"/><path d="M9 19h4"/>',
+  curb: '<path d="M5 20h14"/><path d="M7 20v-4h10v4"/><path d="M9 13l3-9 3 9"/>',
+  // concrete leveling
+  foam: '<path d="M12 3v5"/><path d="M9 8h6l-1 4H10z"/><path d="M12 12v4"/><circle cx="12" cy="19" r="2.4"/>',
+  mud: '<path d="M4 17h16"/><path d="M7 17V9h6l4 4v4"/><circle cx="9" cy="20" r="1.6"/><circle cx="16" cy="20" r="1.6"/>',
+  leveling: '<path d="M3 14h18v3H3z"/><path d="M8 15.5h8"/><path d="M6 14V9m12 5V9M6 9h12"/>',
+  driveway: '<path d="M9 4h6l3 16H6z"/><path d="M11 8h2M10.5 12h3M10 16h4"/>',
+  garage: '<path d="M4 20V9l8-4 8 4v11"/><path d="M7 20v-7h10v7"/><path d="M7 16h10"/>',
+  // auto / detailing
+  car: '<path d="M3 16v-3l2-5h14l2 5v3"/><path d="M3 16h18M6 16v2M18 16v2"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',
+  shine: '<path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2m0-12-2 2M8 16l-2 2"/><circle cx="12" cy="12" r="3"/>',
+  shield: '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  // niche-neutral default
+  check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 5-5"/>',
+};
+
+function keyFromName(k: string): string {
+  if (/(ada|handicap|accessible)/.test(k)) return "ada";
+  if (/(stripe|striping|\bline)/.test(k)) return "stripe";
+  if (/(marking|pavement|stencil)/.test(k)) return "marking";
+  if (/(sealcoat|\bseal|coat)/.test(k)) return "seal";
+  if (/(fire lane|curb|paint)/.test(k)) return "curb";
+  if (/(foam|polyurethane|injection)/.test(k)) return "foam";
+  if (/(mud|mudjack|slab jack)/.test(k)) return "mud";
+  if (/(leveling|concrete)/.test(k)) return "leveling";
+  if (/driveway/.test(k)) return "driveway";
+  if (/garage/.test(k)) return "garage";
+  if (/(ceramic|coating)/.test(k)) return "shield";
+  if (/(detail|wash|interior|\bauto\b)/.test(k)) return "car";
+  if (/(polish|restoration|headlight|shine)/.test(k)) return "shine";
+  return "check";
 }
-const d = pick(n);
+
+const key = icon && SHAPES[icon] ? icon : keyFromName(n);
+const d = SHAPES[key] ?? SHAPES.check;
 ---
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={d} />

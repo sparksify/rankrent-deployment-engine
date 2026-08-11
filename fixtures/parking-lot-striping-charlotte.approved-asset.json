@@ -44,7 +44,7 @@
   "portfolio": {
     "classification": "core",
     "clusterId": "cluster_charlotte_pavement",
-    "buildTierHint": "standard"
+    "buildTierHint": "authority"
   },
   "domainStrategy": {
     "strategy": "partial-match",

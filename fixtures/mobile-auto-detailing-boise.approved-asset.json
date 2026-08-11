@@ -1,0 +1,53 @@
+{
+  "contractVersion": "1.0",
+  "identity": {
+    "assetId": "asset_TEST_MOBILE_AUTO_DETAILING_BOI",
+    "codename": "mobile-auto-detailing-boi"
+  },
+  "targetMarket": {
+    "niche": "Mobile Auto Detailing",
+    "customerType": "residential",
+    "urgency": "considered"
+  },
+  "primaryService": {
+    "name": "Mobile Auto Detailing",
+    "supportingServices": [
+      { "name": "Interior Detailing", "relationship": "sibling" },
+      { "name": "Ceramic Coating", "relationship": "sibling" },
+      { "name": "Headlight Restoration", "relationship": "subservice" }
+    ]
+  },
+  "primaryGeography": {
+    "city": "Boise",
+    "region": "Idaho",
+    "regionCode": "ID",
+    "country": "US",
+    "geo": { "lat": 43.615, "lng": -116.2023 },
+    "nearbyAreas": [
+      { "city": "Meridian", "relationship": "suburb" },
+      { "city": "Nampa", "relationship": "neighboring-city" }
+    ]
+  },
+  "primaryKeyword": {
+    "phrase": "mobile auto detailing boise",
+    "intent": "commercial",
+    "supportingKeywords": [
+      { "phrase": "how much does mobile detailing cost", "intent": "commercial" }
+    ]
+  },
+  "portfolio": {
+    "classification": "experimental",
+    "clusterId": "cluster_boise_auto",
+    "buildTierHint": "minimal"
+  },
+  "domainStrategy": {
+    "strategy": "brandable",
+    "candidateDomain": "boisemobiledetail.com"
+  },
+  "experimentTags": ["playbook-v1", "synthetic-test-fixture", "unseen-niche"],
+  "provenance": {
+    "approvedAt": "2026-08-11T16:00:00Z",
+    "approvedBy": "synthetic:deployment-engine-test",
+    "researchRunId": "synthetic_test_run_boi_detailing"
+  }
+}

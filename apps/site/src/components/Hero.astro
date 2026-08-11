@@ -2,14 +2,16 @@
 import HeroArt from "./art/HeroArt.astro";
 import Icon from "./art/Icon.astro";
 import { model } from "../lib/model.ts";
-// `primaryCta` is accepted (part of the block contract) but the hero always
-// surfaces both a call and a quote action, so it is not branched on here.
-const { heading, sub, phoneToken, recipe = "recipe-a" } = Astro.props;
+// Composition is driven by the playbook (via `recipe`): DOM changes, not just CSS.
+//  - compact:   slim hero, no art, no chips
+//  - editorial: copy first, art below full-width
+//  - split/service/location/primary: copy + art side-by-side
+const { heading, sub, phoneToken, recipe = "primary", chips = [] } = Astro.props;
+const compact = recipe === "compact";
 const eyebrow = model.site.serviceAreaLabel;
-// Honest, generic reassurances — process commitments, not trust claims.
-const chips = ["Free quotes", "No-pressure estimates", "Local service area"];
+const { callCtaLabel, quoteCtaLabel } = model.site;
 ---
-<section class="hero" data-recipe={recipe}>
+<section class:list={["hero", `hero--${recipe}`]} data-recipe={recipe}>
   <div class="container">
     <div class="hero__copy">
       {eyebrow && <span class="eyebrow">{eyebrow}</span>}
@@ -17,14 +19,16 @@ const chips = ["Free quotes", "No-pressure estimates", "Local service area"];
       {sub && <p class="lead">{sub}</p>}
       <div class="actions">
         {phoneToken && (
-          <a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> Call now</a>
+          <a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> {callCtaLabel}</a>
         )}
-        <a class="btn btn--ghost" href="/contact">Get a free quote</a>
+        <a class="btn btn--ghost" href="/contact">{quoteCtaLabel}</a>
       </div>
-      <div class="chips">
-        {chips.map((c) => <span class="chip"><Icon name="check" /> {c}</span>)}
-      </div>
+      {!compact && chips.length > 0 && (
+        <div class="chips">
+          {chips.map((c: string) => <span class="chip"><Icon name="check" /> {c}</span>)}
+        </div>
+      )}
     </div>
-    <HeroArt />
+    {!compact && <HeroArt />}
   </div>
 </section>

@@ -18,5 +18,13 @@
     { "q": "How long does the repair last?", "a": "When the underlying cause is addressed, a properly leveled slab can stay stable for years." },
     { "q": "Do you serve my area?", "a": "We cover {area}. Contact us to confirm your address." }
   ],
+  "commitments": [
+    { "title": "Free, no-pressure quotes", "body": "Tell us what's going on and we'll assess whether leveling is the right fix." },
+    { "title": "Local service area", "body": "We work throughout {area}." },
+    { "title": "Clear scope before work starts", "body": "You'll know what's being lifted and why before anything begins." }
+  ],
+  "heroChips": ["Free quotes", "No-pressure estimates", "Local service area"],
+  "callCtaLabel": "Call now",
+  "quoteCtaLabel": "Get a free quote",
   "heroMotif": "slab"
 }

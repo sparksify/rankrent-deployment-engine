@@ -1,6 +1,8 @@
 ---
 import Icon from "./art/Icon.astro";
+import { model } from "../lib/model.ts";
 const { phoneToken, serviceArea, recipe = "recipe-a" } = Astro.props;
+const { callCtaLabel } = model.site;
 ---
 <section class="section" data-recipe={recipe}>
   <div class="container">
@@ -9,7 +11,7 @@ const { phoneToken, serviceArea, recipe = "recipe-a" } = Astro.props;
         <div class="icon-chip"><Icon name="phone" /></div>
         <h3>Call us</h3>
         <p class="muted">Fastest way to get a quote or ask a question.</p>
-        <p><a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> Call now</a></p>
+        <p><a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> {callCtaLabel}</a></p>
       </div>
       <div class="card">
         <div class="icon-chip"><Icon name="pin" /></div>

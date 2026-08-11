@@ -128,6 +128,11 @@ export interface Blueprint {
   generator: GeneratorStamp;
   assetId: string;
   clusterId?: string;
+  /** Structural playbook selected for this build (deterministic, recorded for reproducibility). */
+  playbookId: string;
+  playbookVersion: string;
+  /** How the playbook was chosen: explicit override, build-tier rule, or default. */
+  playbookSelection: "explicit" | "tier-rule" | "default";
   brand: BrandIdentity;
   business: {
     niche: string;

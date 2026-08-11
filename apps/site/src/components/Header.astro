@@ -9,7 +9,7 @@ const { nav, site } = model;
     <a class="brand-name" href="/"><BrandMark /> {site.name}</a>
     <nav aria-label="Primary">
       {nav.map((l) => <a href={l.href}>{l.anchor}</a>)}
-      <a class="btn btn--call" href={`tel:${site.phoneToken}`} data-cta="call"><Icon name="phone" /> Call now</a>
+      <a class="btn btn--call" href={`tel:${site.phoneToken}`} data-cta="call"><Icon name="phone" /> {site.callCtaLabel}</a>
     </nav>
   </div>
 </header>

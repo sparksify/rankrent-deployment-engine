@@ -41,6 +41,19 @@ export interface NicheProfile {
   process: NicheProcessStep[];
   /** FAQ set (also drives FAQPage JSON-LD). */
   faqs: NicheFaq[];
+  /** Commitment/trust block items (generatable statements only — NO trust claims). */
+  commitments: NicheProcessStep[];
+  /** Short hero reassurance chips (offers/process statements — NO trust claims). */
+  heroChips: string[];
+  /** Conversion microcopy — configurable so it can't silently become an operator claim. */
+  callCtaLabel: string;
+  quoteCtaLabel: string;
   /** Hero art motif id consumed by the presentation layer (slab | striping | generic | …). */
   heroMotif: string;
+  /**
+   * Optional service-name keyword → icon-key hints. The presentation layer keeps
+   * the vector shapes; this only influences SELECTION and always falls back to
+   * the component's niche-neutral keyword matching. Never required.
+   */
+  serviceIconHints?: Record<string, string>;
 }

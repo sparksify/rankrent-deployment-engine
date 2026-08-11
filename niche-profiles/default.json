@@ -17,5 +17,13 @@
     { "q": "Do you serve my area?", "a": "We cover {area}. Contact us to confirm your location." },
     { "q": "How do I get started?", "a": "Call us or request a quote and we'll take it from there." }
   ],
+  "commitments": [
+    { "title": "Free, no-pressure quotes", "body": "Tell us about the job and we'll recommend the right approach." },
+    { "title": "Local service area", "body": "We work throughout {area}." },
+    { "title": "Clear scope before work starts", "body": "You'll know what's being done and why before anything begins." }
+  ],
+  "heroChips": ["Free quotes", "No-pressure estimates", "Local service area"],
+  "callCtaLabel": "Call now",
+  "quoteCtaLabel": "Get a free quote",
   "heroMotif": "generic"
 }

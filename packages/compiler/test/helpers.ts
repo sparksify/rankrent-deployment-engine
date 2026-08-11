@@ -24,8 +24,16 @@ export function stripingFixture(): ApprovedAsset {
   return loadApprovedAsset(STRIPING_FIXTURE);
 }
 
-export function compile(asset: ApprovedAsset = fixture()) {
-  const bp = generateBlueprint(asset);
+import type { BlueprintOptions } from "../src/blueprint/generate.js";
+
+export function compile(asset: ApprovedAsset = fixture(), opts: BlueprintOptions = {}) {
+  const bp = generateBlueprint(asset, opts);
   const model = buildSiteModel(asset, bp, { origin: "https://example.test" });
   return { asset, bp, model };
+}
+
+/** Ordered homepage component sequence — the structural fingerprint of a site. */
+export function homeSignature(model: { pages: Array<{ type: string; blocks: Array<{ component: string }> }> }): string {
+  const home = model.pages.find((p) => p.type === "homepage")!;
+  return home.blocks.map((b) => b.component).join(">");
 }

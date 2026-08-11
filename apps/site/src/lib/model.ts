@@ -61,6 +61,11 @@ export interface SiteModel {
     leadGatewayToken: string;
     serviceAreaLabel: string;
     heroMotif: string;
+    callCtaLabel: string;
+    quoteCtaLabel: string;
+    playbookId: string;
+    playbookVersion: string;
+    footerStyle: string;
     locale: string;
   };
   nav: ResolvedLink[];
