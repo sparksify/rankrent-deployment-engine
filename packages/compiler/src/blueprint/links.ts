@@ -50,8 +50,16 @@ export function buildLinkGraph(
   };
 
   // --- Primary navigation (present on every page via the header) ---
-  const navTargets = [primaryService, primaryLocation, about, faq, contact];
-  for (const t of navTargets) add(home, t, "primary-nav", t?.workingTitle ?? "");
+  // Nav uses short, stable labels rather than each page's full working title,
+  // so the header stays compact regardless of niche/geography.
+  const navItems: Array<[PagePlan | undefined, string]> = [
+    [primaryService, "Services"],
+    [primaryLocation, "Service Areas"],
+    [about, "About"],
+    [faq, "FAQs"],
+    [contact, "Contact"],
+  ];
+  for (const [t, label] of navItems) add(home, t, "primary-nav", label);
 
   // --- Footer: comprehensive link hub (authentic R&R pattern) ---
   for (const p of [...servicePages, ...subservicePages, ...locationPages, ...guidePages, about, faq, contact]) {

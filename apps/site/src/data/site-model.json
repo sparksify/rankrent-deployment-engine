@@ -21,31 +21,31 @@
     {
       "href": "/services/concrete-leveling",
       "targetPageId": "page:service-concrete-leveling",
-      "anchor": "Concrete Leveling in Colorado Springs",
+      "anchor": "Services",
       "rel": "primary-nav"
     },
     {
       "href": "/service-areas/colorado-springs",
       "targetPageId": "page:geo-colorado-springs",
-      "anchor": "Concrete Leveling in Colorado Springs",
+      "anchor": "Service Areas",
       "rel": "primary-nav"
     },
     {
       "href": "/about",
       "targetPageId": "page:about",
-      "anchor": "About Colorado Springs Concrete Leveling",
+      "anchor": "About",
       "rel": "primary-nav"
     },
     {
       "href": "/faq",
       "targetPageId": "page:faq",
-      "anchor": "Concrete Leveling FAQs",
+      "anchor": "FAQs",
       "rel": "primary-nav"
     },
     {
       "href": "/contact",
       "targetPageId": "page:contact",
-      "anchor": "Contact — Free Concrete Leveling Quote",
+      "anchor": "Contact",
       "rel": "primary-nav"
     }
   ],
