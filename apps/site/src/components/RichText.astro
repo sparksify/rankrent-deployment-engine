@@ -2,8 +2,8 @@
 const { heading, paragraphs = [], recipe = "recipe-a" } = Astro.props;
 ---
 <section class="section" data-recipe={recipe}>
-  <div class="container">
+  <div class="container" style="max-width:760px">
     {heading && <h2>{heading}</h2>}
-    {paragraphs.map((p: string) => <p>{p}</p>)}
+    {paragraphs.map((p: string) => <p style="font-size:1.08rem">{p}</p>)}
   </div>
 </section>

@@ -58,6 +58,30 @@ resolved at deploy time to a RankRent-owned tracking number and centralized lead
 operator behind an asset can change without rebuilding the site. See
 [deployment.md](deployment.md).
 
+## Presentation & image layer (deterministic SVG)
+
+Visuals are a **presentation-layer** concern — they live entirely in the Astro
+app and require no compiler/model changes.
+
+- **Design system** (`styles/global.css`): HSL design tokens driven by
+  `--brand-h` / `--accent-h`, a type scale, spacing, cards, buttons, and section
+  rhythm.
+- **Per-site palette** (`lib/theme.ts`): a deterministic FNV-1a hash of the site
+  name picks a brand hue in a trustworthy blue→indigo band, injected as CSS
+  custom properties on `<html>` in `Base.astro`. Different sites look distinct
+  but reproducible — reinforcing "no identical-site footprint".
+- **Generated SVG art** (`components/art/`): `HeroArt` (a level-slab cross-
+  section scene), `ServiceIcon` (line icon chosen from the service name),
+  `BrandMark` (logo), and `Icon` (UI glyphs). All inline, palette-aware, and
+  **self-contained** — zero binaries, zero network image requests (~20 KB
+  homepage, still 0 client JS).
+
+**Integrity:** hero art is explicitly *illustrative* (a diagram, not a photo of
+a real job), so it asserts no trust claim. There is no photographic "our work"
+imagery, which would require provenance. When real photos are introduced later,
+they carry descriptive alt text and pass the [claims gate](provenance-and-claims.md);
+a pluggable image-provider boundary is the natural extension point.
+
 ## Adding a page type
 
 1. Add the type to `PageType` (`types/blueprint.ts`).

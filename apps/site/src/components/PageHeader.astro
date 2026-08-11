@@ -1,8 +1,10 @@
 ---
+import { model } from "../lib/model.ts";
 const { heading, recipe = "recipe-a" } = Astro.props;
 ---
-<section class="section" data-recipe={recipe}>
+<section class="section section--alt" data-recipe={recipe} style="padding-block:clamp(2rem,1.4rem+2.5vw,3.2rem)">
   <div class="container">
-    <h1>{heading}</h1>
+    <span class="eyebrow">{model.site.serviceAreaLabel}</span>
+    <h1 style="margin:0">{heading}</h1>
   </div>
 </section>

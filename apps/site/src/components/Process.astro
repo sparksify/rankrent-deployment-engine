@@ -3,10 +3,11 @@ const { heading, steps = [], recipe = "recipe-a" } = Astro.props;
 ---
 <section class="section section--alt" data-recipe={recipe}>
   <div class="container">
-    {heading && <h2>{heading}</h2>}
+    {heading && <div class="section__head"><h2>{heading}</h2></div>}
     <div class="grid grid--3 steps">
       {steps.map((s: any) => (
         <div class="card">
+          <div class="num"></div>
           <h3>{s.title}</h3>
           <p class="muted">{s.body}</p>
         </div>

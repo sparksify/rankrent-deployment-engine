@@ -1,27 +1,33 @@
 ---
+import Icon from "./art/Icon.astro";
 // Lead form posts to the deploy-controlled lead gateway token (resolved at
 // deploy time). No renter identity is hard-coded. Progressive enhancement: the
 // form is a plain HTML POST and needs no client JS to submit.
 const { heading, fields = [], gatewayToken, recipe = "recipe-a" } = Astro.props;
+const isFull = (f: any) => f.type === "textarea" || f.type === "select";
 ---
 <section class="section section--alt" data-recipe={recipe}>
-  <div class="container">
-    {heading && <h2>{heading}</h2>}
-    <form class="lead" method="post" action={gatewayToken} data-lead-gateway={gatewayToken}>
-      {fields.map((f: any) => (
-        <label>
-          {f.label}{f.required && " *"}
-          {f.type === "textarea" ? (
-            <textarea name={f.name} required={f.required} rows="4"></textarea>
-          ) : f.type === "select" ? (
-            <select name={f.name} required={f.required}><option value="">Select…</option></select>
-          ) : (
-            <input type={f.type} name={f.name} required={f.required} />
-          )}
-        </label>
-      ))}
-      <button class="btn btn--primary" type="submit">Request quote</button>
-      <p class="muted" style="font-size:0.8rem">We'll only use your details to respond to your request.</p>
-    </form>
+  <div class="container" style="max-width:640px">
+    {heading && <div class="section__head center" style="margin-inline:auto"><h2>{heading}</h2></div>}
+    <div class="form-card">
+      <form class="lead two" method="post" action={gatewayToken} data-lead-gateway={gatewayToken}>
+        {fields.map((f: any) => (
+          <label class:list={{ full: isFull(f) }}>
+            {f.label}{f.required && " *"}
+            {f.type === "textarea" ? (
+              <textarea name={f.name} required={f.required} rows="4"></textarea>
+            ) : f.type === "select" ? (
+              <select name={f.name} required={f.required}><option value="">Select…</option></select>
+            ) : (
+              <input type={f.type} name={f.name} required={f.required} />
+            )}
+          </label>
+        ))}
+        <button class="btn btn--primary full" type="submit" style="justify-content:center">
+          Request my free quote <Icon name="arrow" />
+        </button>
+        <p class="muted full" style="font-size:0.82rem;margin:0.2rem 0 0">We'll only use your details to respond to your request.</p>
+      </form>
+    </div>
   </div>
 </section>

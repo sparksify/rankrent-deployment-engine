@@ -1,14 +1,18 @@
 ---
+import Icon from "./art/Icon.astro";
 const { phoneToken, serviceArea, recipe = "recipe-a" } = Astro.props;
 ---
 <section class="section" data-recipe={recipe}>
   <div class="container">
     <div class="grid grid--2">
       <div class="card">
+        <div class="icon-chip"><Icon name="phone" /></div>
         <h3>Call us</h3>
-        <p><a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call">Call now</a></p>
+        <p class="muted">Fastest way to get a quote or ask a question.</p>
+        <p><a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> Call now</a></p>
       </div>
       <div class="card">
+        <div class="icon-chip"><Icon name="pin" /></div>
         <h3>Service area</h3>
         <p class="muted">{serviceArea}</p>
       </div>

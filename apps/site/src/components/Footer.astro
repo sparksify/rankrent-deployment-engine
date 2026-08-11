@@ -1,5 +1,7 @@
 ---
 import { model } from "../lib/model.ts";
+import BrandMark from "./art/BrandMark.astro";
+import Icon from "./art/Icon.astro";
 const { footerLinks, pages, site } = model;
 
 const typeOf = (id: string) => pages.find((p) => p.id === id)?.type;
@@ -14,9 +16,9 @@ const resources = group(["guide", "faq", "about", "contact"]);
   <div class="container">
     <div class="cols">
       <div>
-        <h3>{site.name}</h3>
-        <p style="color:#cfe0ec">{site.tagline}</p>
-        <p><a class="btn btn--call" href={`tel:${site.phoneToken}`} data-cta="call">Call now</a></p>
+        <span class="brand-name"><BrandMark /> {site.name}</span>
+        <p>{site.tagline}</p>
+        <p><a class="btn btn--call" href={`tel:${site.phoneToken}`} data-cta="call"><Icon name="phone" /> Call now</a></p>
       </div>
       <div>
         <h3>Services</h3>

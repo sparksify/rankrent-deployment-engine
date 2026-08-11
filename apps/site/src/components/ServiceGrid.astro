@@ -1,15 +1,19 @@
 ---
+import ServiceIcon from "./art/ServiceIcon.astro";
+import Icon from "./art/Icon.astro";
 const { heading, services = [], recipe = "recipe-a" } = Astro.props;
 const alt = recipe.includes("children");
 ---
 <section class:list={["section", { "section--alt": alt }]} data-recipe={recipe}>
   <div class="container">
-    {heading && <h2>{heading}</h2>}
+    {heading && <div class="section__head"><h2>{heading}</h2></div>}
     <div class="grid grid--3">
       {services.map((s: any) => (
         <a class="card" href={s.href}>
+          <div class="icon-chip"><ServiceIcon name={s.name} /></div>
           <h3>{s.name}</h3>
           {s.blurb && <p class="muted">{s.blurb}</p>}
+          <p class="muted" style="margin-top:0.6rem;color:var(--brand);font-weight:600;font-size:0.92rem;display:inline-flex;align-items:center;gap:0.35rem">Learn more <Icon name="arrow" /></p>
         </a>
       ))}
     </div>

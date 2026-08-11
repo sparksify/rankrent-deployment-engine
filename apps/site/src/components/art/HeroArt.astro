@@ -1,0 +1,51 @@
+---
+// Decorative, illustrative hero scene: a concrete slab lifted level above
+// layered soil, with foam injection + lift arrows. Purely illustrative — it is
+// NOT a photo of any real completed job, so it makes no trust claim. Colors
+// come from the per-site palette vars; earthy tones are fixed neutrals.
+---
+<div class="hero__art">
+  <svg viewBox="0 0 480 380" role="img" aria-label="Illustration of concrete leveling: a slab lifted level above the soil">
+    <defs>
+      <clipPath id="panel"><rect x="8" y="8" width="464" height="364" rx="20" /></clipPath>
+    </defs>
+    <rect x="8" y="8" width="464" height="364" rx="20" fill="#fff" stroke="var(--brand-line)" />
+    <g clip-path="url(#panel)">
+      <!-- sky -->
+      <rect x="8" y="8" width="464" height="200" fill="var(--brand-tint)" />
+      <circle cx="392" cy="70" r="30" fill="hsl(var(--accent-h) 88% 62% / 0.35)" />
+      <!-- soil layers -->
+      <rect x="8" y="208" width="464" height="164" fill="hsl(30 26% 76%)" />
+      <rect x="8" y="208" width="464" height="26" fill="hsl(30 30% 82%)" />
+      <path d="M8 262h464M8 300h464M8 336h464" stroke="hsl(30 22% 68%)" stroke-width="2" opacity="0.7" />
+      <!-- injected foam void under the slab -->
+      <g fill="var(--accent)" opacity="0.9">
+        <ellipse cx="200" cy="214" rx="70" ry="16" />
+        <circle cx="150" cy="212" r="10" /><circle cx="250" cy="214" r="12" /><circle cx="205" cy="222" r="9" />
+      </g>
+      <!-- concrete slab (level) -->
+      <g>
+        <rect x="70" y="168" width="300" height="30" rx="4" fill="hsl(215 12% 90%)" stroke="hsl(215 12% 78%)" />
+        <rect x="70" y="168" width="300" height="9" rx="4" fill="hsl(215 14% 96%)" />
+        <path d="M96 168v30M150 168v30M204 168v30M258 168v30M312 168v30" stroke="hsl(215 12% 82%)" stroke-width="1.5" />
+      </g>
+      <!-- level tool with centered bubble -->
+      <g>
+        <rect x="150" y="150" width="140" height="12" rx="6" fill="hsl(var(--brand-h) 58% 33%)" />
+        <rect x="212" y="152" width="16" height="8" rx="4" fill="hsl(var(--brand-h) 40% 88%)" />
+        <circle cx="220" cy="156" r="2.4" fill="var(--accent)" />
+      </g>
+      <!-- injection port + nozzle -->
+      <g stroke="hsl(var(--brand-h) 58% 33%)" stroke-width="5" stroke-linecap="round">
+        <path d="M330 120v46" />
+        <path d="M330 120h22" />
+      </g>
+      <circle cx="356" cy="120" r="7" fill="hsl(var(--brand-h) 58% 33%)" />
+      <!-- lift arrows -->
+      <g stroke="hsl(var(--brand-h) 58% 33%)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M104 250v-40m-12 14 12-14 12 14" />
+        <path d="M336 250v-40m-12 14 12-14 12 14" opacity="0.85" />
+      </g>
+    </g>
+  </svg>
+</div>

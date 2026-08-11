@@ -1,0 +1,22 @@
+---
+// Illustrative line icon chosen deterministically from the service name.
+// Decorative (aria-hidden) — the visible service label conveys meaning.
+const { name = "" } = Astro.props;
+const n = name.toLowerCase();
+
+function pick(key: string): string {
+  if (key.includes("foam") || key.includes("polyurethane") || key.includes("injection"))
+    return '<path d="M12 3v5"/><path d="M9 8h6l-1 4H10z"/><path d="M12 12v4"/><circle cx="12" cy="19" r="2.4"/>';
+  if (key.includes("mud") || key.includes("slab jack") || key.includes("mudjack"))
+    return '<path d="M4 17h16"/><path d="M7 17V9h6l4 4v4"/><circle cx="9" cy="20" r="1.6"/><circle cx="16" cy="20" r="1.6"/>';
+  if (key.includes("driveway"))
+    return '<path d="M9 4h6l3 16H6z"/><path d="M11 8h2M10.5 12h3M10 16h4"/>';
+  if (key.includes("garage"))
+    return '<path d="M4 20V9l8-4 8 4v11"/><path d="M7 20v-7h10v7"/><path d="M7 16h10"/>';
+  // default: concrete leveling — slab + level bubble
+  return '<path d="M3 14h18v3H3z"/><path d="M8 15.5h8"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><path d="M6 14V9m12 5V9M6 9h12"/>';
+}
+const d = pick(n);
+---
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={d} />

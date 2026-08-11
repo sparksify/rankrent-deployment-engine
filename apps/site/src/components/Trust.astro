@@ -1,4 +1,5 @@
 ---
+import Icon from "./art/Icon.astro";
 // Renders the commitment/trust block. In Phase 1 there is no approved
 // evidence, so `items` are generatable commitments only — never fabricated
 // credentials, ratings, or testimonials.
@@ -7,10 +8,11 @@ const { heading, items = [], recipe = "recipe-a" } = Astro.props;
 {items.length > 0 && (
   <section class="section" data-recipe={recipe}>
     <div class="container">
-      {heading && <h2>{heading}</h2>}
+      {heading && <div class="section__head"><h2>{heading}</h2></div>}
       <div class="grid grid--3">
         {items.map((it: any) => (
           <div class="card">
+            <div class="icon-chip"><Icon name="check" /></div>
             <h3>{it.title}</h3>
             <p class="muted">{it.body}</p>
           </div>

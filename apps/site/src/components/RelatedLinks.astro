@@ -1,15 +1,19 @@
 ---
+import Icon from "./art/Icon.astro";
 const { heading, links = [], recipe = "recipe-a" } = Astro.props;
 ---
 {links.length > 0 && (
   <section class="section section--alt" data-recipe={recipe}>
     <div class="container">
-      {heading && <h2>{heading}</h2>}
-      <ul>
+      {heading && <div class="section__head"><h2>{heading}</h2></div>}
+      <div class="grid grid--3">
         {links.map((l: any) => (
-          <li><a href={l.href}>{l.anchor || l.href}</a></li>
+          <a class="card" href={l.href} style="display:flex;align-items:center;justify-content:space-between;gap:0.7rem">
+            <span style="font-weight:600">{l.anchor || l.href}</span>
+            <span style="color:var(--brand)"><Icon name="arrow" /></span>
+          </a>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 )}
