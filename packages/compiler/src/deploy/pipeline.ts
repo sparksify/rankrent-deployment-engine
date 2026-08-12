@@ -9,7 +9,7 @@ import { runQa } from "../qa/qa.js";
 import { runQualityGates } from "../quality/gates.js";
 import { buildDeploymentArtifact, type DeploymentArtifact } from "./artifact.js";
 import { serveLocal } from "./local-serve.js";
-import { runSmoke, type SmokeResult } from "./smoke.js";
+import { runSmoke, waitForReady, type SmokeResult } from "./smoke.js";
 import { FileDeploymentHistory } from "./history.js";
 import { LocalEmulationAdapter, type DeployAdapter, type Environment } from "./adapter.js";
 import { CloudflareStaticAssetsAdapter } from "./cloudflare.js";
@@ -125,7 +125,20 @@ export async function deploySite(opts: DeployOptions): Promise<DeployReport> {
         await server.close();
       }
     } else if (outcome.url) {
-      smoke = await runSmoke(outcome.url, model);
+      const ready = await waitForReady(outcome.url);
+      if (!ready) messages.push(`warning: ${outcome.url} did not reach HTTP 200 within readiness budget — smoking anyway`);
+      // Retry the full smoke a few times: a freshly-deployed Worker's deep
+      // pages can propagate a little after the homepage is live.
+      for (let attempt = 1; attempt <= 4; attempt++) {
+        try {
+          smoke = await runSmoke(outcome.url, model);
+        } catch (err) {
+          messages.push(`smoke threw: ${(err as Error).message}`);
+          break;
+        }
+        if (smoke.ok || attempt === 4) break;
+        await new Promise((res) => setTimeout(res, 6000));
+      }
     }
     if (smoke) messages.push(`smoke: ${smoke.passed}/${smoke.passed + smoke.failed} checks passed${smoke.ok ? "" : " — FAILED"}`);
   }
@@ -135,11 +148,14 @@ export async function deploySite(opts: DeployOptions): Promise<DeployReport> {
     target: adapter.name,
     status: smoke && !smoke.ok ? "failed" : outcome.status,
     deployedVersionId: outcome.versionId,
-    url: opts.environment === "local" ? null : outcome.url,
+    url: opts.environment === "local" ? null : outcome.url ?? null,
+    mainUrl: opts.environment === "local" ? null : outcome.mainUrl ?? null,
+    active: opts.environment === "local" ? true : outcome.active ?? null,
     smoke: smoke ? { ok: smoke.ok, passed: smoke.passed, failed: smoke.failed, checks: smoke.checks } : null,
     supersededBy: null,
     rolledBackFrom: null,
   };
+  if (outcome.active === false && outcome.mainUrl) messages.push(`note: uploaded version (preview URL) is NOT the active deployment — ${outcome.mainUrl} still serves the previous active version`);
 
   // 12. persist artifact next to the build + record history
   writeFileSync(join(buildDir, "deployment-artifact.json"), JSON.stringify(artifact, null, 2) + "\n");
@@ -170,7 +186,7 @@ export async function rollbackSite(assetId: string, targetBuildId: string, now: 
   const outcome = await adapter.rollback(req, target.deployment.deployedVersionId ?? target.buildId);
   outcome.steps.forEach((s) => messages.push(`  · ${s}`));
 
-  // Re-verify the restored version over real HTTP (local emulation).
+  // Re-verify the restored version over real HTTP.
   let smoke: SmokeResult | undefined;
   if (env === "local") {
     const server = await serveLocal(buildDir);
@@ -179,8 +195,11 @@ export async function rollbackSite(assetId: string, targetBuildId: string, now: 
     } finally {
       await server.close();
     }
-    messages.push(`post-rollback smoke: ${smoke.passed}/${smoke.passed + smoke.failed} passed${smoke.ok ? "" : " — FAILED"}`);
+  } else if (target.deployment.mainUrl) {
+    // Cloud: the active (main) workers.dev URL now serves the rolled-back version.
+    smoke = await smokeCore(target.deployment.mainUrl);
   }
+  if (smoke) messages.push(`post-rollback smoke: ${smoke.passed}/${smoke.passed + smoke.failed} passed${smoke.ok ? "" : " — FAILED"}`);
 
   const record: DeploymentArtifact = {
     ...target,

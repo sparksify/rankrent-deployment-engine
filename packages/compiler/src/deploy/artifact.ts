@@ -65,6 +65,8 @@ export interface DeploymentArtifact {
     status: DeploymentStatus;
     deployedVersionId: string | null;
     url: string | null;
+    mainUrl: string | null;
+    active: boolean | null;
     smoke: Record<string, unknown> | null;
     supersededBy: string | null;
     rolledBackFrom: string | null;
@@ -182,6 +184,8 @@ export function buildDeploymentArtifact(p: BuildArtifactParams): DeploymentArtif
       status: "built",
       deployedVersionId: null,
       url: null,
+      mainUrl: null,
+      active: null,
       smoke: null,
       supersededBy: null,
       rolledBackFrom: null,

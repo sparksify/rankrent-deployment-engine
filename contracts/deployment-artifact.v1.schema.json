@@ -105,7 +105,9 @@
           "enum": ["built", "deployed", "skipped-no-credentials", "blocked", "failed", "superseded", "rolled-back"]
         },
         "deployedVersionId": { "type": ["string", "null"], "description": "Host version/deployment id for rollback (Cloudflare version id, or buildId for local)." },
-        "url": { "type": ["string", "null"], "description": "Preview/deployment URL if produced." },
+        "url": { "type": ["string", "null"], "description": "URL serving this result (versioned preview URL, or the active URL)." },
+        "mainUrl": { "type": ["string", "null"], "description": "Stable active workers.dev URL of the Worker, independent of version." },
+        "active": { "type": ["boolean", "null"], "description": "True if this result is the active deployment (live traffic), false if only an uploaded version." },
         "smoke": {
           "type": ["object", "null"],
           "additionalProperties": true,

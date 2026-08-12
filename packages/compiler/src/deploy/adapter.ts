@@ -24,8 +24,16 @@ export interface DeployOutcome {
   status: DeploymentStatus;
   /** Host version/deployment id needed for rollback (or buildId for local). */
   versionId: string | null;
-  /** Deployment/preview URL if one was produced. */
+  /** URL that serves THIS result (versioned preview URL, or the active URL). */
   url: string | null;
+  /** Stable active URL of the Worker (workers.dev), independent of version. */
+  mainUrl?: string | null;
+  /**
+   * Whether this result is the ACTIVE deployment (serving the Worker's main
+   * workers.dev URL) vs. only an uploaded version (its own preview URL, not
+   * promoted to live traffic). `wrangler versions upload` ⇒ false.
+   */
+  active?: boolean;
   steps: string[];
   error?: string;
 }

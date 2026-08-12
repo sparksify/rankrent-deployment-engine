@@ -18,9 +18,29 @@ export interface SmokeResult {
 }
 
 async function get(url: string): Promise<{ status: number; body: string; ct: string }> {
-  const res = await fetch(url, { redirect: "manual" });
-  const body = await res.text();
-  return { status: res.status, body, ct: res.headers.get("content-type") ?? "" };
+  try {
+    const res = await fetch(url, { redirect: "manual" });
+    const body = await res.text();
+    return { status: res.status, body, ct: res.headers.get("content-type") ?? "" };
+  } catch (err) {
+    // Network/DNS/TLS error ⇒ treat as a failed check, never throw (so one
+    // unreachable URL can't abort the whole smoke run / pipeline).
+    return { status: 0, body: "", ct: `fetch-error: ${(err as Error).message}` };
+  }
+}
+
+/**
+ * Poll a URL until it truly serves (HTTP 200) or the budget elapses. A 404 is
+ * NOT "ready" — a freshly-created Worker/DNS returns 404 transiently while
+ * propagating, so accepting <500 would smoke too early.
+ */
+export async function waitForReady(url: string, attempts = 30, delayMs = 2000): Promise<boolean> {
+  for (let i = 0; i < attempts; i++) {
+    const r = await get(url);
+    if (r.status === 200) return true;
+    await new Promise((res) => setTimeout(res, delayMs));
+  }
+  return false;
 }
 
 function rep(model: SiteModel, type: string): string | null {
