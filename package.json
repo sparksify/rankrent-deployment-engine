@@ -20,5 +20,8 @@
     "dev:site": "npm run --workspace @rrde/site dev",
     "test": "npm run --workspace @rrde/compiler test",
     "pipeline": "npm run --workspace @rrde/compiler pipeline --"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
   }
 }

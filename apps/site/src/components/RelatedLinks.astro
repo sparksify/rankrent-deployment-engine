@@ -1,16 +1,16 @@
 ---
 import Icon from "./art/Icon.astro";
-const { heading, links = [], recipe = "recipe-a" } = Astro.props;
+const { heading, links = [] } = Astro.props;
 ---
 {links.length > 0 && (
-  <section class="section section--alt" data-recipe={recipe}>
+  <section class="section section--alt" data-recipe="relatedLinks">
     <div class="container">
-      {heading && <div class="section__head"><h2>{heading}</h2></div>}
+      {heading && <div class="section__head"><h2 style="font-size:1.5rem">{heading}</h2></div>}
       <div class="grid grid--3">
         {links.map((l: any) => (
-          <a class="card" href={l.href} style="display:flex;align-items:center;justify-content:space-between;gap:0.7rem">
+          <a class="card" href={l.href} style="padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem;text-decoration:none;color:inherit">
             <span style="font-weight:600">{l.anchor || l.href}</span>
-            <span style="color:var(--brand)"><Icon name="arrow" /></span>
+            <span style="color:var(--accent)"><Icon name="arrow" /></span>
           </a>
         ))}
       </div>

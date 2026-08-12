@@ -1,33 +1,13 @@
 ---
-// recipe: row (horizontal cards) | steps (vertical numbered list) — DOM differs.
-const { heading, steps = [], recipe = "row" } = Astro.props;
-const vertical = recipe === "steps";
+const { heading, steps = [] } = Astro.props;
 ---
-<section class="section section--alt" data-recipe={recipe}>
+<section class="section" data-recipe="process">
   <div class="container">
-    {heading && <div class="section__head"><h2>{heading}</h2></div>}
-    {vertical ? (
-      <ol class="steps-vertical">
-        {steps.map((s: any) => (
-          <li>
-            <div class="num"></div>
-            <div>
-              <h3>{s.title}</h3>
-              <p class="muted">{s.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    ) : (
-      <div class="grid grid--3 steps">
-        {steps.map((s: any) => (
-          <div class="card">
-            <div class="num"></div>
-            <h3>{s.title}</h3>
-            <p class="muted">{s.body}</p>
-          </div>
-        ))}
-      </div>
-    )}
+    {heading && <div class="section__head center"><span class="eyebrow">From quote to done</span><h2>{heading}</h2></div>}
+    <ol class="steps">
+      {steps.map((s: any) => (
+        <li><div class="n"></div><h3>{s.title}</h3><p>{s.body}</p></li>
+      ))}
+    </ol>
   </div>
 </section>

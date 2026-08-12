@@ -43,6 +43,10 @@ export interface NicheProfile {
   faqs: NicheFaq[];
   /** Commitment/trust block items (generatable statements only — NO trust claims). */
   commitments: NicheProcessStep[];
+  /** "Why it matters" — the customer's real problem (educational, non-claim). */
+  problemHeading?: string;
+  problemIntro?: string;
+  problemPoints?: NicheProcessStep[];
   /** Short hero reassurance chips (offers/process statements — NO trust claims). */
   heroChips: string[];
   /** Conversion microcopy — configurable so it can't silently become an operator claim. */

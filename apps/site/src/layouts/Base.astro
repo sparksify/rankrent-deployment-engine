@@ -4,21 +4,30 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { model } from "../lib/model.ts";
-import { paletteFor } from "../lib/theme.ts";
 
 const { page } = Astro.props;
 const seo = page.seo;
 const jsonLd: Record<string, any>[] = page.jsonLd ?? [];
 
-// Deterministic per-site palette, injected as CSS custom properties.
-const { brandH, accentH } = paletteFor(model.site.name);
-const themeVars = `--brand-h:${brandH};--accent-h:${accentH}`;
+// Intentional art direction from DesignSystem.v1 — injected as CSS custom
+// properties (replaces the old deterministic hue-hash).
+const p = model.design.palette;
+const themeVars = [
+  `--ink:${p.ink}`, `--brand:${p.brand}`, `--brand-dark:${p.brandDark}`, `--brand-tint:${p.brandTint}`,
+  `--accent:${p.accent}`, `--accent-dark:${p.accentDark}`, `--surface:${p.surface}`, `--surface-alt:${p.surfaceAlt}`,
+  `--card:${p.card}`, `--border:${p.border}`, `--on-brand:${p.onBrand}`, `--on-accent:${p.onAccent}`,
+  `--font-display:${model.design.typography.display}`, `--font-body:${model.design.typography.body}`,
+  `--radius-card:${model.design.radius.card}`, `--radius-btn:${model.design.radius.button}`, `--radius-pill:${model.design.radius.pill}`,
+  `--maxw:${model.design.container}`,
+].join(";");
 ---
 <!doctype html>
 <html lang={model.site.locale} style={themeVars}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <meta name="robots" content={seo.robots} />

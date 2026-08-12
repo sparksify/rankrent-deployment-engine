@@ -23,10 +23,11 @@
   "homepageStructure": [
     "hero",
     "serviceGrid",
-    "leadForm",
-    "trust",
+    "problem",
     "process",
+    "trust",
     "serviceAreaList",
+    "leadForm",
     "ctaBanner"
   ],
   "nav": [
@@ -63,10 +64,11 @@
       "blocks": [
         "hero",
         "serviceGrid",
-        "leadForm",
-        "trust",
+        "problem",
         "process",
+        "trust",
         "serviceAreaList",
+        "leadForm",
         "ctaBanner"
       ],
       "schema": [
@@ -360,11 +362,12 @@
       "blocks": [
         "hero",
         "richText",
-        "leadForm",
+        "problem",
         "process",
         "trust",
         "serviceGrid",
         "relatedLinks",
+        "leadForm",
         "ctaBanner"
       ],
       "schema": [
@@ -390,10 +393,11 @@
       "blocks": [
         "hero",
         "richText",
-        "leadForm",
+        "problem",
         "process",
         "trust",
         "relatedLinks",
+        "leadForm",
         "ctaBanner"
       ],
       "schema": [
@@ -419,10 +423,11 @@
       "blocks": [
         "hero",
         "richText",
-        "leadForm",
+        "problem",
         "process",
         "trust",
         "relatedLinks",
+        "leadForm",
         "ctaBanner"
       ],
       "schema": [
@@ -448,10 +453,11 @@
       "blocks": [
         "hero",
         "richText",
-        "leadForm",
+        "problem",
         "process",
         "trust",
         "relatedLinks",
+        "leadForm",
         "ctaBanner"
       ],
       "schema": [
@@ -477,10 +483,11 @@
       "blocks": [
         "hero",
         "richText",
-        "leadForm",
+        "problem",
         "process",
         "trust",
         "relatedLinks",
+        "leadForm",
         "ctaBanner"
       ],
       "schema": [

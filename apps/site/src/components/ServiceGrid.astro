@@ -1,39 +1,42 @@
 ---
 import ServiceIcon from "./art/ServiceIcon.astro";
 import Icon from "./art/Icon.astro";
-// recipe: grid | detailed | list | compact | children — changes DOM layout.
+import { model } from "../lib/model.ts";
 const { heading, services = [], recipe = "grid" } = Astro.props;
+const mediaFor = (id: string) => model.media?.slots?.services?.[id];
+const compact = recipe === "compact" || recipe === "list";
 const alt = recipe === "children";
-const isList = recipe === "list";
+const feature = recipe === "grid" || recipe === "detailed";
 ---
 <section class:list={["section", { "section--alt": alt }]} data-recipe={recipe}>
   <div class="container">
-    {heading && <div class="section__head"><h2>{heading}</h2></div>}
-    {isList ? (
-      <ul class="service-list">
+    {heading && <div class="section__head"><span class="eyebrow">What we do</span><h2>{heading}</h2></div>}
+    {compact ? (
+      <div class="svc-chips">
         {services.map((s: any) => (
-          <li>
-            <a href={s.href}>
-              <span class="icon-chip icon-chip--sm"><ServiceIcon name={s.name} icon={s.icon} /></span>
-              <span class="service-list__text">
-                <strong>{s.name}</strong>
-                {s.blurb && <span class="muted">{s.blurb}</span>}
-              </span>
-              <span class="service-list__arrow"><Icon name="arrow" /></span>
-            </a>
-          </li>
+          <a class="svc-chip" href={s.href}><ServiceIcon name={s.name} icon={s.icon} /> {s.name}</a>
         ))}
-      </ul>
+      </div>
     ) : (
-      <div class:list={["grid", recipe === "detailed" ? "grid--2" : "grid--3"]}>
-        {services.map((s: any) => (
-          <a class:list={["card", { "card--detailed": recipe === "detailed" }]} href={s.href}>
-            <div class="icon-chip"><ServiceIcon name={s.name} icon={s.icon} /></div>
-            <h3>{s.name}</h3>
-            {s.blurb && <p class="muted">{s.blurb}</p>}
-            <p class="card__more">Learn more <Icon name="arrow" /></p>
-          </a>
-        ))}
+      <div class:list={["svc", { "svc--loose": !feature }]}>
+        {services.map((s: any, i: number) => {
+          const m = mediaFor(s.id);
+          const isFeature = feature && i === 0 && services.length >= 3;
+          return (
+            <a class:list={["svc-card", { "svc-card--feature": isFeature }]} href={s.href}>
+              {m ? (
+                <div class="svc-card__media"><img src={m.src} alt={m.alt} loading="lazy" width="900" height="600" /></div>
+              ) : (
+                <div class="svc-card__body" style="padding-bottom:0"><div class="icon-chip"><ServiceIcon name={s.name} icon={s.icon} /></div></div>
+              )}
+              <div class="svc-card__body">
+                <h3>{s.name}</h3>
+                {s.blurb && <p class="muted">{s.blurb}</p>}
+                <span class="svc-card__more">Learn more <Icon name="arrow" /></span>
+              </div>
+            </a>
+          );
+        })}
       </div>
     )}
   </div>

@@ -120,6 +120,7 @@ describe("Genericness: the two niches differ, and unknown niches still work", ()
   it("compiles + passes QA for an unseen niche using the generic default", () => {
     const asset = {
       ...fixture(),
+      identity: { assetId: "asset_TEST_GUTTER_CLEANING", codename: "gutter-cleaning-test" },
       targetMarket: { ...fixture().targetMarket, niche: "Gutter Cleaning" },
       primaryService: { name: "Gutter Cleaning", supportingServices: [] },
       // Neutral keyword/guide seeds so nothing references the concrete fixture.

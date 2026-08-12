@@ -8,6 +8,7 @@ import { buildJsonLd } from "./schema.js";
 import { buildSeo, canonicalUrl } from "./seo.js";
 import { resolveNicheProfile } from "../niche/registry.js";
 import { loadPlaybook } from "../playbook/registry.js";
+import { resolveDesignSystem, resolveMedia } from "../design/registry.js";
 import { titleCase } from "../util/text.js";
 
 export interface BuildModelOptions {
@@ -59,6 +60,9 @@ export function buildSiteModel(
   const profile = resolveNicheProfile(bp.business.niche);
   // Load the structural playbook the Blueprint deterministically selected.
   const playbook = loadPlaybook(bp.playbookId);
+  // Visual design layer: intentional art direction + typed media (not hashed).
+  const design = resolveDesignSystem(bp.business.niche);
+  const media = resolveMedia(asset.identity.assetId);
 
   const toLink = (edge: LinkEdge): ResolvedLink | null => {
     const href = slugOf(bp.pages, edge.to);
@@ -117,6 +121,8 @@ export function buildSiteModel(
     siteModelVersion: SITE_MODEL_VERSION,
     generator: bp.generator,
     assetId: bp.assetId,
+    design,
+    media,
     site: {
       name: bp.brand.siteName,
       tagline: bp.brand.tagline,

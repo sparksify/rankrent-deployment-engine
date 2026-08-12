@@ -1,32 +1,22 @@
 ---
 import Icon from "./art/Icon.astro";
-// Commitment/trust block. In Phase 1 there is no approved evidence, so `items`
-// are generatable commitments only — never fabricated credentials/ratings.
-// recipe: cards (3-up cards) | inline (single condensed row) — DOM differs.
-const { heading, items = [], recipe = "cards" } = Astro.props;
-const inline = recipe.startsWith("inline");
+// Commitment/trust block — generatable statements only, never fabricated
+// credentials/ratings/testimonials (provenance gate remains authoritative).
+const { heading, items = [] } = Astro.props;
 ---
 {items.length > 0 && (
-  <section class="section" data-recipe={recipe}>
+  <section class="section section--tint" data-recipe="trust">
     <div class="container">
-      {heading && <div class="section__head"><h2>{heading}</h2></div>}
-      {inline ? (
-        <ul class="trust-inline">
-          {items.map((it: any) => (
-            <li><span class="tick"><Icon name="check" /></span> <strong>{it.title}</strong> — <span class="muted">{it.body}</span></li>
-          ))}
-        </ul>
-      ) : (
-        <div class="grid grid--3">
-          {items.map((it: any) => (
-            <div class="card">
-              <div class="icon-chip"><Icon name="check" /></div>
-              <h3>{it.title}</h3>
-              <p class="muted">{it.body}</p>
-            </div>
-          ))}
-        </div>
-      )}
+      {heading && <div class="section__head center"><span class="eyebrow">How we work</span><h2>{heading}</h2></div>}
+      <div class="trust-grid">
+        {items.map((it: any) => (
+          <div class="trust-card">
+            <div class="icon-chip"><Icon name="check" /></div>
+            <h3>{it.title}</h3>
+            <p>{it.body}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 )}

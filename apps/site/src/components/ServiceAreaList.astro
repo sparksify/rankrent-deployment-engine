@@ -1,32 +1,26 @@
 ---
 import Icon from "./art/Icon.astro";
-// recipe: grid | columns | inline — changes DOM layout.
-const { heading, areas = [], recipe = "grid" } = Astro.props;
+import { model } from "../lib/model.ts";
+const { heading, areas = [] } = Astro.props;
+const map = model.media?.slots?.area;
+const label = model.site.serviceAreaLabel;
 ---
-<section class="section" data-recipe={recipe}>
-  <div class="container">
-    {heading && <div class="section__head"><h2>{heading}</h2></div>}
-    {recipe === "inline" ? (
-      <p class="area-inline">
-        {areas.map((a: any, i: number) => (
-          <>{i > 0 && <span aria-hidden="true"> · </span>}<a href={a.href}>{a.city}</a></>
-        ))}
-      </p>
-    ) : recipe === "columns" ? (
-      <ul class="area-columns">
+<section class="section" data-recipe="serviceAreas">
+  <div class="container split">
+    {map && (
+      <div class="figure">
+        <img src={map.src} alt={map.alt} loading="lazy" width="1000" height="760" />
+      </div>
+    )}
+    <div>
+      <span class="eyebrow">Local coverage</span>
+      <h2>{heading}</h2>
+      <p class="lead">Crews based in and around {label}. If your address is nearby, we probably cover it — ask when you request a quote.</p>
+      <ul class="area-list">
         {areas.map((a: any) => (
           <li><a href={a.href}><Icon name="pin" /> {a.city}</a></li>
         ))}
       </ul>
-    ) : (
-      <div class="grid grid--3">
-        {areas.map((a: any) => (
-          <a class="card area-card" href={a.href}>
-            <div class="icon-chip icon-chip--sm"><Icon name="pin" /></div>
-            <h3>{a.city}</h3>
-          </a>
-        ))}
-      </div>
-    )}
+    </div>
   </div>
 </section>

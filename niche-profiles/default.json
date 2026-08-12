@@ -25,5 +25,12 @@
   "heroChips": ["Free quotes", "No-pressure estimates", "Local service area"],
   "callCtaLabel": "Call now",
   "quoteCtaLabel": "Get a free quote",
-  "heroMotif": "generic"
+  "heroMotif": "generic",
+  "problemHeading": "Small problems get expensive when ignored",
+  "problemIntro": "Putting off {nicheLower} usually costs more later. Addressing it early keeps the job smaller and the outcome better.",
+  "problemPoints": [
+    { "title": "Safety", "body": "Deferred work can become a hazard for the people who use the space." },
+    { "title": "Escalating damage", "body": "Left alone, the underlying issue tends to spread and worsen." },
+    { "title": "Higher cost later", "body": "A small fix now is almost always cheaper than a big one later." }
+  ]
 }

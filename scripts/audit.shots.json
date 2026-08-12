@@ -1,0 +1,6 @@
+[
+  { "url": "https://concretelevelingcoloradosprings.com/", "out": "docs/audit/benchmark-desktop.png", "width": 1440, "waitMs": 2500 },
+  { "url": "https://concretelevelingcoloradosprings.com/", "out": "docs/audit/benchmark-mobile.png", "width": 390, "mobile": true, "waitMs": 2500 },
+  { "url": "https://rrde-asset-01hzx-concrete-leveling-cos.concrete-leveling-cos-4211df3d9f17.workers.dev/", "out": "docs/audit/current-desktop.png", "width": 1440, "waitMs": 1200 },
+  { "url": "https://rrde-asset-01hzx-concrete-leveling-cos.concrete-leveling-cos-4211df3d9f17.workers.dev/", "out": "docs/audit/current-mobile.png", "width": 390, "mobile": true, "waitMs": 1200 }
+]

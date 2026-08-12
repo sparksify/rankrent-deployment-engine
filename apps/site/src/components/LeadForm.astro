@@ -1,43 +1,53 @@
 ---
 import Icon from "./art/Icon.astro";
 import { model } from "../lib/model.ts";
-// Lead form posts to the deploy-controlled lead gateway token (resolved at
-// deploy time). No renter identity is hard-coded. In PREVIEW mode the form is
-// rendered visibly INACTIVE: the submit is disabled and the action is an inert
-// in-page anchor, so a preview visitor cannot believe they submitted a real
-// service request and no data can reach any endpoint.
-const { heading, fields = [], gatewayToken, recipe = "inline" } = Astro.props;
+// Posts to the deploy-controlled lead-gateway token. In PREVIEW the form is
+// visibly inert (disabled + inert action) so a visitor cannot believe they
+// submitted a real request and no data can reach any endpoint.
+const { heading, fields = [], gatewayToken } = Astro.props;
 const preview = model.site.deployMode === "preview";
+const { callCtaLabel, phoneToken, serviceAreaLabel } = model.site;
 const isFull = (f: any) => f.type === "textarea" || f.type === "select";
 const action = preview ? "#preview-form-inactive" : gatewayToken;
 ---
-<section class="section section--alt" data-recipe={recipe}>
-  <div class="container" style="max-width:640px">
-    {heading && <div class="section__head center" style="margin-inline:auto"><h2>{heading}</h2></div>}
-    <div class="form-card">
-      {preview && (
-        <p class="form-preview-note" role="note">
-          <Icon name="spark" /> Preview site — this form is inactive and sends nothing.
-        </p>
-      )}
-      <form class="lead two" method="post" action={action} data-lead-gateway={gatewayToken} data-preview={preview ? "1" : undefined}>
-        {fields.map((f: any) => (
-          <label class:list={{ full: isFull(f) }}>
-            {f.label}{f.required && " *"}
-            {f.type === "textarea" ? (
-              <textarea name={f.name} required={f.required && !preview} rows="4" disabled={preview}></textarea>
-            ) : f.type === "select" ? (
-              <select name={f.name} required={f.required && !preview} disabled={preview}><option value="">Select…</option></select>
-            ) : (
-              <input type={f.type} name={f.name} required={f.required && !preview} disabled={preview} />
-            )}
-          </label>
-        ))}
-        <button class="btn btn--primary full" type="submit" style="justify-content:center" disabled={preview}>
-          {preview ? "Submissions disabled in preview" : "Request my free quote"} {!preview && <Icon name="arrow" />}
-        </button>
-        <p class="muted full" style="font-size:0.82rem;margin:0.2rem 0 0">We'll only use your details to respond to your request.</p>
-      </form>
+<section class="section section--alt" data-recipe="leadForm">
+  <div class="container">
+    <div class="section__head center"><span class="eyebrow">Free, no-pressure quote</span><h2>{heading}</h2></div>
+    <div class="lead-split">
+      <div class="lead-form">
+        {preview && (
+          <p class="form-note" role="note"><Icon name="spark" /> Preview site — this form is inactive and sends nothing.</p>
+        )}
+        <form class="lead" method="post" action={action} data-lead-gateway={gatewayToken} data-preview={preview ? "1" : undefined}>
+          {fields.map((f: any) => (
+            <label class:list={{ full: isFull(f) }}>
+              {f.label}{f.required && " *"}
+              {f.type === "textarea" ? (
+                <textarea name={f.name} required={f.required && !preview} rows="4" disabled={preview}></textarea>
+              ) : f.type === "select" ? (
+                <select name={f.name} required={f.required && !preview} disabled={preview}><option value="">Select…</option></select>
+              ) : (
+                <input type={f.type} name={f.name} required={f.required && !preview} disabled={preview} />
+              )}
+            </label>
+          ))}
+          <button class="btn btn--accent full" type="submit" disabled={preview}>
+            {preview ? "Submissions disabled in preview" : "Request my free quote"} {!preview && <Icon name="arrow" />}
+          </button>
+        </form>
+      </div>
+      <aside class="lead-aside">
+        <h3>What happens next</h3>
+        <ul class="reassure">
+          <li><Icon name="check" /> A local estimator reviews your details and the site.</li>
+          <li><Icon name="check" /> You get a clear, written scope before any work begins.</li>
+          <li><Icon name="check" /> No pressure — the assessment and quote are free.</li>
+        </ul>
+        <div class="callbox">
+          <p class="muted" style="color:rgba(255,255,255,.75);margin:0 0 .6rem">Prefer to talk? Serving {serviceAreaLabel}.</p>
+          <a class="btn btn--ondark" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> {callCtaLabel}</a>
+        </div>
+      </aside>
     </div>
   </div>
 </section>

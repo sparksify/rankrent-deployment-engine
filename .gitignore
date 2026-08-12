@@ -15,3 +15,7 @@ apps/site/wrangler.jsonc
 # Contain timestamps/absolute paths; regenerate with `rrde deploy-preview`.
 builds/
 deployments/
+
+# Regenerable screenshot captures (reproduce with scripts/shoot.mjs)
+docs/audit/*.png
+docs/visual-qa/*.png

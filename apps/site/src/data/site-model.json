@@ -7,6 +7,85 @@
     "recipe": "recipe-a"
   },
   "assetId": "asset_01HZX_CONCRETE_LEVELING_COS",
+  "design": {
+    "id": "concrete-residential.v1",
+    "archetype": "residential-trade",
+    "label": "Residential Trade — grounded, durable, trustworthy",
+    "palette": {
+      "ink": "#151a1f",
+      "brand": "#1f3a4d",
+      "brandDark": "#132734",
+      "brandTint": "#e9f0f4",
+      "accent": "#df6a1c",
+      "accentDark": "#b9541a",
+      "surface": "#f6f3ee",
+      "surfaceAlt": "#ece6dd",
+      "card": "#ffffff",
+      "border": "#e2dccf",
+      "onBrand": "#f3f7f9",
+      "onAccent": "#ffffff"
+    },
+    "typography": {
+      "display": "\"Archivo\", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+      "body": "\"Inter\", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    },
+    "radius": {
+      "card": "16px",
+      "button": "11px",
+      "pill": "999px"
+    },
+    "container": "1200px"
+  },
+  "media": {
+    "assetId": "asset_01HZX_CONCRETE_LEVELING_COS",
+    "slots": {
+      "hero": {
+        "src": "/media/concrete/hero.jpg",
+        "alt": "Level concrete driveway in front of a home with the Colorado front range beyond — representative image",
+        "provenance": "placeholder",
+        "kind": "hero",
+        "focal": "50% 60%",
+        "depictsRealWork": false
+      },
+      "method": {
+        "src": "/media/concrete/method.jpg",
+        "alt": "Polyurethane foam injection port lifting a settled concrete slab — representative diagram image",
+        "provenance": "generated_diagram",
+        "kind": "method",
+        "depictsRealWork": false
+      },
+      "area": {
+        "src": "/media/concrete/area.jpg",
+        "alt": "Stylized service-area map of Colorado Springs and nearby towns",
+        "provenance": "geographic_reference",
+        "kind": "area",
+        "depictsRealWork": false
+      },
+      "services": {
+        "service:concrete-leveling": {
+          "src": "/media/concrete/service-concrete-leveling.jpg",
+          "alt": "Concrete leveling on a residential driveway — representative image",
+          "provenance": "placeholder",
+          "kind": "service",
+          "depictsRealWork": false
+        },
+        "service:polyurethane-foam-injection": {
+          "src": "/media/concrete/service-polyurethane-foam-injection.jpg",
+          "alt": "Polyurethane foam injection under a concrete slab — representative image",
+          "provenance": "placeholder",
+          "kind": "service",
+          "depictsRealWork": false
+        },
+        "service:mudjacking": {
+          "src": "/media/concrete/service-mudjacking.jpg",
+          "alt": "Mudjacking a sunken concrete section — representative image",
+          "provenance": "placeholder",
+          "kind": "service",
+          "depictsRealWork": false
+        }
+      }
+    }
+  },
   "site": {
     "name": "Colorado Springs Concrete Leveling",
     "tagline": "Concrete Leveling across Colorado Springs and the surrounding Colorado area.",
@@ -180,9 +259,9 @@
             "heading": "Concrete Leveling in Colorado Springs, CO",
             "sub": "Sunken or uneven concrete? We lift and re-level slabs across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free quotes",
-              "No-pressure estimates",
-              "Local service area"
+              "Free on-site assessment",
+              "Locally operated crews",
+              "Clear scope up front"
             ],
             "imageRequirementId": "image:hero",
             "phoneToken": "{{TRACKING_PHONE}}",
@@ -196,19 +275,119 @@
             "heading": "Services we offer",
             "services": [
               {
+                "id": "service:concrete-leveling",
                 "name": "Concrete Leveling",
                 "href": "/services/concrete-leveling",
                 "blurb": "Concrete Leveling for residential and commercial slabs."
               },
               {
+                "id": "service:polyurethane-foam-injection",
                 "name": "Polyurethane Foam Injection",
                 "href": "/services/polyurethane-foam-injection",
                 "blurb": "Polyurethane Foam Injection for residential and commercial slabs."
               },
               {
+                "id": "service:mudjacking",
                 "name": "Mudjacking",
                 "href": "/services/mudjacking",
                 "blurb": "Mudjacking for residential and commercial slabs."
+              }
+            ]
+          }
+        },
+        {
+          "component": "problem",
+          "recipe": "split",
+          "props": {
+            "heading": "Sinking concrete only gets worse",
+            "intro": "In Colorado Springs, expansive clay soils, poor drainage, and freeze-thaw cycles pull slabs down a little more every season. Left alone, a small dip becomes a real problem.",
+            "points": [
+              {
+                "title": "Trip hazards",
+                "body": "Uneven joints at doorways, walkways, and steps become a liability for family and visitors."
+              },
+              {
+                "title": "Water toward the house",
+                "body": "A slab tilted the wrong way sends runoff at your foundation instead of away from it."
+              },
+              {
+                "title": "Spreading cracks",
+                "body": "A slab that keeps moving keeps cracking — and the damage compounds."
+              },
+              {
+                "title": "Sticking doors",
+                "body": "Settled garage aprons and thresholds throw off doors and gates."
+              }
+            ]
+          }
+        },
+        {
+          "component": "process",
+          "recipe": "row",
+          "props": {
+            "heading": "How concrete leveling works",
+            "steps": [
+              {
+                "title": "Assess",
+                "body": "We inspect the slab and the soil conditions underneath it."
+              },
+              {
+                "title": "Inject",
+                "body": "Material is pumped beneath the slab through small ports to fill voids."
+              },
+              {
+                "title": "Lift",
+                "body": "The slab is raised back to level as the voids fill."
+              },
+              {
+                "title": "Finish",
+                "body": "Ports are patched and the area is cleaned up."
+              }
+            ]
+          }
+        },
+        {
+          "component": "trust",
+          "recipe": "cards",
+          "props": {
+            "heading": "Our approach in Colorado Springs",
+            "items": [
+              {
+                "title": "Free, no-pressure quotes",
+                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
+              },
+              {
+                "title": "Local service area",
+                "body": "We work throughout Colorado Springs & surrounding Colorado."
+              },
+              {
+                "title": "Clear scope before work starts",
+                "body": "You'll know what's being lifted and why before anything begins."
+              }
+            ]
+          }
+        },
+        {
+          "component": "serviceAreaList",
+          "recipe": "grid",
+          "props": {
+            "heading": "Areas we serve",
+            "areas": [
+              {
+                "city": "Colorado Springs",
+                "href": "/service-areas/colorado-springs"
+              },
+              {
+                "city": "Monument",
+                "href": "/service-areas/monument"
+              },
+              {
+                "city": "Fountain",
+                "href": "/service-areas/fountain"
+              },
+              {
+                "city": "Falcon",
+                "href": "/service-areas/falcon"
               }
             ]
           }
@@ -257,77 +436,6 @@
               }
             ],
             "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
-          }
-        },
-        {
-          "component": "trust",
-          "recipe": "cards",
-          "props": {
-            "heading": "Our approach in Colorado Springs",
-            "items": [
-              {
-                "title": "Free, no-pressure quotes",
-                "body": "Tell us what's going on and we'll assess whether leveling is the right fix."
-              },
-              {
-                "title": "Local service area",
-                "body": "We work throughout Colorado Springs & surrounding Colorado."
-              },
-              {
-                "title": "Clear scope before work starts",
-                "body": "You'll know what's being lifted and why before anything begins."
-              }
-            ]
-          }
-        },
-        {
-          "component": "process",
-          "recipe": "row",
-          "props": {
-            "heading": "How concrete leveling works",
-            "steps": [
-              {
-                "title": "Assess",
-                "body": "We inspect the slab and the soil conditions underneath it."
-              },
-              {
-                "title": "Inject",
-                "body": "Material is pumped beneath the slab through small ports to fill voids."
-              },
-              {
-                "title": "Lift",
-                "body": "The slab is raised back to level as the voids fill."
-              },
-              {
-                "title": "Finish",
-                "body": "Ports are patched and the area is cleaned up."
-              }
-            ]
-          }
-        },
-        {
-          "component": "serviceAreaList",
-          "recipe": "grid",
-          "props": {
-            "heading": "Areas we serve",
-            "areas": [
-              {
-                "city": "Colorado Springs",
-                "href": "/service-areas/colorado-springs"
-              },
-              {
-                "city": "Monument",
-                "href": "/service-areas/monument"
-              },
-              {
-                "city": "Fountain",
-                "href": "/service-areas/fountain"
-              },
-              {
-                "city": "Falcon",
-                "href": "/service-areas/falcon"
-              }
-            ]
           }
         },
         {
@@ -422,9 +530,9 @@
             "heading": "Concrete Leveling in Colorado Springs",
             "sub": "Professional concrete leveling for properties across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free quotes",
-              "No-pressure estimates",
-              "Local service area"
+              "Free on-site assessment",
+              "Locally operated crews",
+              "Clear scope up front"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -442,49 +550,29 @@
           }
         },
         {
-          "component": "leadForm",
-          "recipe": "inline",
+          "component": "problem",
+          "recipe": "split",
           "props": {
-            "heading": "Request a concrete leveling quote",
-            "fields": [
+            "heading": "Sinking concrete only gets worse",
+            "intro": "In Colorado Springs, expansive clay soils, poor drainage, and freeze-thaw cycles pull slabs down a little more every season. Left alone, a small dip becomes a real problem.",
+            "points": [
               {
-                "name": "name",
-                "label": "Your name",
-                "type": "text",
-                "required": true
+                "title": "Trip hazards",
+                "body": "Uneven joints at doorways, walkways, and steps become a liability for family and visitors."
               },
               {
-                "name": "phone",
-                "label": "Phone",
-                "type": "tel",
-                "required": true
+                "title": "Water toward the house",
+                "body": "A slab tilted the wrong way sends runoff at your foundation instead of away from it."
               },
               {
-                "name": "email",
-                "label": "Email",
-                "type": "email",
-                "required": false
+                "title": "Spreading cracks",
+                "body": "A slab that keeps moving keeps cracking — and the damage compounds."
               },
               {
-                "name": "service",
-                "label": "Service needed",
-                "type": "select",
-                "required": false
-              },
-              {
-                "name": "zip",
-                "label": "ZIP code",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "message",
-                "label": "Tell us about the project",
-                "type": "textarea",
-                "required": false
+                "title": "Sticking doors",
+                "body": "Settled garage aprons and thresholds throw off doors and gates."
               }
-            ],
-            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+            ]
           }
         },
         {
@@ -540,11 +628,13 @@
             "heading": "Related concrete leveling services",
             "services": [
               {
+                "id": "service:driveway-leveling",
                 "name": "Driveway Leveling",
                 "href": "/services/concrete-leveling/driveway-leveling",
                 "blurb": "Driveway Leveling for residential and commercial slabs."
               },
               {
+                "id": "service:garage-floor-leveling",
                 "name": "Garage Floor Leveling",
                 "href": "/services/concrete-leveling/garage-floor-leveling",
                 "blurb": "Garage Floor Leveling for residential and commercial slabs."
@@ -583,6 +673,52 @@
                 "anchor": "Get a free quote"
               }
             ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "inline",
+          "props": {
+            "heading": "Request a concrete leveling quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
           }
         },
         {
@@ -691,9 +827,9 @@
             "heading": "Polyurethane Foam Injection in Colorado Springs",
             "sub": "Professional polyurethane foam injection for properties across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free quotes",
-              "No-pressure estimates",
-              "Local service area"
+              "Free on-site assessment",
+              "Locally operated crews",
+              "Clear scope up front"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -711,49 +847,29 @@
           }
         },
         {
-          "component": "leadForm",
-          "recipe": "inline",
+          "component": "problem",
+          "recipe": "split",
           "props": {
-            "heading": "Request a polyurethane foam injection quote",
-            "fields": [
+            "heading": "Sinking concrete only gets worse",
+            "intro": "In Colorado Springs, expansive clay soils, poor drainage, and freeze-thaw cycles pull slabs down a little more every season. Left alone, a small dip becomes a real problem.",
+            "points": [
               {
-                "name": "name",
-                "label": "Your name",
-                "type": "text",
-                "required": true
+                "title": "Trip hazards",
+                "body": "Uneven joints at doorways, walkways, and steps become a liability for family and visitors."
               },
               {
-                "name": "phone",
-                "label": "Phone",
-                "type": "tel",
-                "required": true
+                "title": "Water toward the house",
+                "body": "A slab tilted the wrong way sends runoff at your foundation instead of away from it."
               },
               {
-                "name": "email",
-                "label": "Email",
-                "type": "email",
-                "required": false
+                "title": "Spreading cracks",
+                "body": "A slab that keeps moving keeps cracking — and the damage compounds."
               },
               {
-                "name": "service",
-                "label": "Service needed",
-                "type": "select",
-                "required": false
-              },
-              {
-                "name": "zip",
-                "label": "ZIP code",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "message",
-                "label": "Tell us about the project",
-                "type": "textarea",
-                "required": false
+                "title": "Sticking doors",
+                "body": "Settled garage aprons and thresholds throw off doors and gates."
               }
-            ],
-            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+            ]
           }
         },
         {
@@ -825,6 +941,52 @@
                 "anchor": "Get a free quote"
               }
             ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "inline",
+          "props": {
+            "heading": "Request a polyurethane foam injection quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
           }
         },
         {
@@ -933,9 +1095,9 @@
             "heading": "Mudjacking in Colorado Springs",
             "sub": "Professional mudjacking for properties across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free quotes",
-              "No-pressure estimates",
-              "Local service area"
+              "Free on-site assessment",
+              "Locally operated crews",
+              "Clear scope up front"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -953,49 +1115,29 @@
           }
         },
         {
-          "component": "leadForm",
-          "recipe": "inline",
+          "component": "problem",
+          "recipe": "split",
           "props": {
-            "heading": "Request a mudjacking quote",
-            "fields": [
+            "heading": "Sinking concrete only gets worse",
+            "intro": "In Colorado Springs, expansive clay soils, poor drainage, and freeze-thaw cycles pull slabs down a little more every season. Left alone, a small dip becomes a real problem.",
+            "points": [
               {
-                "name": "name",
-                "label": "Your name",
-                "type": "text",
-                "required": true
+                "title": "Trip hazards",
+                "body": "Uneven joints at doorways, walkways, and steps become a liability for family and visitors."
               },
               {
-                "name": "phone",
-                "label": "Phone",
-                "type": "tel",
-                "required": true
+                "title": "Water toward the house",
+                "body": "A slab tilted the wrong way sends runoff at your foundation instead of away from it."
               },
               {
-                "name": "email",
-                "label": "Email",
-                "type": "email",
-                "required": false
+                "title": "Spreading cracks",
+                "body": "A slab that keeps moving keeps cracking — and the damage compounds."
               },
               {
-                "name": "service",
-                "label": "Service needed",
-                "type": "select",
-                "required": false
-              },
-              {
-                "name": "zip",
-                "label": "ZIP code",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "message",
-                "label": "Tell us about the project",
-                "type": "textarea",
-                "required": false
+                "title": "Sticking doors",
+                "body": "Settled garage aprons and thresholds throw off doors and gates."
               }
-            ],
-            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+            ]
           }
         },
         {
@@ -1067,6 +1209,52 @@
                 "anchor": "Get a free quote"
               }
             ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "inline",
+          "props": {
+            "heading": "Request a mudjacking quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
           }
         },
         {
@@ -1179,9 +1367,9 @@
             "heading": "Driveway Leveling in Colorado Springs",
             "sub": "Professional driveway leveling for properties across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free quotes",
-              "No-pressure estimates",
-              "Local service area"
+              "Free on-site assessment",
+              "Locally operated crews",
+              "Clear scope up front"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -1199,49 +1387,29 @@
           }
         },
         {
-          "component": "leadForm",
-          "recipe": "inline",
+          "component": "problem",
+          "recipe": "split",
           "props": {
-            "heading": "Request a driveway leveling quote",
-            "fields": [
+            "heading": "Sinking concrete only gets worse",
+            "intro": "In Colorado Springs, expansive clay soils, poor drainage, and freeze-thaw cycles pull slabs down a little more every season. Left alone, a small dip becomes a real problem.",
+            "points": [
               {
-                "name": "name",
-                "label": "Your name",
-                "type": "text",
-                "required": true
+                "title": "Trip hazards",
+                "body": "Uneven joints at doorways, walkways, and steps become a liability for family and visitors."
               },
               {
-                "name": "phone",
-                "label": "Phone",
-                "type": "tel",
-                "required": true
+                "title": "Water toward the house",
+                "body": "A slab tilted the wrong way sends runoff at your foundation instead of away from it."
               },
               {
-                "name": "email",
-                "label": "Email",
-                "type": "email",
-                "required": false
+                "title": "Spreading cracks",
+                "body": "A slab that keeps moving keeps cracking — and the damage compounds."
               },
               {
-                "name": "service",
-                "label": "Service needed",
-                "type": "select",
-                "required": false
-              },
-              {
-                "name": "zip",
-                "label": "ZIP code",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "message",
-                "label": "Tell us about the project",
-                "type": "textarea",
-                "required": false
+                "title": "Sticking doors",
+                "body": "Settled garage aprons and thresholds throw off doors and gates."
               }
-            ],
-            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+            ]
           }
         },
         {
@@ -1301,6 +1469,52 @@
                 "anchor": "Get a free quote"
               }
             ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "inline",
+          "props": {
+            "heading": "Request a driveway leveling quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
           }
         },
         {
@@ -1419,9 +1633,9 @@
             "heading": "Garage Floor Leveling in Colorado Springs",
             "sub": "Professional garage floor leveling for properties across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free quotes",
-              "No-pressure estimates",
-              "Local service area"
+              "Free on-site assessment",
+              "Locally operated crews",
+              "Clear scope up front"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -1439,49 +1653,29 @@
           }
         },
         {
-          "component": "leadForm",
-          "recipe": "inline",
+          "component": "problem",
+          "recipe": "split",
           "props": {
-            "heading": "Request a garage floor leveling quote",
-            "fields": [
+            "heading": "Sinking concrete only gets worse",
+            "intro": "In Colorado Springs, expansive clay soils, poor drainage, and freeze-thaw cycles pull slabs down a little more every season. Left alone, a small dip becomes a real problem.",
+            "points": [
               {
-                "name": "name",
-                "label": "Your name",
-                "type": "text",
-                "required": true
+                "title": "Trip hazards",
+                "body": "Uneven joints at doorways, walkways, and steps become a liability for family and visitors."
               },
               {
-                "name": "phone",
-                "label": "Phone",
-                "type": "tel",
-                "required": true
+                "title": "Water toward the house",
+                "body": "A slab tilted the wrong way sends runoff at your foundation instead of away from it."
               },
               {
-                "name": "email",
-                "label": "Email",
-                "type": "email",
-                "required": false
+                "title": "Spreading cracks",
+                "body": "A slab that keeps moving keeps cracking — and the damage compounds."
               },
               {
-                "name": "service",
-                "label": "Service needed",
-                "type": "select",
-                "required": false
-              },
-              {
-                "name": "zip",
-                "label": "ZIP code",
-                "type": "text",
-                "required": false
-              },
-              {
-                "name": "message",
-                "label": "Tell us about the project",
-                "type": "textarea",
-                "required": false
+                "title": "Sticking doors",
+                "body": "Settled garage aprons and thresholds throw off doors and gates."
               }
-            ],
-            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
+            ]
           }
         },
         {
@@ -1541,6 +1735,52 @@
                 "anchor": "Get a free quote"
               }
             ]
+          }
+        },
+        {
+          "component": "leadForm",
+          "recipe": "inline",
+          "props": {
+            "heading": "Request a garage floor leveling quote",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": false
+              },
+              {
+                "name": "service",
+                "label": "Service needed",
+                "type": "select",
+                "required": false
+              },
+              {
+                "name": "zip",
+                "label": "ZIP code",
+                "type": "text",
+                "required": false
+              },
+              {
+                "name": "message",
+                "label": "Tell us about the project",
+                "type": "textarea",
+                "required": false
+              }
+            ],
+            "gatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}"
           }
         },
         {
@@ -1655,9 +1895,9 @@
             "heading": "Concrete Leveling in Colorado Springs",
             "sub": "Serving Colorado Springs and nearby areas with concrete leveling.",
             "chips": [
-              "Free quotes",
-              "No-pressure estimates",
-              "Local service area"
+              "Free on-site assessment",
+              "Locally operated crews",
+              "Clear scope up front"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -1727,16 +1967,19 @@
             "heading": "Services available here",
             "services": [
               {
+                "id": "service:concrete-leveling",
                 "name": "Concrete Leveling",
                 "href": "/services/concrete-leveling",
                 "blurb": ""
               },
               {
+                "id": "service:polyurethane-foam-injection",
                 "name": "Polyurethane Foam Injection",
                 "href": "/services/polyurethane-foam-injection",
                 "blurb": ""
               },
               {
+                "id": "service:mudjacking",
                 "name": "Mudjacking",
                 "href": "/services/mudjacking",
                 "blurb": ""
@@ -1871,9 +2114,9 @@
             "heading": "Concrete Leveling in Monument",
             "sub": "Serving Monument and nearby areas with concrete leveling.",
             "chips": [
-              "Free quotes",
-              "No-pressure estimates",
-              "Local service area"
+              "Free on-site assessment",
+              "Locally operated crews",
+              "Clear scope up front"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -1943,16 +2186,19 @@
             "heading": "Services available here",
             "services": [
               {
+                "id": "service:concrete-leveling",
                 "name": "Concrete Leveling",
                 "href": "/services/concrete-leveling",
                 "blurb": ""
               },
               {
+                "id": "service:polyurethane-foam-injection",
                 "name": "Polyurethane Foam Injection",
                 "href": "/services/polyurethane-foam-injection",
                 "blurb": ""
               },
               {
+                "id": "service:mudjacking",
                 "name": "Mudjacking",
                 "href": "/services/mudjacking",
                 "blurb": ""
@@ -2087,9 +2333,9 @@
             "heading": "Concrete Leveling in Fountain",
             "sub": "Serving Fountain and nearby areas with concrete leveling.",
             "chips": [
-              "Free quotes",
-              "No-pressure estimates",
-              "Local service area"
+              "Free on-site assessment",
+              "Locally operated crews",
+              "Clear scope up front"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -2159,16 +2405,19 @@
             "heading": "Services available here",
             "services": [
               {
+                "id": "service:concrete-leveling",
                 "name": "Concrete Leveling",
                 "href": "/services/concrete-leveling",
                 "blurb": ""
               },
               {
+                "id": "service:polyurethane-foam-injection",
                 "name": "Polyurethane Foam Injection",
                 "href": "/services/polyurethane-foam-injection",
                 "blurb": ""
               },
               {
+                "id": "service:mudjacking",
                 "name": "Mudjacking",
                 "href": "/services/mudjacking",
                 "blurb": ""
@@ -2303,9 +2552,9 @@
             "heading": "Concrete Leveling in Falcon",
             "sub": "Serving Falcon and nearby areas with concrete leveling.",
             "chips": [
-              "Free quotes",
-              "No-pressure estimates",
-              "Local service area"
+              "Free on-site assessment",
+              "Locally operated crews",
+              "Clear scope up front"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -2375,16 +2624,19 @@
             "heading": "Services available here",
             "services": [
               {
+                "id": "service:concrete-leveling",
                 "name": "Concrete Leveling",
                 "href": "/services/concrete-leveling",
                 "blurb": ""
               },
               {
+                "id": "service:polyurethane-foam-injection",
                 "name": "Polyurethane Foam Injection",
                 "href": "/services/polyurethane-foam-injection",
                 "blurb": ""
               },
               {
+                "id": "service:mudjacking",
                 "name": "Mudjacking",
                 "href": "/services/mudjacking",
                 "blurb": ""

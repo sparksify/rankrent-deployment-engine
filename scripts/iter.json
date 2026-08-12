@@ -1,0 +1,6 @@
+[
+  { "url": "http://localhost:4321/", "out": "docs/visual-qa/home-desktop.png", "width": 1440, "waitMs": 700 },
+  { "url": "http://localhost:4321/", "out": "docs/visual-qa/sec-services.png", "width": 1440, "selector": "[data-recipe=grid]" },
+  { "url": "http://localhost:4321/", "out": "docs/visual-qa/sec-area.png", "width": 1440, "selector": "[data-recipe=serviceAreas]" },
+  { "url": "http://localhost:4321/", "out": "docs/visual-qa/sec-hero.png", "width": 1440, "selector": ".hero" }
+]

@@ -1,16 +1,16 @@
 ---
 import Icon from "./art/Icon.astro";
 import { model } from "../lib/model.ts";
-const { heading, phoneToken, recipe = "band" } = Astro.props;
+const { heading, phoneToken } = Astro.props;
 const { callCtaLabel, quoteCtaLabel } = model.site;
 ---
-<section class="cta-wrap" data-recipe={recipe}>
+<section class="section" data-recipe="cta">
   <div class="container">
-    <div class="cta-banner">
+    <div class="cta">
       <h2>{heading}</h2>
       <div class="actions">
-        {phoneToken && <a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> {callCtaLabel}</a>}
-        <a class="btn btn--ghost" href="/contact">{quoteCtaLabel}</a>
+        <a class="btn btn--accent btn--lg" href="/contact">{quoteCtaLabel}</a>
+        {phoneToken && <a class="btn btn--ondark btn--lg" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> {callCtaLabel}</a>}
       </div>
     </div>
   </div>

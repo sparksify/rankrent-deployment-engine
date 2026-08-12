@@ -2,33 +2,45 @@
 import HeroArt from "./art/HeroArt.astro";
 import Icon from "./art/Icon.astro";
 import { model } from "../lib/model.ts";
-// Composition is driven by the playbook (via `recipe`): DOM changes, not just CSS.
-//  - compact:   slim hero, no art, no chips
-//  - editorial: copy first, art below full-width
-//  - split/service/location/primary: copy + art side-by-side
 const { heading, sub, phoneToken, recipe = "primary", chips = [] } = Astro.props;
-const compact = recipe === "compact";
-const eyebrow = model.site.serviceAreaLabel;
-const { callCtaLabel, quoteCtaLabel } = model.site;
+const hero = model.media?.slots?.hero;
+const { callCtaLabel, quoteCtaLabel, serviceAreaLabel } = model.site;
+const imageLed = !!hero;
 ---
-<section class:list={["hero", `hero--${recipe}`]} data-recipe={recipe}>
-  <div class="container">
-    <div class="hero__copy">
-      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-      <h1>{heading}</h1>
-      {sub && <p class="lead">{sub}</p>}
-      <div class="actions">
-        {phoneToken && (
-          <a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> {callCtaLabel}</a>
-        )}
-        <a class="btn btn--ghost" href="/contact">{quoteCtaLabel}</a>
-      </div>
-      {!compact && chips.length > 0 && (
-        <div class="chips">
-          {chips.map((c: string) => <span class="chip"><Icon name="check" /> {c}</span>)}
-        </div>
-      )}
+{imageLed ? (
+  <section class="hero" data-recipe={recipe}>
+    <div class="hero__media">
+      <img src={hero.src} alt={hero.alt} style={hero.focal ? `object-position:${hero.focal}` : undefined} fetchpriority="high" width="1600" height="1040" />
     </div>
-    {!compact && <HeroArt />}
-  </div>
-</section>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="eyebrow" style="color:var(--accent)">{serviceAreaLabel}</span>
+        <h1>{heading}</h1>
+        {sub && <p class="lead">{sub}</p>}
+        <div class="actions">
+          <a class="btn btn--accent btn--lg" href="/contact">{quoteCtaLabel}</a>
+          {phoneToken && <a class="btn btn--ondark btn--lg" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> {callCtaLabel}</a>}
+        </div>
+        {chips.length > 0 && (
+          <div class="chips">{chips.map((c: string) => <span class="chip"><Icon name="check" /> {c}</span>)}</div>
+        )}
+      </div>
+    </div>
+  </section>
+) : (
+  <section class="hero hero--diagram" data-recipe={recipe}>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="eyebrow">{serviceAreaLabel}</span>
+        <h1>{heading}</h1>
+        {sub && <p class="lead">{sub}</p>}
+        <div class="actions">
+          <a class="btn btn--accent btn--lg" href="/contact">{quoteCtaLabel}</a>
+          {phoneToken && <a class="btn btn--ghost btn--lg" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> {callCtaLabel}</a>}
+        </div>
+        {chips.length > 0 && <div class="chips">{chips.map((c: string) => <span class="chip"><Icon name="check" /> {c}</span>)}</div>}
+      </div>
+      <HeroArt />
+    </div>
+  </section>
+)}

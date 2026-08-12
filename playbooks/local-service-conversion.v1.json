@@ -9,10 +9,11 @@
       "sections": [
         { "section": "hero", "recipe": "split" },
         { "section": "services", "recipe": "grid" },
-        { "section": "leadForm", "recipe": "inline" },
-        { "section": "trust", "recipe": "cards" },
+        { "section": "problem", "recipe": "split" },
         { "section": "process", "recipe": "row" },
+        { "section": "trust", "recipe": "cards" },
         { "section": "serviceAreas", "recipe": "grid" },
+        { "section": "leadForm", "recipe": "inline" },
         { "section": "cta", "recipe": "band" }
       ]
     },
@@ -20,11 +21,12 @@
       "sections": [
         { "section": "hero", "recipe": "service" },
         { "section": "intro" },
-        { "section": "leadForm", "recipe": "inline" },
+        { "section": "problem", "recipe": "split" },
         { "section": "process", "recipe": "row" },
         { "section": "trust", "recipe": "cards" },
         { "section": "services", "recipe": "children" },
         { "section": "relatedLinks" },
+        { "section": "leadForm", "recipe": "inline" },
         { "section": "cta", "recipe": "band" }
       ]
     },

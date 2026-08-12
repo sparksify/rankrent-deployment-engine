@@ -156,7 +156,8 @@ function servicesSection(ctx: Ctx, slot: SectionSlot): Block | null {
   const { bp, page, profile } = ctx;
   const nonSub = bp.services.filter((s) => s.kind !== "subservice");
   const withBlurb = (name: string) => fill(profile.serviceBlurb, vars(bp, { service: name }));
-  const item = (s: { name: string; slug: string }, blurb: string) => ({
+  const item = (s: { id: string; name: string; slug: string }, blurb: string) => ({
+    id: s.id,
     name: s.name,
     href: s.slug,
     blurb,
@@ -185,6 +186,18 @@ function servicesSection(ctx: Ctx, slot: SectionSlot): Block | null {
     default:
       return null;
   }
+}
+
+function problemSection(ctx: Ctx, slot: SectionSlot): Block | null {
+  const { bp, profile } = ctx;
+  const points = profile.problemPoints;
+  if (!points || points.length === 0) return null;
+  const v = vars(bp);
+  return b("problem", slot.recipe ?? "split", {
+    heading: fill(profile.problemHeading ?? "Why it matters", v),
+    intro: fill(profile.problemIntro ?? "", v),
+    points: points.map((p) => ({ title: fill(p.title, v), body: fill(p.body, v) })),
+  });
 }
 
 function processSection(ctx: Ctx, slot: SectionSlot): Block | null {
@@ -278,6 +291,7 @@ const SECTIONS: Record<string, SectionBuilder> = {
   hero: heroSection,
   intro: introSection,
   services: servicesSection,
+  problem: problemSection,
   process: processSection,
   trust: trustSection,
   serviceAreas: serviceAreasSection,

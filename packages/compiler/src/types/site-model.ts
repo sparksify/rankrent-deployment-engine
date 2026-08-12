@@ -12,6 +12,7 @@
  */
 
 import type { GeneratorStamp, PageType } from "./blueprint.js";
+import type { DesignSystem, MediaManifest } from "../design/types.js";
 
 /** A resolved internal link (absolute path + validated target page id). */
 export interface ResolvedLink {
@@ -65,6 +66,10 @@ export interface SiteModel {
   siteModelVersion: string;
   generator: GeneratorStamp;
   assetId: string;
+  /** Visual design layer (intentional art direction). */
+  design: DesignSystem;
+  /** Typed media manifest (provenance-tagged images). */
+  media: MediaManifest;
   site: {
     name: string;
     tagline: string;

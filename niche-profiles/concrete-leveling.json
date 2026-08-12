@@ -23,8 +23,16 @@
     { "title": "Local service area", "body": "We work throughout {area}." },
     { "title": "Clear scope before work starts", "body": "You'll know what's being lifted and why before anything begins." }
   ],
-  "heroChips": ["Free quotes", "No-pressure estimates", "Local service area"],
+  "heroChips": ["Free on-site assessment", "Locally operated crews", "Clear scope up front"],
   "callCtaLabel": "Call now",
   "quoteCtaLabel": "Get a free quote",
-  "heroMotif": "slab"
+  "heroMotif": "slab",
+  "problemHeading": "Sinking concrete only gets worse",
+  "problemIntro": "In {city}, expansive clay soils, poor drainage, and freeze-thaw cycles pull slabs down a little more every season. Left alone, a small dip becomes a real problem.",
+  "problemPoints": [
+    { "title": "Trip hazards", "body": "Uneven joints at doorways, walkways, and steps become a liability for family and visitors." },
+    { "title": "Water toward the house", "body": "A slab tilted the wrong way sends runoff at your foundation instead of away from it." },
+    { "title": "Spreading cracks", "body": "A slab that keeps moving keeps cracking — and the damage compounds." },
+    { "title": "Sticking doors", "body": "Settled garage aprons and thresholds throw off doors and gates." }
+  ]
 }

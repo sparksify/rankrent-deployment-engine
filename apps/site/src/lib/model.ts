@@ -49,9 +49,38 @@ export interface RenderedPage {
   indexable: boolean;
 }
 
+export interface DesignSystem {
+  id: string;
+  archetype: string;
+  label: string;
+  palette: Record<string, string>;
+  typography: { display: string; body: string };
+  radius: { card: string; button: string; pill: string };
+  container: string;
+}
+export interface MediaSlot {
+  src: string;
+  alt: string;
+  provenance: string;
+  kind: string;
+  focal?: string;
+  depictsRealWork?: boolean;
+}
+export interface MediaManifest {
+  assetId: string;
+  slots: {
+    hero?: MediaSlot;
+    method?: MediaSlot;
+    area?: MediaSlot;
+    services?: Record<string, MediaSlot>;
+  };
+}
+
 export interface SiteModel {
   siteModelVersion: string;
   assetId: string;
+  design: DesignSystem;
+  media: MediaManifest;
   site: {
     name: string;
     tagline: string;

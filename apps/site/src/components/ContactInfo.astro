@@ -1,23 +1,21 @@
 ---
 import Icon from "./art/Icon.astro";
 import { model } from "../lib/model.ts";
-const { phoneToken, serviceArea, recipe = "recipe-a" } = Astro.props;
+const { phoneToken, serviceArea } = Astro.props;
 const { callCtaLabel } = model.site;
 ---
-<section class="section" data-recipe={recipe}>
-  <div class="container">
-    <div class="grid grid--2">
-      <div class="card">
-        <div class="icon-chip"><Icon name="phone" /></div>
-        <h3>Call us</h3>
-        <p class="muted">Fastest way to get a quote or ask a question.</p>
-        <p><a class="btn btn--call" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> {callCtaLabel}</a></p>
-      </div>
-      <div class="card">
-        <div class="icon-chip"><Icon name="pin" /></div>
-        <h3>Service area</h3>
-        <p class="muted">{serviceArea}</p>
-      </div>
+<section class="section" data-recipe="contactInfo">
+  <div class="container grid grid--2">
+    <div class="card" style="padding:1.6rem">
+      <div class="icon-chip"><Icon name="phone" /></div>
+      <h3>Call us</h3>
+      <p class="muted">Fastest way to get a quote or ask a question.</p>
+      <a class="btn btn--accent" href={`tel:${phoneToken}`} data-cta="call"><Icon name="phone" /> {callCtaLabel}</a>
+    </div>
+    <div class="card" style="padding:1.6rem">
+      <div class="icon-chip"><Icon name="pin" /></div>
+      <h3>Service area</h3>
+      <p class="muted">{serviceArea}</p>
     </div>
   </div>
 </section>

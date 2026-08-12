@@ -1,8 +1,8 @@
 ---
-const { paragraphs = [], recipe = "recipe-a" } = Astro.props;
+const { paragraphs = [] } = Astro.props;
 ---
-<section class="section" data-recipe={recipe}>
-  <div class="container" style="max-width:760px">
+<section class="section" data-recipe="guideBody">
+  <div class="container prose">
     {paragraphs.map((p: string) => <p>{p}</p>)}
   </div>
 </section>

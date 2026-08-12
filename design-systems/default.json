@@ -1,0 +1,25 @@
+{
+  "id": "default",
+  "archetype": "local-service-neutral",
+  "label": "Neutral local-service (fixed, intentional — not hue-hashed)",
+  "palette": {
+    "ink": "#151a22",
+    "brand": "#1f4f6b",
+    "brandDark": "#163b52",
+    "brandTint": "#e8f1f5",
+    "accent": "#e0701c",
+    "accentDark": "#b8571a",
+    "surface": "#f4f6f8",
+    "surfaceAlt": "#e9edf1",
+    "card": "#ffffff",
+    "border": "#dfe5ea",
+    "onBrand": "#f2f7fa",
+    "onAccent": "#ffffff"
+  },
+  "typography": {
+    "display": "\"Archivo\", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "body": "\"Inter\", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+  },
+  "radius": { "card": "14px", "button": "10px", "pill": "999px" },
+  "container": "1120px"
+}

@@ -1,0 +1,50 @@
+{
+  "assetId": "asset_01HZX_CONCRETE_LEVELING_COS",
+  "slots": {
+    "hero": {
+      "src": "/media/concrete/hero.jpg",
+      "alt": "Level concrete driveway in front of a home with the Colorado front range beyond — representative image",
+      "provenance": "placeholder",
+      "kind": "hero",
+      "focal": "50% 60%",
+      "depictsRealWork": false
+    },
+    "method": {
+      "src": "/media/concrete/method.jpg",
+      "alt": "Polyurethane foam injection port lifting a settled concrete slab — representative diagram image",
+      "provenance": "generated_diagram",
+      "kind": "method",
+      "depictsRealWork": false
+    },
+    "area": {
+      "src": "/media/concrete/area.jpg",
+      "alt": "Stylized service-area map of Colorado Springs and nearby towns",
+      "provenance": "geographic_reference",
+      "kind": "area",
+      "depictsRealWork": false
+    },
+    "services": {
+      "service:concrete-leveling": {
+        "src": "/media/concrete/service-concrete-leveling.jpg",
+        "alt": "Concrete leveling on a residential driveway — representative image",
+        "provenance": "placeholder",
+        "kind": "service",
+        "depictsRealWork": false
+      },
+      "service:polyurethane-foam-injection": {
+        "src": "/media/concrete/service-polyurethane-foam-injection.jpg",
+        "alt": "Polyurethane foam injection under a concrete slab — representative image",
+        "provenance": "placeholder",
+        "kind": "service",
+        "depictsRealWork": false
+      },
+      "service:mudjacking": {
+        "src": "/media/concrete/service-mudjacking.jpg",
+        "alt": "Mudjacking a sunken concrete section — representative image",
+        "provenance": "placeholder",
+        "kind": "service",
+        "depictsRealWork": false
+      }
+    }
+  }
+}

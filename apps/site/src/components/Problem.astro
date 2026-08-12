@@ -1,0 +1,29 @@
+---
+import Icon from "./art/Icon.astro";
+import { model } from "../lib/model.ts";
+const { heading, intro, points = [] } = Astro.props;
+const method = model.media?.slots?.method;
+---
+<section class="section section--alt" data-recipe="problem">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Why it matters</span>
+      <h2>{heading}</h2>
+      {intro && <p class="lead">{intro}</p>}
+      <ul class="tick-list">
+        {points.map((p: any) => (
+          <li>
+            <span class="ti"><Icon name="spark" /></span>
+            <div><h3>{p.title}</h3><p>{p.body}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    {method && (
+      <div class="figure">
+        <img src={method.src} alt={method.alt} loading="lazy" width="1000" height="760" />
+        <div class="badge">Foam-lift method<span>Minimal disruption</span></div>
+      </div>
+    )}
+  </div>
+</section>
