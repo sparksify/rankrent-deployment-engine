@@ -30,7 +30,13 @@ const MIME = {
 const server = createServer((req, res) => {
   let pathname = decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname);
   if (pathname.endsWith("/")) pathname += "index.html";
-  const file = normalize(join(DIST, pathname));
+  let file = normalize(join(DIST, pathname));
+  // Clean-URL resolution: `/services/foo` → `services/foo.html`, matching
+  // Workers Static Assets (the production target), which serves extensionless
+  // routes at 200 via `build.format: "file"`.
+  if (!existsSync(file) && !extname(file)) {
+    file = `${file}.html`;
+  }
   if (!file.startsWith(DIST) || !existsSync(file) || !statSync(file).isFile()) {
     res.writeHead(404, { "Content-Type": "text/plain" });
     res.end("Not found");
