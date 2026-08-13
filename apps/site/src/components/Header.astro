@@ -7,8 +7,14 @@ const { nav, site } = model;
 <header class="site-header">
   <div class="container bar">
     <a class="brand-name" href="/">
-      <BrandMark />
-      <span>{site.name}<small>Colorado Springs, CO</small></span>
+      {site.logoLight ? (
+        <img class="brand-logo" src={site.logoLight} alt={site.name} width="896" height="296" />
+      ) : (
+        <>
+          <BrandMark />
+          <span>{site.name}<small>Colorado Springs, CO</small></span>
+        </>
+      )}
     </a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden />
     <label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle menu"><span></span></label>

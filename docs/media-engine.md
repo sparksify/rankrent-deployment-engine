@@ -65,3 +65,20 @@ already declares each slot's acceptable production provenances).
 - **More slots**: add them in `buildMediaPlan`; components read by slot role/id.
 - Scoped to the **Concrete Leveling** golden site for now; not yet run for other
   niches.
+
+## AI generator (photorealistic)
+
+`rrde media <fixture> --ai` swaps the SVG diorama for `AiImageGenerator`
+(`media/ai-generator.ts`), which produces photorealistic JPEG candidates via
+Google's Gemini image model through OpenRouter (`OPENROUTER_API_KEY` in the
+environment). Candidates are tagged `ai_generated`, never presented as real
+completed work, and are crop/scale-fit to each slot's exact dimensions before
+the same Select/QA + manifest stages. Non-deterministic by nature (the model is
+swapped under the same `MediaGenerator` interface).
+
+## Brand logo
+
+`rrde brand <fixture>` generates a horizontal-lockup brand logo (light + dark)
+from the derived site name — never renaming the business — and attaches it to
+the committed media manifest as `logoLight`/`logoDark` slots. Header/Footer
+render the lockup when present, falling back to the vector mark otherwise.

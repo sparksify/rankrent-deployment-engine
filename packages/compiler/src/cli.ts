@@ -15,7 +15,7 @@ import { FileDeploymentHistory } from "./deploy/history.js";
 import type { Environment } from "./deploy/adapter.js";
 import { resolveDesignSystem } from "./design/registry.js";
 import { runMediaEngine } from "./media/engine.js";
-import { slugify } from "./util/text.js";
+import { slugify, titleCase } from "./util/text.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, "../../.."); // src -> compiler -> packages -> root
@@ -209,26 +209,29 @@ async function cmdMedia(flags: Flags): Promise<void> {
   const fit = async (src: string, slot: { width: number; height: number }, out: string) => {
     const page = await browser.newPage();
     const b64 = readFileSync(src).toString("base64");
-    const data = await page.evaluate(
-      async ({ b64, w, h }: { b64: string; w: number; h: number }) => {
-        const img = new Image();
-        img.src = "data:image/jpeg;base64," + b64;
+    // Browser-side canvas crop+scale. The compiler package is browser-free, so the
+    // page function runs in the browser via an untyped evaluate + globalThis access.
+    const data = await (page.evaluate as any)(
+      async (arg: { b64: string; w: number; h: number }) => {
+        const g = globalThis as any;
+        const img = new g.Image();
+        img.src = "data:image/jpeg;base64," + arg.b64;
         await img.decode();
-        const c = document.createElement("canvas");
-        c.width = w; c.height = h;
-        const ctx = c.getContext("2d")!;
-        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const c = g.document.createElement("canvas");
+        c.width = arg.w; c.height = arg.h;
+        const ctx = c.getContext("2d");
+        const scale = Math.max(arg.w / img.naturalWidth, arg.h / img.naturalHeight);
         const sw = img.naturalWidth * scale, sh = img.naturalHeight * scale;
-        ctx.drawImage(img, (w - sw) / 2, (h - sh) / 2, sw, sh);
+        ctx.drawImage(img, (arg.w - sw) / 2, (arg.h - sh) / 2, sw, sh);
         return c.toDataURL("image/jpeg", 0.86);
       },
       { b64, w: slot.width * 2, h: slot.height * 2 }
     );
-    writeFileSync(out, Buffer.from(data.split(",")[1], "base64"));
+    writeFileSync(out, Buffer.from(String(data).split(",")[1]!, "base64"));
     await page.close();
   };
 
-  let generator: ReturnType<typeof import("./media/generator.js").SvgDioramaGenerator> | undefined;
+  let generator: any;
   if (useAi) {
     const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) {
@@ -265,6 +268,49 @@ async function cmdMedia(flags: Flags): Promise<void> {
   } finally {
     await browser.close();
   }
+}
+
+async function cmdBrand(flags: Flags): Promise<void> {
+  const asset = loadApprovedAsset(resolveFixture((flags._ as string[])[1]));
+  const bp = generateBlueprint(asset);
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  if (!apiKey) {
+    console.error("`rrde brand` requires OPENROUTER_API_KEY in the environment.");
+    process.exit(2);
+  }
+  const nicheSlug = slugify(bp.business.niche);
+  const brandDir = join(SITE_DIR, "public", "brand", nicheSlug);
+  const manifestPath = join(REPO_ROOT, "media", `${slugify(asset.identity.assetId)}.json`);
+  const { generateBrandLogo } = await import("./media/ai-generator.js");
+
+  mkdirSync(brandDir, { recursive: true });
+  console.log(`=== Brand logo: ${bp.brand.siteName} ===`);
+  const primary = titleCase(bp.business.primaryService);
+  const secondary = bp.business.city;
+
+  for (const variant of ["light", "dark"] as const) {
+    const buf = await generateBrandLogo(apiKey, { primary, secondary }, variant);
+    const file = join(brandDir, `logo-${variant}.jpg`);
+    writeFileSync(file, buf);
+    console.log(`  ✓ logo-${variant}.jpg`);
+  }
+
+  // Attach the logos to the committed media manifest so the compiler consumes them.
+  const manifest = existsSync(manifestPath)
+    ? JSON.parse(readFileSync(manifestPath, "utf8"))
+    : { assetId: asset.identity.assetId, slots: {} };
+  manifest.slots = manifest.slots ?? {};
+  const mk = (variant: string) => ({
+    src: `/brand/${nicheSlug}/logo-${variant}.jpg`,
+    alt: `${bp.brand.siteName} logo`,
+    provenance: "ai_generated",
+    kind: "logo",
+    depictsRealWork: false,
+  });
+  manifest.slots.logoLight = mk("light");
+  manifest.slots.logoDark = mk("dark");
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+  console.log(`manifest → ${manifestPath}`);
 }
 
 async function cmdRollback(flags: Flags): Promise<void> {
@@ -360,6 +406,8 @@ async function main(): Promise<void> {
       return cmdDeploy(flags, (flags.target as Environment) ?? "local");
     case "media":
       return cmdMedia(flags);
+    case "brand":
+      return cmdBrand(flags);
     case "rollback":
       return cmdRollback(flags);
     case "history":

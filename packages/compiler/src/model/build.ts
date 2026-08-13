@@ -132,6 +132,8 @@ export function buildSiteModel(
       leadGatewayToken: bp.conversion.leadGatewayToken,
       serviceAreaLabel: bp.business.serviceAreaLabel,
       heroMotif: profile.heroMotif,
+      logoLight: media.slots.logoLight?.src,
+      logoDark: media.slots.logoDark?.src,
       // Conversion microcopy (configurable so it can't silently become a claim).
       callCtaLabel: profile.callCtaLabel,
       quoteCtaLabel: profile.quoteCtaLabel,

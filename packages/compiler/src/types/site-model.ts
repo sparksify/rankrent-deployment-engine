@@ -82,6 +82,9 @@ export interface SiteModel {
     serviceAreaLabel: string;
     /** Hero art motif id (from the niche profile) consumed by the renderer. */
     heroMotif: string;
+    /** Brand lockup logo (light + dark) — committed, optional. */
+    logoLight?: string;
+    logoDark?: string;
     /** Configurable conversion microcopy. */
     callCtaLabel: string;
     quoteCtaLabel: string;

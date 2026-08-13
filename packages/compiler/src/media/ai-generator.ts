@@ -54,5 +54,29 @@ export async function generateJpeg(apiKey: string, prompt: string, _variant: num
   const url = data.choices?.[0]?.message?.images?.[0]?.image_url?.url ?? "";
   const m = url.match(/^data:image\/(jpeg|png|webp);base64,(.+)$/);
   if (!m) throw new Error(`Unexpected image payload (${url.slice(0, 40)}…)`);
-  return Buffer.from(m[2], "base64");
+  return Buffer.from(m[2]!, "base64");
+}
+
+/**
+ * Generate a brand lockup logo. Self-contained style prompt (the approved
+ * horizontal-lockup direction); text is locked to the exact brand wording so it
+ * never renames the business. Returns JPEG bytes on the requested background.
+ */
+export async function generateBrandLogo(
+  apiKey: string,
+  brand: { primary: string; secondary: string },
+  variant: "light" | "dark"
+): Promise<Buffer> {
+  const bg = variant === "dark"
+    ? "a solid dark navy (#0d1b2a) background filling the whole canvas, with white/light icon and text"
+    : "a pure white background, with a dark navy (#0d1b2a) icon and text";
+  const prompt = [
+    "Create a professional, flat, vector-style horizontal lockup logo for a local home-services company.",
+    `The wordmark must read "${brand.primary}" with "${brand.secondary}" as a smaller subtitle beneath it — spelled exactly, no other words.`,
+    "A simple, geometric icon on the left; the wordmark to its right. Wide horizontal lockup, roughly 3:1 aspect ratio.",
+    "Color palette: deep navy #0d1b2a and energetic orange #f25f0f.",
+    bg + ".",
+    "High contrast, crisp, legible at small header sizes. No photorealistic imagery, no photos, no watermarks, no extra text.",
+  ].join(" ");
+  return generateJpeg(apiKey, prompt, 0);
 }

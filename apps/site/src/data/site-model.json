@@ -83,6 +83,20 @@
           "kind": "service",
           "depictsRealWork": false
         }
+      },
+      "logoLight": {
+        "src": "/brand/concrete-leveling/logo-light.jpg",
+        "alt": "Colorado Springs Concrete Leveling logo",
+        "provenance": "ai_generated",
+        "kind": "logo",
+        "depictsRealWork": false
+      },
+      "logoDark": {
+        "src": "/brand/concrete-leveling/logo-dark.jpg",
+        "alt": "Colorado Springs Concrete Leveling logo",
+        "provenance": "ai_generated",
+        "kind": "logo",
+        "depictsRealWork": false
       }
     }
   },
@@ -95,6 +109,8 @@
     "leadGatewayToken": "{{LEAD_GATEWAY_ENDPOINT}}",
     "serviceAreaLabel": "Colorado Springs & surrounding Colorado",
     "heroMotif": "slab",
+    "logoLight": "/brand/concrete-leveling/logo-light.jpg",
+    "logoDark": "/brand/concrete-leveling/logo-dark.jpg",
     "callCtaLabel": "Call now",
     "quoteCtaLabel": "Get a free quote",
     "playbookId": "local-service-conversion.v1",

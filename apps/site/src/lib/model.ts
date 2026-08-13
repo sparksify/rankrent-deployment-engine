@@ -90,6 +90,8 @@ export interface SiteModel {
     leadGatewayToken: string;
     serviceAreaLabel: string;
     heroMotif: string;
+    logoLight?: string;
+    logoDark?: string;
     callCtaLabel: string;
     quoteCtaLabel: string;
     playbookId: string;

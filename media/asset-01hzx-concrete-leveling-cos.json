@@ -45,6 +45,20 @@
         "kind": "service",
         "depictsRealWork": false
       }
+    },
+    "logoLight": {
+      "src": "/brand/concrete-leveling/logo-light.jpg",
+      "alt": "Colorado Springs Concrete Leveling logo",
+      "provenance": "ai_generated",
+      "kind": "logo",
+      "depictsRealWork": false
+    },
+    "logoDark": {
+      "src": "/brand/concrete-leveling/logo-dark.jpg",
+      "alt": "Colorado Springs Concrete Leveling logo",
+      "provenance": "ai_generated",
+      "kind": "logo",
+      "depictsRealWork": false
     }
   }
 }

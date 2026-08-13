@@ -71,5 +71,8 @@ export interface MediaManifest {
     area?: MediaSlot;
     /** service node id → image. */
     services?: Record<string, MediaSlot>;
+    /** Brand lockup logos (horizontal wordmark + mark). */
+    logoLight?: MediaSlot;
+    logoDark?: MediaSlot;
   };
 }
