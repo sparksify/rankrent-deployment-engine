@@ -290,7 +290,7 @@ async function cmdBrand(flags: Flags): Promise<void> {
   const secondary = logo.secondary ?? bp.business.city;
 
   for (const variant of ["light", "dark"] as const) {
-    const buf = await generateBrandLogo(apiKey, { primary, secondary }, variant);
+    const buf = await generateBrandLogo(apiKey, { primary, secondary }, variant, bp.business.niche);
     const file = join(brandDir, `logo-${variant}.jpg`);
     writeFileSync(file, buf);
     console.log(`  ✓ logo-${variant}.jpg`);

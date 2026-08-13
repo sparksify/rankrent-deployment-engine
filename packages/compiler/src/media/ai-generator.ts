@@ -15,10 +15,9 @@ import type { MediaCandidate, MediaPlanSlot } from "./types.js";
 
 const STYLE = [
   "Premium commercial photography, photorealistic, full-frame DSLR, wide-angle lens, natural daylight, realistic color grade.",
-  "A professional concrete-leveling crew actively repairing an existing residential concrete slab in an upscale suburban neighborhood.",
-  "Workers wear proper safety gear: hard hats, high-visibility vests, work gloves, work boots.",
-  "Realistic slab-lifting equipment: portable pump, hoses, injection drill, small access holes in the concrete.",
-  "This is slab repair / leveling of existing concrete, NOT a fresh concrete pour.",
+  "A professional home-services crew actively working on a residential property.",
+  "Workers wear appropriate work attire and safety gear.",
+  "Realistic, trade-specific tools and equipment; the finished result should feel close.",
   "Wide landscape composition. Subjects and equipment toward the right or center-right; the left third is quieter space for headline text.",
   "No text, no words, no logos, no watermarks, no signage. No AI artifacts; correct hands and proportions.",
 ].join(" ");
@@ -65,19 +64,24 @@ export async function generateJpeg(apiKey: string, prompt: string, _variant: num
 export async function generateBrandLogo(
   apiKey: string,
   brand: { primary: string; secondary: string },
-  variant: "light" | "dark"
+  variant: "light" | "dark",
+  niche?: string
 ): Promise<Buffer> {
   const bg = variant === "dark"
     ? "a solid dark navy (#0d1b2a) background filling the whole canvas, with white/light icon and text"
     : "a pure white background, with a dark navy (#0d1b2a) icon and text";
+  const iconHint = niche
+    ? `A simple, tasteful, flat vector icon on the left that clearly represents ${niche.toLowerCase()} (a clean, recognizable trade motif — no photos).`
+    : "A simple, tasteful, flat vector icon on the left (a clean, recognizable motif — no photos).";
   const prompt = [
-    "Create a professional, flat, vector-style horizontal lockup logo for a local home-services company.",
+    "Create a clean, modern, professional horizontal lockup logo for a local home-services company.",
     `The wordmark must read "${brand.primary}" with "${brand.secondary}" as a smaller subtitle beneath it — spelled exactly, no other words.`,
-    "A simple, geometric icon on the left; the wordmark to its right. Wide horizontal lockup, roughly 3:1 aspect ratio.",
+    iconHint,
+    "Wide horizontal lockup, roughly 3:1 aspect ratio (much wider than tall).",
     "Color palette: deep navy #0d1b2a and energetic orange #f25f0f.",
     bg + ".",
-    "The wordmark text must be LARGE and bold, filling most of the canvas with very little empty margin around it, so it stays crisp and legible when scaled down to a small website header logo.",
-    "High contrast, crisp. No photorealistic imagery, no photos, no watermarks, no extra text.",
+    "Large, bold wordmark that fills most of the canvas height so it stays crisp when scaled down to a small website header, with balanced margins (not cramped, not tiny).",
+    "No photorealistic imagery, no photos, no watermarks, no extra text.",
   ].join(" ");
   return generateJpeg(apiKey, prompt, 0);
 }
