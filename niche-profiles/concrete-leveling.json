@@ -1,6 +1,8 @@
 {
   "id": "concrete-leveling",
-  "heroValueProp": "Sunken or uneven concrete? We lift and re-level slabs across {area}.",
+  "heroHeadline": "Fix Uneven Concrete Without Replacing It",
+  "heroHeadlineAccent": "Without Replacing It",
+  "heroValueProp": "We lift and stabilize sunken driveways, sidewalks, patios, and slabs across {area} — a faster, cleaner alternative to tear-out and repour.",
   "ctaHeadline": "Get your uneven concrete fixed",
   "serviceBlurb": "{service} for residential and commercial slabs.",
   "problemContext": "{service} restores a sunken or uneven slab to its intended position without full replacement.",
@@ -23,7 +25,7 @@
     { "title": "Local service area", "body": "We work throughout {area}." },
     { "title": "Clear scope before work starts", "body": "You'll know what's being lifted and why before anything begins." }
   ],
-  "heroChips": ["Free on-site assessment", "Locally operated crews", "Clear scope up front"],
+  "heroChips": ["Free, no-obligation estimates", "Foam & mudjacking", "Residential & commercial"],
   "callCtaLabel": "Call now",
   "quoteCtaLabel": "Get a free quote",
   "heroMotif": "slab",

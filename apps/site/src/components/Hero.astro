@@ -2,10 +2,13 @@
 import HeroArt from "./art/HeroArt.astro";
 import Icon from "./art/Icon.astro";
 import { model } from "../lib/model.ts";
-const { heading, sub, phoneToken, recipe = "primary", chips = [] } = Astro.props;
+const { heading, accentWord, sub, phoneToken, recipe = "primary", chips = [] } = Astro.props;
 const hero = model.media?.slots?.hero;
 const { callCtaLabel, quoteCtaLabel, serviceAreaLabel } = model.site;
 const imageLed = !!hero;
+const accent = accentWord && heading.includes(accentWord) ? accentWord : undefined;
+const pre = accent ? heading.slice(0, heading.indexOf(accent)) : heading;
+const post = accent ? heading.slice(heading.indexOf(accent) + accent.length) : "";
 ---
 {imageLed ? (
   <section class="hero" data-recipe={recipe}>
@@ -15,7 +18,7 @@ const imageLed = !!hero;
     <div class="container">
       <div class="hero__inner">
         <span class="eyebrow" style="color:var(--accent)">{serviceAreaLabel}</span>
-        <h1>{heading}</h1>
+        <h1>{pre}{accent && <span class="accent">{accent}</span>}{post}</h1>
         {sub && <p class="lead">{sub}</p>}
         <div class="actions">
           <a class="btn btn--accent btn--lg" href="/contact">{quoteCtaLabel}</a>
@@ -32,7 +35,7 @@ const imageLed = !!hero;
     <div class="container">
       <div class="hero__inner">
         <span class="eyebrow">{serviceAreaLabel}</span>
-        <h1>{heading}</h1>
+        <h1>{pre}{accent && <span class="accent">{accent}</span>}{post}</h1>
         {sub && <p class="lead">{sub}</p>}
         <div class="actions">
           <a class="btn btn--accent btn--lg" href="/contact">{quoteCtaLabel}</a>

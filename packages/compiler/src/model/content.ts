@@ -64,7 +64,10 @@ function heroSection(ctx: Ctx, slot: SectionSlot): Block {
   switch (page.type) {
     case "homepage":
       return b("hero", recipe, {
-        heading: `${titleCase(bp.business.primaryService)} in ${bp.business.city}, ${bp.business.regionCode ?? bp.business.region}`,
+        heading: profile.heroHeadline
+          ? fill(profile.heroHeadline, vars(bp))
+          : `${titleCase(bp.business.primaryService)} in ${bp.business.city}, ${bp.business.regionCode ?? bp.business.region}`,
+        accentWord: profile.heroHeadlineAccent ? fill(profile.heroHeadlineAccent, vars(bp)) : undefined,
         sub: fill(profile.heroValueProp, vars(bp)),
         chips,
         imageRequirementId: "image:hero",

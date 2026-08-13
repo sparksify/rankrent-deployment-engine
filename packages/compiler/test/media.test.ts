@@ -39,12 +39,15 @@ describe("Media Plan stage", () => {
 });
 
 describe("Generator", () => {
-  it("is deterministic (same slot + variant → same svg) and palette-driven", () => {
+  it("is deterministic (same slot + variant → same svg) and palette-driven", async () => {
     const gen = new SvgDioramaGenerator();
     const slot = buildMediaPlan(bp, design).slots[0]!;
-    expect(gen.generate(slot, design, 0).svg).toBe(gen.generate(slot, design, 0).svg);
-    expect(gen.generate(slot, design, 0).svg).not.toBe(gen.generate(slot, design, 1).svg);
-    expect(gen.generate(slot, design, 0).svg).toContain(design.palette.accent);
+    const a = await gen.generate(slot, design, 0);
+    const b = await gen.generate(slot, design, 0);
+    const c = await gen.generate(slot, design, 1);
+    expect(a.svg).toBe(b.svg);
+    expect(a.svg).not.toBe(c.svg);
+    expect(a.svg).toContain(design.palette.accent);
   });
 });
 

@@ -39,7 +39,10 @@ export interface MediaPlan {
 export interface MediaCandidate {
   slotKey: string;
   variant: number;
-  svg: string;
+  /** SVG source (diorama generators) — rasterized by the engine. */
+  svg?: string;
+  /** JPEG source (AI/stock generators) — written directly, then optionally fit. */
+  jpeg?: Buffer;
   width: number;
   height: number;
   provenance: MediaProvenance;

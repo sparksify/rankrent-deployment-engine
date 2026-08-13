@@ -192,8 +192,10 @@ async function cmdMedia(flags: Flags): Promise<void> {
   const design = resolveDesignSystem(bp.business.niche);
   const nicheSlug = slugify(bp.business.niche);
   const publicMediaDir = join(SITE_DIR, "public", "media", nicheSlug);
+  const useAi = Boolean(flags.ai);
 
-  // Playwright rasterizer, injected so the engine core stays browser-free.
+  // Playwright: rasterizer (SVG→JPEG) and fit (AI JPEG→exact slot dims). Injected
+  // so the engine core stays browser-free & unit-testable.
   const { chromium } = await import("playwright");
   const browser = await chromium.launch({ channel: "chrome" });
   const rasterize = async (svg: string, w: number, h: number, out: string) => {
@@ -204,8 +206,41 @@ async function cmdMedia(flags: Flags): Promise<void> {
     await page.screenshot({ path: out, type: "jpeg", quality: 86 });
     await ctx.close();
   };
+  const fit = async (src: string, slot: { width: number; height: number }, out: string) => {
+    const page = await browser.newPage();
+    const b64 = readFileSync(src).toString("base64");
+    const data = await page.evaluate(
+      async ({ b64, w, h }: { b64: string; w: number; h: number }) => {
+        const img = new Image();
+        img.src = "data:image/jpeg;base64," + b64;
+        await img.decode();
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d")!;
+        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const sw = img.naturalWidth * scale, sh = img.naturalHeight * scale;
+        ctx.drawImage(img, (w - sw) / 2, (h - sh) / 2, sw, sh);
+        return c.toDataURL("image/jpeg", 0.86);
+      },
+      { b64, w: slot.width * 2, h: slot.height * 2 }
+    );
+    writeFileSync(out, Buffer.from(data.split(",")[1], "base64"));
+    await page.close();
+  };
 
-  console.log(`=== Media Engine: ${bp.business.niche} (design ${design.id}) ===`);
+  let generator: ReturnType<typeof import("./media/generator.js").SvgDioramaGenerator> | undefined;
+  if (useAi) {
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    if (!apiKey) {
+      console.error("`rrde media --ai` requires OPENROUTER_API_KEY in the environment.");
+      await browser.close();
+      process.exit(2);
+    }
+    const { AiImageGenerator } = await import("./media/ai-generator.js");
+    generator = new AiImageGenerator(apiKey) as any;
+  }
+
+  console.log(`=== Media Engine: ${bp.business.niche} (design ${design.id}, generator ${useAi ? "ai-gemini" : "svg-diorama"}) ===`);
   try {
     const report = await runMediaEngine({
       bp,
@@ -215,6 +250,8 @@ async function cmdMedia(flags: Flags): Promise<void> {
       candidatesDir: join(BUILD_OUT, "media-candidates", nicheSlug),
       manifestPath: join(REPO_ROOT, "media", `${slugify(asset.identity.assetId)}.json`),
       rasterize,
+      fit: useAi ? fit : undefined,
+      generator,
       variants: flags.variants ? Number(flags.variants) : 2,
     });
     console.log(`plan: ${report.plan.slots.length} slots · generated ${report.candidateCount} candidates`);

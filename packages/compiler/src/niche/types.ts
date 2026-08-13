@@ -29,6 +29,10 @@ export interface NicheProfile {
   id: string;
   /** Hero value proposition. Supports {niche}/{service}/{city}/{region}/{area} tokens. */
   heroValueProp: string;
+  /** Optional benefit-led hero headline (falls back to "{Service} in {City}"). */
+  heroHeadline?: string;
+  /** Optional substring of heroHeadline to render with the accent treatment. */
+  heroHeadlineAccent?: string;
   /** Conversion banner headline on the homepage. */
   ctaHeadline: string;
   /** Short blurb template for a service card. */

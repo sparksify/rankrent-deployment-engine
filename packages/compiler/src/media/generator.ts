@@ -9,7 +9,7 @@ import type { MediaCandidate, MediaPlanSlot } from "./types.js";
  */
 export interface MediaGenerator {
   readonly name: string;
-  generate(slot: MediaPlanSlot, design: DesignSystem, variant: number): MediaCandidate;
+  generate(slot: MediaPlanSlot, design: DesignSystem, variant: number): Promise<MediaCandidate>;
 }
 
 const grain = (id: string, o = 0.05) =>
@@ -28,7 +28,7 @@ function motifFor(text: string, accent: string): string {
 export class SvgDioramaGenerator implements MediaGenerator {
   readonly name = "svg-diorama.v1";
 
-  generate(slot: MediaPlanSlot, design: DesignSystem, variant: number): MediaCandidate {
+  async generate(slot: MediaPlanSlot, design: DesignSystem, variant: number): Promise<MediaCandidate> {
     const p = design.palette;
     const w = slot.width, h = slot.height;
     let svg = "", provenance: MediaCandidate["provenance"] = "placeholder";

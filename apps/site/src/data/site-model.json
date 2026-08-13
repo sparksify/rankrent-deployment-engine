@@ -12,17 +12,17 @@
     "archetype": "residential-trade",
     "label": "Residential Trade — grounded, durable, trustworthy",
     "palette": {
-      "ink": "#151a1f",
-      "brand": "#1f3a4d",
-      "brandDark": "#132734",
-      "brandTint": "#e9f0f4",
-      "accent": "#df6a1c",
-      "accentDark": "#b9541a",
-      "surface": "#f6f3ee",
-      "surfaceAlt": "#ece6dd",
+      "ink": "#141c29",
+      "brand": "#0d1b2a",
+      "brandDark": "#0a1724",
+      "brandTint": "#eef1f5",
+      "accent": "#f25f0f",
+      "accentDark": "#d9540a",
+      "surface": "#f6f4f0",
+      "surfaceAlt": "#efece7",
       "card": "#ffffff",
-      "border": "#e2dccf",
-      "onBrand": "#f3f7f9",
+      "border": "#e6e2db",
+      "onBrand": "#ffffff",
       "onAccent": "#ffffff"
     },
     "typography": {
@@ -42,7 +42,7 @@
       "hero": {
         "src": "/media/concrete-leveling/hero.jpg",
         "alt": "Level concrete driveway in front of a home with the Colorado front range beyond — representative image",
-        "provenance": "placeholder",
+        "provenance": "ai_generated",
         "kind": "hero",
         "depictsRealWork": false,
         "focal": "50% 60%"
@@ -50,14 +50,14 @@
       "method": {
         "src": "/media/concrete-leveling/method.jpg",
         "alt": "Polyurethane foam injection lifting a settled concrete slab — representative diagram image",
-        "provenance": "generated_diagram",
+        "provenance": "ai_generated",
         "kind": "method",
         "depictsRealWork": false
       },
       "area": {
         "src": "/media/concrete-leveling/area.jpg",
         "alt": "Stylized service-area map of Colorado Springs and nearby towns",
-        "provenance": "geographic_reference",
+        "provenance": "ai_generated",
         "kind": "area",
         "depictsRealWork": false
       },
@@ -65,21 +65,21 @@
         "service:concrete-leveling": {
           "src": "/media/concrete-leveling/service-concrete-leveling.jpg",
           "alt": "Concrete Leveling on a residential property — representative image",
-          "provenance": "placeholder",
+          "provenance": "ai_generated",
           "kind": "service",
           "depictsRealWork": false
         },
         "service:polyurethane-foam-injection": {
           "src": "/media/concrete-leveling/service-polyurethane-foam-injection.jpg",
           "alt": "Polyurethane Foam Injection on a residential property — representative image",
-          "provenance": "placeholder",
+          "provenance": "ai_generated",
           "kind": "service",
           "depictsRealWork": false
         },
         "service:mudjacking": {
           "src": "/media/concrete-leveling/service-mudjacking.jpg",
           "alt": "Mudjacking on a residential property — representative image",
-          "provenance": "placeholder",
+          "provenance": "ai_generated",
           "kind": "service",
           "depictsRealWork": false
         }
@@ -234,12 +234,12 @@
       "slug": "/",
       "seo": {
         "title": "Concrete Leveling in Colorado Springs, CO | Colorado Springs…",
-        "description": "Sunken or uneven concrete? We lift and re-level slabs across Colorado Springs & surrounding Colorado. Serving Colorado Springs & surrounding Colorado. Get a…",
+        "description": "We lift and stabilize sunken driveways, sidewalks, patios, and slabs across Colorado Springs & surrounding Colorado — a faster, cleaner alternative to…",
         "canonical": "https://coloradospringsconcreteleveling.com/",
         "robots": "index,follow",
         "openGraph": {
           "title": "Concrete Leveling in Colorado Springs, CO | Colorado Springs…",
-          "description": "Sunken or uneven concrete? We lift and re-level slabs across Colorado Springs & surrounding Colorado. Serving Colorado Springs & surrounding Colorado. Get a…",
+          "description": "We lift and stabilize sunken driveways, sidewalks, patios, and slabs across Colorado Springs & surrounding Colorado — a faster, cleaner alternative to…",
           "type": "website",
           "url": "https://coloradospringsconcreteleveling.com/",
           "siteName": "Colorado Springs Concrete Leveling"
@@ -256,12 +256,13 @@
           "component": "hero",
           "recipe": "split",
           "props": {
-            "heading": "Concrete Leveling in Colorado Springs, CO",
-            "sub": "Sunken or uneven concrete? We lift and re-level slabs across Colorado Springs & surrounding Colorado.",
+            "heading": "Fix Uneven Concrete Without Replacing It",
+            "accentWord": "Without Replacing It",
+            "sub": "We lift and stabilize sunken driveways, sidewalks, patios, and slabs across Colorado Springs & surrounding Colorado — a faster, cleaner alternative to tear-out and repour.",
             "chips": [
-              "Free on-site assessment",
-              "Locally operated crews",
-              "Clear scope up front"
+              "Free, no-obligation estimates",
+              "Foam & mudjacking",
+              "Residential & commercial"
             ],
             "imageRequirementId": "image:hero",
             "phoneToken": "{{TRACKING_PHONE}}",
@@ -530,9 +531,9 @@
             "heading": "Concrete Leveling in Colorado Springs",
             "sub": "Professional concrete leveling for properties across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free on-site assessment",
-              "Locally operated crews",
-              "Clear scope up front"
+              "Free, no-obligation estimates",
+              "Foam & mudjacking",
+              "Residential & commercial"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -827,9 +828,9 @@
             "heading": "Polyurethane Foam Injection in Colorado Springs",
             "sub": "Professional polyurethane foam injection for properties across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free on-site assessment",
-              "Locally operated crews",
-              "Clear scope up front"
+              "Free, no-obligation estimates",
+              "Foam & mudjacking",
+              "Residential & commercial"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -1095,9 +1096,9 @@
             "heading": "Mudjacking in Colorado Springs",
             "sub": "Professional mudjacking for properties across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free on-site assessment",
-              "Locally operated crews",
-              "Clear scope up front"
+              "Free, no-obligation estimates",
+              "Foam & mudjacking",
+              "Residential & commercial"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -1367,9 +1368,9 @@
             "heading": "Driveway Leveling in Colorado Springs",
             "sub": "Professional driveway leveling for properties across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free on-site assessment",
-              "Locally operated crews",
-              "Clear scope up front"
+              "Free, no-obligation estimates",
+              "Foam & mudjacking",
+              "Residential & commercial"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -1633,9 +1634,9 @@
             "heading": "Garage Floor Leveling in Colorado Springs",
             "sub": "Professional garage floor leveling for properties across Colorado Springs & surrounding Colorado.",
             "chips": [
-              "Free on-site assessment",
-              "Locally operated crews",
-              "Clear scope up front"
+              "Free, no-obligation estimates",
+              "Foam & mudjacking",
+              "Residential & commercial"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -1895,9 +1896,9 @@
             "heading": "Concrete Leveling in Colorado Springs",
             "sub": "Serving Colorado Springs and nearby areas with concrete leveling.",
             "chips": [
-              "Free on-site assessment",
-              "Locally operated crews",
-              "Clear scope up front"
+              "Free, no-obligation estimates",
+              "Foam & mudjacking",
+              "Residential & commercial"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -2114,9 +2115,9 @@
             "heading": "Concrete Leveling in Monument",
             "sub": "Serving Monument and nearby areas with concrete leveling.",
             "chips": [
-              "Free on-site assessment",
-              "Locally operated crews",
-              "Clear scope up front"
+              "Free, no-obligation estimates",
+              "Foam & mudjacking",
+              "Residential & commercial"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -2333,9 +2334,9 @@
             "heading": "Concrete Leveling in Fountain",
             "sub": "Serving Fountain and nearby areas with concrete leveling.",
             "chips": [
-              "Free on-site assessment",
-              "Locally operated crews",
-              "Clear scope up front"
+              "Free, no-obligation estimates",
+              "Foam & mudjacking",
+              "Residential & commercial"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"
@@ -2552,9 +2553,9 @@
             "heading": "Concrete Leveling in Falcon",
             "sub": "Serving Falcon and nearby areas with concrete leveling.",
             "chips": [
-              "Free on-site assessment",
-              "Locally operated crews",
-              "Clear scope up front"
+              "Free, no-obligation estimates",
+              "Foam & mudjacking",
+              "Residential & commercial"
             ],
             "phoneToken": "{{TRACKING_PHONE}}",
             "primaryCta": "call"

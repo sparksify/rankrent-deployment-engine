@@ -4,7 +4,7 @@
     "hero": {
       "src": "/media/concrete-leveling/hero.jpg",
       "alt": "Level concrete driveway in front of a home with the Colorado front range beyond — representative image",
-      "provenance": "placeholder",
+      "provenance": "ai_generated",
       "kind": "hero",
       "depictsRealWork": false,
       "focal": "50% 60%"
@@ -12,14 +12,14 @@
     "method": {
       "src": "/media/concrete-leveling/method.jpg",
       "alt": "Polyurethane foam injection lifting a settled concrete slab — representative diagram image",
-      "provenance": "generated_diagram",
+      "provenance": "ai_generated",
       "kind": "method",
       "depictsRealWork": false
     },
     "area": {
       "src": "/media/concrete-leveling/area.jpg",
       "alt": "Stylized service-area map of Colorado Springs and nearby towns",
-      "provenance": "geographic_reference",
+      "provenance": "ai_generated",
       "kind": "area",
       "depictsRealWork": false
     },
@@ -27,21 +27,21 @@
       "service:concrete-leveling": {
         "src": "/media/concrete-leveling/service-concrete-leveling.jpg",
         "alt": "Concrete Leveling on a residential property — representative image",
-        "provenance": "placeholder",
+        "provenance": "ai_generated",
         "kind": "service",
         "depictsRealWork": false
       },
       "service:polyurethane-foam-injection": {
         "src": "/media/concrete-leveling/service-polyurethane-foam-injection.jpg",
         "alt": "Polyurethane Foam Injection on a residential property — representative image",
-        "provenance": "placeholder",
+        "provenance": "ai_generated",
         "kind": "service",
         "depictsRealWork": false
       },
       "service:mudjacking": {
         "src": "/media/concrete-leveling/service-mudjacking.jpg",
         "alt": "Mudjacking on a residential property — representative image",
-        "provenance": "placeholder",
+        "provenance": "ai_generated",
         "kind": "service",
         "depictsRealWork": false
       }

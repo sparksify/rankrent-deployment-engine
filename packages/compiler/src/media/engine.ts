@@ -9,6 +9,9 @@ import type { MediaEngineReport, MediaPlanSlot, MediaQa, MediaSelection } from "
 /** Rasterizer is INJECTED so the engine core stays browser-free & testable. */
 export type RasterizeFn = (svg: string, width: number, height: number, outPath: string) => Promise<void>;
 
+/** Optional fit pass for binary (AI/stock) candidates: crop+scale to exact slot dims. */
+export type FitFn = (srcPath: string, slot: MediaPlanSlot, outPath: string) => Promise<void>;
+
 export interface MediaEngineOptions {
   bp: Blueprint;
   design: DesignSystem;
@@ -17,6 +20,8 @@ export interface MediaEngineOptions {
   candidatesDir: string; // scratch dir for candidates
   manifestPath: string; // media/<assetId>.json
   rasterize: RasterizeFn;
+  /** For binary (AI/stock) generators: crop+scale candidates to the exact slot dims. */
+  fit?: FitFn;
   variants?: number;
   generator?: MediaGenerator;
 }
@@ -76,12 +81,21 @@ export async function runMediaEngine(opts: MediaEngineOptions): Promise<MediaEng
   let candidateCount = 0;
 
   for (const slot of plan.slots) {
-    const candidates = Array.from({ length: variants }, (_, v) => gen.generate(slot, opts.design, v));
+    const candidates = await Promise.all(
+      Array.from({ length: variants }, (_, v) => gen.generate(slot, opts.design, v))
+    );
     candidateCount += candidates.length;
     const rastered: Array<{ variant: number; provenance: MediaSlot["provenance"]; file: string; qa: MediaQa }> = [];
     for (const c of candidates) {
       const file = join(opts.candidatesDir, `${slot.key.replace(/:/g, "-")}-v${c.variant}.jpg`);
-      await opts.rasterize(c.svg, c.width, c.height, file);
+      if (c.jpeg) {
+        const raw = `${file}.raw.jpg`;
+        writeFileSync(raw, c.jpeg);
+        if (opts.fit) await opts.fit(raw, slot, file);
+        else copyFileSync(raw, file);
+      } else {
+        await opts.rasterize(c.svg ?? "", c.width, c.height, file);
+      }
       rastered.push({ variant: c.variant, provenance: c.provenance, file, qa: qaImage(file, slot) });
     }
     const chosen = rastered.find((r) => r.qa.ok) ?? rastered[0]!;
