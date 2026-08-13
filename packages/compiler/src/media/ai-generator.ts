@@ -76,7 +76,8 @@ export async function generateBrandLogo(
     "A simple, geometric icon on the left; the wordmark to its right. Wide horizontal lockup, roughly 3:1 aspect ratio.",
     "Color palette: deep navy #0d1b2a and energetic orange #f25f0f.",
     bg + ".",
-    "High contrast, crisp, legible at small header sizes. No photorealistic imagery, no photos, no watermarks, no extra text.",
+    "The wordmark text must be LARGE and bold, filling most of the canvas with very little empty margin around it, so it stays crisp and legible when scaled down to a small website header logo.",
+    "High contrast, crisp. No photorealistic imagery, no photos, no watermarks, no extra text.",
   ].join(" ");
   return generateJpeg(apiKey, prompt, 0);
 }

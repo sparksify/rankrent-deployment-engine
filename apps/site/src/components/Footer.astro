@@ -13,11 +13,7 @@ const resources = group(["guide", "faq", "about", "contact"]);
   <div class="container">
     <div class="cols">
       <div>
-        {site.logoDark ? (
-          <img class="brand-logo brand-logo--dark" src={site.logoDark} alt={site.name} width="896" height="296" />
-        ) : (
-          <span class="brand-name"><BrandMark /> <span>{site.name}<small>Colorado Springs, CO</small></span></span>
-        )}
+        <span class="brand-name"><BrandMark /> <span>{site.name}<small>{site.serviceAreaLabel}</small></span></span>
         <p style="margin-top:1rem;max-width:34ch">{site.tagline}</p>
         <a class="btn btn--accent" href={`tel:${site.phoneToken}`} data-cta="call"><Icon name="phone" /> {site.callCtaLabel}</a>
       </div>
