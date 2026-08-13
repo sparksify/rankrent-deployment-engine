@@ -8,6 +8,7 @@
     "homepage": {
       "sections": [
         { "section": "hero", "recipe": "split" },
+        { "section": "reassurance" },
         { "section": "services", "recipe": "grid" },
         { "section": "problem", "recipe": "split" },
         { "section": "process", "recipe": "row" },

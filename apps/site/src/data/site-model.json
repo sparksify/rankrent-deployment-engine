@@ -286,6 +286,30 @@
           }
         },
         {
+          "component": "reassurance",
+          "recipe": "strip",
+          "props": {
+            "items": [
+              {
+                "title": "Free Estimates",
+                "sub": "Transparent, no-obligation quotes"
+              },
+              {
+                "title": "Two Proven Methods",
+                "sub": "Polyurethane foam & mudjacking"
+              },
+              {
+                "title": "Residential & Commercial",
+                "sub": "Driveways to parking lots"
+              },
+              {
+                "title": "Serving the Front Range",
+                "sub": "Colorado Springs & El Paso County"
+              }
+            ]
+          }
+        },
+        {
           "component": "serviceGrid",
           "recipe": "grid",
           "props": {

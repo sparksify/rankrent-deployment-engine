@@ -1,0 +1,17 @@
+---
+import Icon from "./art/Icon.astro";
+const { items = [] } = Astro.props;
+const icons = ["check", "shield", "home", "pin"];
+---
+<section class="reassure-strip" data-recipe="strip" aria-label="What to expect">
+  <div class="container">
+    <ul class="reassure-strip__list">
+      {items.map((i: any, idx: number) => (
+        <li class="reassure-strip__item">
+          <span class="reassure-strip__icon"><Icon name={icons[idx % icons.length]} /></span>
+          <div><b>{i.title}</b><span>{i.sub}</span></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

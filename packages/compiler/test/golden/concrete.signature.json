@@ -22,6 +22,7 @@
   ],
   "homepageStructure": [
     "hero",
+    "reassurance",
     "serviceGrid",
     "problem",
     "process",
@@ -63,6 +64,7 @@
       "h1": 1,
       "blocks": [
         "hero",
+        "reassurance",
         "serviceGrid",
         "problem",
         "process",

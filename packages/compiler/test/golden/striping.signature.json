@@ -24,6 +24,7 @@
   ],
   "homepageStructure": [
     "hero",
+    "reassurance",
     "process",
     "serviceGrid",
     "relatedLinks",
@@ -68,6 +69,7 @@
       "h1": 1,
       "blocks": [
         "hero",
+        "reassurance",
         "process",
         "serviceGrid",
         "relatedLinks",

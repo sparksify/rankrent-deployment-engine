@@ -1,47 +1,122 @@
 {
   "id": "local-service-authority.v1",
   "version": "1.0.0",
-  "label": "Local Service — Authority",
+  "label": "Local Service \u2014 Authority",
   "description": "Content/authority structure: leads with educational process, detailed service presentation, supporting-guide emphasis, on-page FAQ, and column geography. Trust follows demonstrated expertise. Best for informational-leaning or expanded builds.",
   "footerStyle": "mega",
   "layouts": {
     "homepage": {
       "sections": [
-        { "section": "hero", "recipe": "editorial" },
-        { "section": "process", "recipe": "steps" },
-        { "section": "services", "recipe": "detailed" },
-        { "section": "guides" },
-        { "section": "trust", "recipe": "cards" },
-        { "section": "serviceAreas", "recipe": "columns" },
-        { "section": "faqInline" },
-        { "section": "cta", "recipe": "band" },
-        { "section": "leadForm", "recipe": "full" }
+        {
+          "section": "hero",
+          "recipe": "editorial"
+        },
+        {
+          "section": "reassurance"
+        },
+        {
+          "section": "process",
+          "recipe": "steps"
+        },
+        {
+          "section": "services",
+          "recipe": "detailed"
+        },
+        {
+          "section": "guides"
+        },
+        {
+          "section": "trust",
+          "recipe": "cards"
+        },
+        {
+          "section": "serviceAreas",
+          "recipe": "columns"
+        },
+        {
+          "section": "faqInline"
+        },
+        {
+          "section": "cta",
+          "recipe": "band"
+        },
+        {
+          "section": "leadForm",
+          "recipe": "full"
+        }
       ]
     },
     "service": {
       "sections": [
-        { "section": "hero", "recipe": "service" },
-        { "section": "intro" },
-        { "section": "process", "recipe": "steps" },
-        { "section": "faqInline" },
-        { "section": "services", "recipe": "children" },
-        { "section": "guides" },
-        { "section": "trust", "recipe": "cards" },
-        { "section": "relatedLinks" },
-        { "section": "leadForm", "recipe": "full" },
-        { "section": "cta", "recipe": "band" }
+        {
+          "section": "hero",
+          "recipe": "service"
+        },
+        {
+          "section": "intro"
+        },
+        {
+          "section": "process",
+          "recipe": "steps"
+        },
+        {
+          "section": "faqInline"
+        },
+        {
+          "section": "services",
+          "recipe": "children"
+        },
+        {
+          "section": "guides"
+        },
+        {
+          "section": "trust",
+          "recipe": "cards"
+        },
+        {
+          "section": "relatedLinks"
+        },
+        {
+          "section": "leadForm",
+          "recipe": "full"
+        },
+        {
+          "section": "cta",
+          "recipe": "band"
+        }
       ]
     },
     "location": {
       "sections": [
-        { "section": "hero", "recipe": "location" },
-        { "section": "intro" },
-        { "section": "services", "recipe": "grid" },
-        { "section": "trust", "recipe": "cards" },
-        { "section": "guides" },
-        { "section": "relatedLinks" },
-        { "section": "leadForm", "recipe": "full" },
-        { "section": "cta", "recipe": "band" }
+        {
+          "section": "hero",
+          "recipe": "location"
+        },
+        {
+          "section": "intro"
+        },
+        {
+          "section": "services",
+          "recipe": "grid"
+        },
+        {
+          "section": "trust",
+          "recipe": "cards"
+        },
+        {
+          "section": "guides"
+        },
+        {
+          "section": "relatedLinks"
+        },
+        {
+          "section": "leadForm",
+          "recipe": "full"
+        },
+        {
+          "section": "cta",
+          "recipe": "band"
+        }
       ]
     }
   }

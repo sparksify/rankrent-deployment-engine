@@ -17,6 +17,7 @@
   ],
   "homepageStructure": [
     "hero",
+    "reassurance",
     "serviceGrid",
     "trust",
     "leadForm",
@@ -50,6 +51,7 @@
       "h1": 1,
       "blocks": [
         "hero",
+        "reassurance",
         "serviceGrid",
         "trust",
         "leadForm",

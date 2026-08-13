@@ -60,3 +60,36 @@ readable error listing every violation. The compiler never proceeds on an invali
 Additive, backward-compatible changes can ship under `1.x` with the same `$id`. Breaking changes
 mint `approved-asset.v2.schema.json` and a `contractVersion: "2.0"`; the engine can support both by
 branching on `contractVersion`. Neither side should read fields not defined in the schema.
+
+## Optional `content` block (research-supplied site copy)
+
+Additive to `1.0`. The research run MAY supply a `content` object that overrides
+the niche-profile defaults for site copy — so a research run can emit a fully
+content-complete asset (headline, value prop, reassurance, process, FAQs,
+commitments, problem copy, brand name) without a hand-authored niche profile.
+
+```jsonc
+{ "content": {
+    "brandName": "Pikes Peak Concrete Leveling",          // overrides "{City} {Service}"
+    "heroHeadline": "Fix Uneven Concrete Without Replacing It",
+    "heroHeadlineAccent": "Without Replacing It",
+    "heroValueProp": "We lift and stabilize … across {area}.",
+    "heroChips": ["Free estimates", "Foam & mudjacking", "Residential & commercial"],
+    "reassurance": [ { "title": "Free Estimates", "sub": "Transparent quotes" } ],
+    "process": [ { "title": "Assess", "body": "…" } ],
+    "faqs": [ { "q": "…", "a": "…" } ],
+    "commitments": [ { "title": "…", "body": "…" } ],
+    "problemHeading": "…", "problemIntro": "…", "problemPoints": [ … ],
+    "localFacts": [ … ],                                  // reserved for the media/local layer
+    "services": [ { "name": "Driveway Leveling", "description": "…", "signs": [ … ], "faqs": [ … ] } ],
+    "mediaBriefs": { "hero": "…", "style": "…" },
+    "logo": { "primary": "Concrete Leveling", "secondary": "Colorado Springs" }
+} }
+```
+
+`content` copy must remain generic/service/educational — **no** trust claims
+(ratings, reviews, licenses, warranties, years-in-business). Those stay gated by
+the provenance/claims system. `services`, `localFacts`, `mediaBriefs`, and `logo`
+are declared in the contract and reserved for the media/local content layers;
+`brandName`, `heroHeadline*`, `heroValueProp`, `heroChips`, `reassurance`,
+`process`, `faqs`, `commitments`, and `problem*` are consumed today.

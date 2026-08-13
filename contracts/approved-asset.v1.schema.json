@@ -207,6 +207,117 @@
       "description": "Free-form tags marking this asset as part of an experiment cohort (playbook A/B tests, template variants, etc.). Enables later performance attribution.",
       "items": { "type": "string" }
     },
+    "content": {
+      "type": "object",
+      "description": "OPTIONAL site content supplied directly by the research run. When present it OVERRIDES the niche-profile defaults for the fields it sets, so a research run can emit a fully content-complete asset without a hand-authored niche profile. All copy must be generic/service/educational — NO business trust claims (ratings, reviews, licenses, certifications, warranties, years-in-business, job counts, testimonials); those remain gated by the provenance/claims system regardless of this block.",
+      "additionalProperties": false,
+      "properties": {
+        "brandName": {
+          "type": "string",
+          "description": "Optional brand/site name. Defaults to the derived '{City} {Service}'. Must remain a descriptive geo+service name, never an impersonated real company."
+        },
+        "heroHeadline": { "type": "string", "description": "Benefit-led hero headline (e.g. 'Fix Uneven Concrete Without Replacing It')." },
+        "heroHeadlineAccent": { "type": "string", "description": "Substring of heroHeadline to render with the accent treatment." },
+        "heroValueProp": { "type": "string", "description": "Hero supporting sentence. Supports {niche}/{service}/{city}/{region}/{area} tokens." },
+        "heroChips": { "type": "array", "items": { "type": "string" }, "description": "Short hero reassurance chips (offers/process statements)." },
+        "reassurance": {
+          "type": "array",
+          "description": "Hero-adjacent reassurance strip items (4 typical).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "sub"],
+            "properties": {
+              "title": { "type": "string" },
+              "sub": { "type": "string" }
+            }
+          }
+        },
+        "process": {
+          "type": "array",
+          "description": "Ordered 'how it works' steps.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "body"],
+            "properties": { "title": { "type": "string" }, "body": { "type": "string" } }
+          }
+        },
+        "faqs": {
+          "type": "array",
+          "description": "FAQ set (also drives FAQPage JSON-LD).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["q", "a"],
+            "properties": { "q": { "type": "string" }, "a": { "type": "string" } }
+          }
+        },
+        "commitments": {
+          "type": "array",
+          "description": "Commitment/approach items (generatable statements only).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "body"],
+            "properties": { "title": { "type": "string" }, "body": { "type": "string" } }
+          }
+        },
+        "problemHeading": { "type": "string" },
+        "problemIntro": { "type": "string" },
+        "problemPoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "body"],
+            "properties": { "title": { "type": "string" }, "body": { "type": "string" } }
+          }
+        },
+        "localFacts": { "type": "array", "items": { "type": "string" }, "description": "Local-conditions facts (educational, evidence-backed where possible)." },
+        "services": {
+          "type": "array",
+          "description": "Rich per-service content. Names should match primaryService / supportingServices.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "description": { "type": "string" },
+              "signs": { "type": "array", "items": { "type": "string" } },
+              "faqs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["q", "a"],
+                  "properties": { "q": { "type": "string" }, "a": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "mediaBriefs": {
+          "type": "object",
+          "description": "Art-direction briefs consumed by the media engine.",
+          "additionalProperties": false,
+          "properties": {
+            "hero": { "type": "string", "description": "Hero imagery brief (subject + mood)." },
+            "style": { "type": "string", "description": "Photographic style direction." }
+          }
+        },
+        "logo": {
+          "type": "object",
+          "description": "Brand-lockup wording for logo generation. Defaults to '{Service}' + '{City}'.",
+          "additionalProperties": false,
+          "properties": {
+            "primary": { "type": "string", "description": "Primary wordmark text." },
+            "secondary": { "type": "string", "description": "Subtitle text." }
+          }
+        }
+      }
+    },
     "provenance": {
       "type": "object",
       "description": "Identifiers linking this approved asset back to the upstream research/scoring/evidence runs that produced it. Required so deployed sites remain auditable and so trust claims can be traced to evidence.",

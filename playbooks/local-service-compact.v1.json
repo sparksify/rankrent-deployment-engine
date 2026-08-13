@@ -1,33 +1,73 @@
 {
   "id": "local-service-compact.v1",
   "version": "1.0.0",
-  "label": "Local Service — Compact",
+  "label": "Local Service \u2014 Compact",
   "description": "Minimal, fast structure: slim hero, list-style services, a single inline commitment row and one CTA. Omits optional process/geography/FAQ sections. Best for lean/minimal builds.",
   "footerStyle": "slim",
   "layouts": {
     "homepage": {
       "sections": [
-        { "section": "hero", "recipe": "compact" },
-        { "section": "services", "recipe": "list" },
-        { "section": "trust", "recipe": "inline" },
-        { "section": "leadForm", "recipe": "inline" },
-        { "section": "cta", "recipe": "band" }
+        {
+          "section": "hero",
+          "recipe": "compact"
+        },
+        {
+          "section": "reassurance"
+        },
+        {
+          "section": "services",
+          "recipe": "list"
+        },
+        {
+          "section": "trust",
+          "recipe": "inline"
+        },
+        {
+          "section": "leadForm",
+          "recipe": "inline"
+        },
+        {
+          "section": "cta",
+          "recipe": "band"
+        }
       ]
     },
     "service": {
       "sections": [
-        { "section": "hero", "recipe": "service" },
-        { "section": "intro" },
-        { "section": "services", "recipe": "children" },
-        { "section": "leadForm", "recipe": "inline" }
+        {
+          "section": "hero",
+          "recipe": "service"
+        },
+        {
+          "section": "intro"
+        },
+        {
+          "section": "services",
+          "recipe": "children"
+        },
+        {
+          "section": "leadForm",
+          "recipe": "inline"
+        }
       ]
     },
     "location": {
       "sections": [
-        { "section": "hero", "recipe": "location" },
-        { "section": "intro" },
-        { "section": "services", "recipe": "compact" },
-        { "section": "cta", "recipe": "band" }
+        {
+          "section": "hero",
+          "recipe": "location"
+        },
+        {
+          "section": "intro"
+        },
+        {
+          "section": "services",
+          "recipe": "compact"
+        },
+        {
+          "section": "cta",
+          "recipe": "band"
+        }
       ]
     }
   }

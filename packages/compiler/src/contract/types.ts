@@ -16,6 +16,26 @@ export type PortfolioClassification = "flagship" | "core" | "experimental" | "de
 export type BuildTier = "minimal" | "standard" | "authority";
 export type DomainStrategyKind = "exact-match" | "partial-match" | "brandable" | "undecided";
 
+/** Optional, research-supplied site content (overrides niche-profile defaults). */
+export interface AssetContent {
+  brandName?: string;
+  heroHeadline?: string;
+  heroHeadlineAccent?: string;
+  heroValueProp?: string;
+  heroChips?: string[];
+  reassurance?: Array<{ title: string; sub: string }>;
+  process?: Array<{ title: string; body: string }>;
+  faqs?: Array<{ q: string; a: string }>;
+  commitments?: Array<{ title: string; body: string }>;
+  problemHeading?: string;
+  problemIntro?: string;
+  problemPoints?: Array<{ title: string; body: string }>;
+  localFacts?: string[];
+  services?: Array<{ name: string; description?: string; signs?: string[]; faqs?: Array<{ q: string; a: string }> }>;
+  mediaBriefs?: { hero?: string; style?: string };
+  logo?: { primary?: string; secondary?: string };
+}
+
 export interface ApprovedAsset {
   contractVersion: "1.0";
   identity: {
@@ -63,6 +83,8 @@ export interface ApprovedAsset {
     candidateDomain?: string;
   };
   experimentTags?: string[];
+  /** Research-supplied site content (optional; overrides niche-profile defaults). */
+  content?: AssetContent;
   provenance: {
     approvedAt: string;
     approvedBy?: string;

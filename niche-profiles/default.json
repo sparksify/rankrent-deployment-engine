@@ -23,6 +23,12 @@
     { "title": "Clear scope before work starts", "body": "You'll know what's being done and why before anything begins." }
   ],
   "heroChips": ["Free quotes", "No-pressure estimates", "Local service area"],
+  "reassurance": [
+    { "title": "Free Estimates", "sub": "Transparent, no-obligation quotes" },
+    { "title": "Experienced Methods", "sub": "Proven, reliable techniques" },
+    { "title": "Residential & Commercial", "sub": "Homes and businesses" },
+    { "title": "Local Service Area", "sub": "{area}" }
+  ],
   "callCtaLabel": "Call now",
   "quoteCtaLabel": "Get a free quote",
   "heroMotif": "generic",

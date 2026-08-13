@@ -58,6 +58,22 @@ export function buildSiteModel(
   // Resolve the niche profile (data-driven copy/art). Falls back to a credible
   // generic default for any niche without a specific profile.
   const profile = resolveNicheProfile(bp.business.niche);
+  // Research-supplied content (contract) overrides niche-profile defaults.
+  const content = asset.content;
+  if (content) {
+    if (content.heroHeadline !== undefined) profile.heroHeadline = content.heroHeadline;
+    if (content.heroHeadlineAccent !== undefined) profile.heroHeadlineAccent = content.heroHeadlineAccent;
+    if (content.heroValueProp !== undefined) profile.heroValueProp = content.heroValueProp;
+    if (content.heroChips) profile.heroChips = content.heroChips;
+    if (content.reassurance) profile.reassurance = content.reassurance;
+    if (content.process) profile.process = content.process;
+    if (content.faqs) profile.faqs = content.faqs;
+    if (content.commitments) profile.commitments = content.commitments;
+    if (content.problemHeading !== undefined) profile.problemHeading = content.problemHeading;
+    if (content.problemIntro !== undefined) profile.problemIntro = content.problemIntro;
+    if (content.problemPoints) profile.problemPoints = content.problemPoints;
+  }
+  const siteName = content?.brandName ?? bp.brand.siteName;
   // Load the structural playbook the Blueprint deterministically selected.
   const playbook = loadPlaybook(bp.playbookId);
   // Visual design layer: intentional art direction + typed media (not hashed).
@@ -124,7 +140,7 @@ export function buildSiteModel(
     design,
     media,
     site: {
-      name: bp.brand.siteName,
+      name: siteName,
       tagline: bp.brand.tagline,
       domain: bp.brand.domain,
       origin,

@@ -18,6 +18,7 @@
     "qa": "npm run --workspace @rrde/compiler qa --",
     "build:site": "npm run --workspace @rrde/site build",
     "dev:site": "npm run --workspace @rrde/site dev",
+    "preview": "node scripts/preview.mjs",
     "test": "npm run --workspace @rrde/compiler test",
     "pipeline": "npm run --workspace @rrde/compiler pipeline --"
   },

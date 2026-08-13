@@ -53,6 +53,8 @@ export interface NicheProfile {
   problemPoints?: NicheProcessStep[];
   /** Short hero reassurance chips (offers/process statements — NO trust claims). */
   heroChips: string[];
+  /** Hero-adjacent reassurance strip (title + short sub-line). 4 items typical. */
+  reassurance?: Array<{ title: string; sub: string }>;
   /** Conversion microcopy — configurable so it can't silently become an operator claim. */
   callCtaLabel: string;
   quoteCtaLabel: string;

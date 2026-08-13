@@ -131,6 +131,21 @@ strong { font-weight: 650; }
 .hero--diagram .chip { color: var(--muted); }
 @media (max-width: 860px) { .hero--diagram .container { grid-template-columns: 1fr; } }
 
+/* ---- Reassurance strip ---- */
+.reassure-strip { background: var(--card); border-bottom: 1px solid var(--border); }
+.reassure-strip__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.reassure-strip__item { display: flex; align-items: center; gap: .85rem; padding: 1.35rem 1.2rem; border-left: 1px solid var(--border); }
+.reassure-strip__item:first-child { border-left: none; }
+.reassure-strip__icon { width: 42px; height: 42px; flex: none; border-radius: 11px; background: var(--brand-tint); display: grid; place-items: center; }
+.reassure-strip__icon svg { width: 22px; height: 22px; color: var(--accent); }
+.reassure-strip__item b { display: block; font-size: .98rem; font-weight: 700; }
+.reassure-strip__item > div > span { display: block; font-size: .82rem; color: var(--muted); }
+@media (max-width: 900px) {
+  .reassure-strip__list { grid-template-columns: repeat(2, 1fr); }
+  .reassure-strip__item { border-bottom: 1px solid var(--border); }
+  .reassure-strip__item:nth-child(odd) { border-left: none; }
+}
+
 /* ---- Service cards (photo) ---- */
 .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
 .svc--loose { grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
@@ -261,3 +276,9 @@ form.lead :disabled { background: var(--surface); color: var(--muted); cursor: n
   .callbar .btn { flex: 1; justify-content: center; }
   body { padding-bottom: 76px; }
 }
+
+/* ---- Polish (hover affordances) ---- */
+.trust-card, .svc-chip, .area-list a { transition: transform .14s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease; }
+.trust-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.svc-chip:hover, .area-list a:hover { border-color: var(--brand); color: var(--brand); }
+.section__head h2 { max-width: 24ch; }

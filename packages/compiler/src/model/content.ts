@@ -213,8 +213,18 @@ function processSection(ctx: Ctx, slot: SectionSlot): Block | null {
   return null;
 }
 
-function trustSection(ctx: Ctx, slot: SectionSlot): Block {
-  const { bp, claims, profile } = ctx;
+/** Hero-adjacent reassurance strip (title + sub-line). Truthful, non-claim. */
+function reassuranceSection(ctx: Ctx, slot: SectionSlot): Block | null {
+  const { bp, profile } = ctx;
+  const items = profile.reassurance ?? profile.commitments?.slice(0, 4).map((c) => ({ title: c.title, sub: c.body }));
+  if (!items || items.length === 0) return null;
+  const v = vars(bp);
+  return b("reassurance", slot.recipe ?? "strip", {
+    items: items.map((i) => ({ title: fill(i.title, v), sub: fill(i.sub, v) })),
+  });
+}
+
+function trustSection(ctx: Ctx, slot: SectionSlot): Block {  const { bp, claims, profile } = ctx;
   const r = slot.recipe ?? "cards";
   if (claims.hasAnyTrust()) {
     // Evidence-backed items would be assembled here (none in Phase 1).
@@ -292,6 +302,7 @@ function contactInfoSection(ctx: Ctx, slot: SectionSlot): Block {
 
 const SECTIONS: Record<string, SectionBuilder> = {
   hero: heroSection,
+  reassurance: reassuranceSection,
   intro: introSection,
   services: servicesSection,
   problem: problemSection,
