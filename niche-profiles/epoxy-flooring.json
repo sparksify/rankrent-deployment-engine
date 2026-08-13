@@ -1,0 +1,48 @@
+{
+  "id": "epoxy-flooring",
+  "heroHeadline": "A Durable, Showroom-Quality Finish for Your Floors",
+  "heroHeadlineAccent": "Showroom-Quality Finish",
+  "heroValueProp": "Professional epoxy and polyaspartic floor coatings for garages, basements, and commercial spaces across {area}.",
+  "ctaHeadline": "Get a beautiful, durable floor",
+  "serviceBlurb": "{service} for residential and commercial concrete.",
+  "problemContext": "{service} transforms bare or stained concrete into a durable, easy-to-clean, high-gloss surface.",
+  "localContext": "In {city}, hot summers and freeze-thaw cycles take a toll on bare concrete, and a sealed epoxy floor resists stains, moisture, and wear.",
+  "process": [
+    { "title": "Prepare", "body": "We diamond-grind the concrete to open the pores for a strong mechanical bond." },
+    { "title": "Repair", "body": "Cracks and chips are filled and leveled before any coating goes down." },
+    { "title": "Coat", "body": "Base coat, optional flake, and a clear topcoat are applied in even layers." },
+    { "title": "Cure & walkthrough", "body": "The floor cures to a durable finish and we confirm you're happy before we're done." }
+  ],
+  "faqs": [
+    { "q": "How long does an epoxy floor last?", "a": "A properly prepared and sealed epoxy floor commonly lasts 10 to 20 years in a residential garage, and longer with light use." },
+    { "q": "How soon can I use my garage after coating?", "a": "Most floors are walkable within a day and ready for vehicles within a few days, depending on the system and conditions." },
+    { "q": "What's the difference between epoxy and polyaspartic?", "a": "Polyaspartic cures faster and handles temperature swings well, while epoxy is a classic durable option. We recommend the right system for your space." },
+    { "q": "Can you coat cracked or flaky concrete?", "a": "Yes — the surface is ground and repaired first, so minor cracks and stains are hidden beneath the coating." },
+    { "q": "How do I maintain an epoxy floor?", "a": "Sweep regularly and mop with a mild cleaner. Avoid harsh chemicals and dragging sharp objects across the surface." }
+  ],
+  "commitments": [
+    { "title": "Free, no-pressure quotes", "body": "Tell us about your space and we'll recommend the right coating system." },
+    { "title": "Local service area", "body": "We work throughout {area}." },
+    { "title": "Clear scope before work starts", "body": "You'll know exactly what's being applied and why before anything begins." }
+  ],
+  "heroChips": ["Free estimates", "Epoxy & polyaspartic", "Residential & commercial"],
+  "reassurance": [
+    { "title": "Free Estimates", "sub": "Transparent, no-obligation quotes" },
+    { "title": "Epoxy & Polyaspartic", "sub": "Proven coating systems" },
+    { "title": "Residential & Commercial", "sub": "Garages to showrooms" },
+    { "title": "Serving Prosper & DFW", "sub": "Collin & Denton counties" }
+  ],
+  "callCtaLabel": "Call now",
+  "quoteCtaLabel": "Get a free quote",
+  "heroMotif": "generic",
+  "methodLabel": "Epoxy coating system",
+  "methodNote": "Durable, seamless finish",
+  "problemHeading": "Bare concrete wears, stains, and dusts",
+  "problemIntro": "Uncoated concrete in {city} absorbs oil, moisture, and stains, and it dusts and chips over time. A sealed epoxy floor ends the constant maintenance and looks great doing it.",
+  "problemPoints": [
+    { "title": "Oil & tire stains", "body": "Vehicles leave marks that soak into bare concrete and won't clean off." },
+    { "title": "Concrete dust", "body": "Bare slabs powder and shed fine dust that tracks through the house." },
+    { "title": "Cracking & spalling", "body": "Freeze-thaw cycles and moisture slowly break down the surface." },
+    { "title": "Constant scrubbing", "body": "A sealed floor wipes clean instead of needing harsh cleaners." }
+  ]
+}

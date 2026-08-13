@@ -285,8 +285,9 @@ async function cmdBrand(flags: Flags): Promise<void> {
 
   mkdirSync(brandDir, { recursive: true });
   console.log(`=== Brand logo: ${bp.brand.siteName} ===`);
-  const primary = titleCase(bp.business.primaryService);
-  const secondary = bp.business.city;
+  const logo = asset.content?.logo ?? {};
+  const primary = titleCase(logo.primary ?? bp.business.primaryService);
+  const secondary = logo.secondary ?? bp.business.city;
 
   for (const variant of ["light", "dark"] as const) {
     const buf = await generateBrandLogo(apiKey, { primary, secondary }, variant);

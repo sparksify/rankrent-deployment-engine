@@ -1,0 +1,76 @@
+{
+  "contractVersion": "1.0",
+  "identity": {
+    "assetId": "asset_02EPX_EPOXY_FLOORING_PROSPER",
+    "codename": "epoxy-flooring-prosper"
+  },
+  "targetMarket": {
+    "niche": "Epoxy Flooring",
+    "customerType": "both",
+    "urgency": "considered"
+  },
+  "primaryService": {
+    "name": "Epoxy Flooring",
+    "supportingServices": [
+      { "name": "Garage Floor Epoxy", "relationship": "sibling" },
+      { "name": "Basement Floor Epoxy", "relationship": "sibling" },
+      { "name": "Metallic Epoxy Floors", "relationship": "sibling" },
+      { "name": "Commercial Epoxy Flooring", "relationship": "sibling" },
+      { "name": "Polyaspartic Coating", "relationship": "sibling" },
+      { "name": "Flake Floor Systems", "relationship": "subservice" },
+      { "name": "Solid-Color Epoxy", "relationship": "subservice" }
+    ]
+  },
+  "primaryGeography": {
+    "city": "Prosper",
+    "region": "Texas",
+    "regionCode": "TX",
+    "country": "US",
+    "geo": { "lat": 33.2362, "lng": -96.8011 },
+    "nearbyAreas": [
+      { "city": "Frisco", "relationship": "neighboring-city" },
+      { "city": "McKinney", "relationship": "neighboring-city" },
+      { "city": "Celina", "relationship": "neighboring-city" },
+      { "city": "Aubrey", "relationship": "neighboring-city" },
+      { "city": "Little Elm", "relationship": "neighboring-city" }
+    ]
+  },
+  "primaryKeyword": {
+    "phrase": "epoxy flooring prosper tx",
+    "intent": "commercial",
+    "supportingKeywords": [
+      { "phrase": "garage floor epoxy prosper", "intent": "commercial" },
+      { "phrase": "how much does epoxy flooring cost", "intent": "informational" },
+      { "phrase": "metallic epoxy vs flake", "intent": "commercial" }
+    ]
+  },
+  "portfolio": {
+    "classification": "core",
+    "clusterId": "cluster_dfw_epoxy",
+    "buildTierHint": "standard"
+  },
+  "domainStrategy": {
+    "strategy": "partial-match",
+    "candidateDomain": "prosperepoxyflooring.com"
+  },
+  "experimentTags": ["playbook-v1", "template-recipe-a"],
+  "content": {
+    "brandName": "Prosper Epoxy Flooring",
+    "heroHeadline": "A Durable, Showroom-Quality Finish for Your Floors",
+    "heroHeadlineAccent": "Showroom-Quality Finish",
+    "heroValueProp": "Professional epoxy and polyaspartic floor coatings for garages, basements, and commercial spaces across Prosper and the DFW metroplex.",
+    "heroChips": ["Free estimates", "Epoxy & polyaspartic", "Residential & commercial"],
+    "reassurance": [
+      { "title": "Free Estimates", "sub": "Transparent, no-obligation quotes" },
+      { "title": "Epoxy & Polyaspartic", "sub": "Proven coating systems" },
+      { "title": "Residential & Commercial", "sub": "Garages to showrooms" },
+      { "title": "Serving Prosper & DFW", "sub": "Collin & Denton counties" }
+    ],
+    "logo": { "primary": "Epoxy Flooring", "secondary": "Prosper, TX" }
+  },
+  "provenance": {
+    "approvedAt": "2026-08-13T20:00:00Z",
+    "approvedBy": "operator:steve",
+    "researchRunId": "research_run_2026_08_prosper_epoxy"
+  }
+}

@@ -1,7 +1,7 @@
 ---
 import Icon from "./art/Icon.astro";
 import { model } from "../lib/model.ts";
-const { heading, intro, points = [] } = Astro.props;
+const { heading, intro, points = [], methodLabel = "Our method", methodNote = "Minimal disruption" } = Astro.props;
 const method = model.media?.slots?.method;
 ---
 <section class="section section--alt" data-recipe="problem">
@@ -22,7 +22,7 @@ const method = model.media?.slots?.method;
     {method && (
       <div class="figure">
         <img src={method.src} alt={method.alt} loading="lazy" width="1000" height="760" />
-        <div class="badge">Foam-lift method<span>Minimal disruption</span></div>
+        <div class="badge">{methodLabel}<span>{methodNote}</span></div>
       </div>
     )}
   </div>

@@ -1,6 +1,7 @@
 import type { Blueprint } from "../types/blueprint.js";
 import type { DesignSystem } from "../design/types.js";
 import type { MediaPlan, MediaPlanSlot } from "./types.js";
+import { titleCase } from "../util/text.js";
 
 /**
  * Media Plan stage: derive the required media slots + art-direction briefs from
@@ -19,11 +20,11 @@ export function buildMediaPlan(bp: Blueprint, design: DesignSystem): MediaPlan {
     width: 1600,
     height: 1040,
     brief: {
-      subject: `a level residential ${service} / driveway in front of a home with the ${region} front range beyond`,
-      mood: `${design.archetype}, golden-hour, grounded and premium`,
+      subject: `a ${service} job in progress on a residential property in ${city}, ${region} — a professional crew working with realistic equipment, natural daylight`,
+      mood: `${design.archetype}, premium commercial photography, grounded`,
     },
     provenancePolicy: ["operator_provided", "licensed_stock", "ai_generated"],
-    alt: `Level concrete driveway in front of a home with the ${region} front range beyond — representative image`,
+    alt: `${titleCase(service)} in progress on a residential property — representative image`,
   });
 
   slots.push({
@@ -31,9 +32,9 @@ export function buildMediaPlan(bp: Blueprint, design: DesignSystem): MediaPlan {
     role: "method",
     width: 1000,
     height: 760,
-    brief: { subject: `cross-section of foam-injection lifting a settled concrete slab`, mood: "clear technical diagram" },
+    brief: { subject: `a close-up of the ${service} process in action, showing the specific technique, materials, and finished result`, mood: "clear, technical, well-lit" },
     provenancePolicy: ["generated_diagram", "operator_provided", "ai_generated"],
-    alt: `Polyurethane foam injection lifting a settled concrete slab — representative diagram image`,
+    alt: `${titleCase(service)} process in action — representative image`,
   });
 
   slots.push({

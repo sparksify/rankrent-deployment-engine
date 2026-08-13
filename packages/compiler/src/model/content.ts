@@ -200,6 +200,8 @@ function problemSection(ctx: Ctx, slot: SectionSlot): Block | null {
     heading: fill(profile.problemHeading ?? "Why it matters", v),
     intro: fill(profile.problemIntro ?? "", v),
     points: points.map((p) => ({ title: fill(p.title, v), body: fill(p.body, v) })),
+    methodLabel: fill(profile.methodLabel ?? "Our method", v),
+    methodNote: fill(profile.methodNote ?? "Minimal disruption", v),
   });
 }
 

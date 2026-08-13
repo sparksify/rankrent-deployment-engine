@@ -60,6 +60,9 @@ export interface NicheProfile {
   quoteCtaLabel: string;
   /** Hero art motif id consumed by the presentation layer (slab | striping | generic | …). */
   heroMotif: string;
+  /** Method-figure badge (shown over the method image in the problem section). */
+  methodLabel?: string;
+  methodNote?: string;
   /**
    * Optional service-name keyword → icon-key hints. The presentation layer keeps
    * the vector shapes; this only influences SELECTION and always falls back to

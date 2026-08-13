@@ -1,0 +1,85 @@
+{
+  "assetId": "asset_02EPX_EPOXY_FLOORING_PROSPER",
+  "slots": {
+    "hero": {
+      "src": "/media/epoxy-flooring/hero.jpg",
+      "alt": "Epoxy Flooring in progress on a residential property — representative image",
+      "provenance": "ai_generated",
+      "kind": "hero",
+      "depictsRealWork": false,
+      "focal": "50% 60%"
+    },
+    "method": {
+      "src": "/media/epoxy-flooring/method.jpg",
+      "alt": "Epoxy Flooring process in action — representative image",
+      "provenance": "ai_generated",
+      "kind": "method",
+      "depictsRealWork": false
+    },
+    "area": {
+      "src": "/media/epoxy-flooring/area.jpg",
+      "alt": "Stylized service-area map of Prosper and nearby towns",
+      "provenance": "ai_generated",
+      "kind": "area",
+      "depictsRealWork": false
+    },
+    "services": {
+      "service:epoxy-flooring": {
+        "src": "/media/epoxy-flooring/service-epoxy-flooring.jpg",
+        "alt": "Epoxy Flooring on a residential property — representative image",
+        "provenance": "ai_generated",
+        "kind": "service",
+        "depictsRealWork": false
+      },
+      "service:garage-floor-epoxy": {
+        "src": "/media/epoxy-flooring/service-garage-floor-epoxy.jpg",
+        "alt": "Garage Floor Epoxy on a residential property — representative image",
+        "provenance": "ai_generated",
+        "kind": "service",
+        "depictsRealWork": false
+      },
+      "service:basement-floor-epoxy": {
+        "src": "/media/epoxy-flooring/service-basement-floor-epoxy.jpg",
+        "alt": "Basement Floor Epoxy on a residential property — representative image",
+        "provenance": "ai_generated",
+        "kind": "service",
+        "depictsRealWork": false
+      },
+      "service:metallic-epoxy-floors": {
+        "src": "/media/epoxy-flooring/service-metallic-epoxy-floors.jpg",
+        "alt": "Metallic Epoxy Floors on a residential property — representative image",
+        "provenance": "ai_generated",
+        "kind": "service",
+        "depictsRealWork": false
+      },
+      "service:commercial-epoxy-flooring": {
+        "src": "/media/epoxy-flooring/service-commercial-epoxy-flooring.jpg",
+        "alt": "Commercial Epoxy Flooring on a residential property — representative image",
+        "provenance": "ai_generated",
+        "kind": "service",
+        "depictsRealWork": false
+      },
+      "service:polyaspartic-coating": {
+        "src": "/media/epoxy-flooring/service-polyaspartic-coating.jpg",
+        "alt": "Polyaspartic Coating on a residential property — representative image",
+        "provenance": "ai_generated",
+        "kind": "service",
+        "depictsRealWork": false
+      }
+    },
+    "logoLight": {
+      "src": "/brand/epoxy-flooring/logo-light.jpg",
+      "alt": "Prosper Epoxy Flooring logo",
+      "provenance": "ai_generated",
+      "kind": "logo",
+      "depictsRealWork": false
+    },
+    "logoDark": {
+      "src": "/brand/epoxy-flooring/logo-dark.jpg",
+      "alt": "Prosper Epoxy Flooring logo",
+      "provenance": "ai_generated",
+      "kind": "logo",
+      "depictsRealWork": false
+    }
+  }
+}

@@ -32,6 +32,8 @@
   "callCtaLabel": "Call now",
   "quoteCtaLabel": "Get a free quote",
   "heroMotif": "generic",
+  "methodLabel": "Our proven method",
+  "methodNote": "Done right, the first time",
   "problemHeading": "Small problems get expensive when ignored",
   "problemIntro": "Putting off {nicheLower} usually costs more later. Addressing it early keeps the job smaller and the outcome better.",
   "problemPoints": [
