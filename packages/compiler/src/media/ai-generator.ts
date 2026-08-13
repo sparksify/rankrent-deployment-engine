@@ -85,10 +85,10 @@ export async function generateBrandLogo(
     `Using the attached images ONLY as style inspiration (shape language, color palette, typography, badge/emblem treatment, and overall design vibe), create a brand-new horizontal lockup logo for ${industry} named "${brand.primary} ${brand.secondary}".`,
     "Do NOT copy any reference logo. Use their style as a starting point only.",
     `The wordmark must read "${brand.primary}" with "${brand.secondary}" as a smaller subtitle beneath it — spelled exactly, no other words.`,
-    "Wide horizontal lockup, roughly 3:1 aspect ratio (icon on the left, wordmark to its right).",
-    "Clean, flat, vector-style logo.",
+    "A bold, distinctive DISPLAY typeface with real character (e.g. a modern slab-serif or a chunky geometric display — NOT a default/generic sans-serif), paired with a rich, integrated emblem mark.",
+    "Wide horizontal lockup (much wider than tall).",
     bg + ".",
-    "Large, bold wordmark. High contrast, legible at small header sizes. No photorealistic imagery, no photos, no watermarks, no extra text.",
+    "High contrast, legible. No photorealistic imagery, no photos, no watermarks, no extra text.",
   ].join(" ");
   return generateJpeg(apiKey, prompt, 0, refs);
 }
