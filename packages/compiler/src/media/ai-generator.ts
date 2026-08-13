@@ -37,13 +37,22 @@ export class AiImageGenerator {
 }
 
 /** Raw image payload (decoded) from OpenRouter's image model. */
-export async function generateJpeg(apiKey: string, prompt: string, _variant: number): Promise<Buffer> {
+export async function generateJpeg(
+  apiKey: string,
+  prompt: string,
+  _variant: number,
+  refs?: string[]
+): Promise<Buffer> {
+  const content =
+    refs && refs.length
+      ? [...refs.map((u) => ({ type: "image_url", image_url: { url: u } })), { type: "text", text: prompt }]
+      : prompt;
   const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       model: MODEL,
-      messages: [{ role: "user", content: prompt }],
+      messages: [{ role: "user", content }],
       modalities: ["image", "text"],
     }),
     signal: AbortSignal.timeout(180_000),
@@ -65,23 +74,21 @@ export async function generateBrandLogo(
   apiKey: string,
   brand: { primary: string; secondary: string },
   variant: "light" | "dark",
-  niche?: string
+  niche?: string,
+  refs?: string[]
 ): Promise<Buffer> {
   const bg = variant === "dark"
     ? "a solid dark navy (#0d1b2a) background filling the whole canvas, with white/light icon and text"
     : "a pure white background, with a dark navy (#0d1b2a) icon and text";
-  const iconHint = niche
-    ? `A simple, tasteful, flat vector icon on the left that clearly represents ${niche.toLowerCase()} (a clean, recognizable trade motif — no photos).`
-    : "A simple, tasteful, flat vector icon on the left (a clean, recognizable motif — no photos).";
+  const industry = niche ? `a professional local ${niche.toLowerCase()} company` : "a professional local home-services company";
   const prompt = [
-    "Create a clean, modern, professional horizontal lockup logo for a local home-services company.",
+    `Using the attached images ONLY as style inspiration (shape language, color palette, typography, badge/emblem treatment, and overall design vibe), create a brand-new horizontal lockup logo for ${industry} named "${brand.primary} ${brand.secondary}".`,
+    "Do NOT copy any reference logo. Use their style as a starting point only.",
     `The wordmark must read "${brand.primary}" with "${brand.secondary}" as a smaller subtitle beneath it — spelled exactly, no other words.`,
-    iconHint,
-    "Wide horizontal lockup, roughly 3:1 aspect ratio (much wider than tall).",
-    "Color palette: deep navy #0d1b2a and energetic orange #f25f0f.",
+    "Wide horizontal lockup, roughly 3:1 aspect ratio (icon on the left, wordmark to its right).",
+    "Clean, flat, vector-style logo.",
     bg + ".",
-    "Large, bold wordmark that fills most of the canvas height so it stays crisp when scaled down to a small website header, with balanced margins (not cramped, not tiny).",
-    "No photorealistic imagery, no photos, no watermarks, no extra text.",
+    "Large, bold wordmark. High contrast, legible at small header sizes. No photorealistic imagery, no photos, no watermarks, no extra text.",
   ].join(" ");
-  return generateJpeg(apiKey, prompt, 0);
+  return generateJpeg(apiKey, prompt, 0, refs);
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -289,8 +289,19 @@ async function cmdBrand(flags: Flags): Promise<void> {
   const primary = titleCase(logo.primary ?? bp.business.primaryService);
   const secondary = logo.secondary ?? bp.business.city;
 
+  // Style-reference seed logos (committed brand-seeds) drive the lockup's look.
+  const seedDir = join(REPO_ROOT, "brand-seeds");
+  const refs = (existsSync(seedDir) ? readdirSync(seedDir) : [])
+    .filter((f) => /\.(jpe?g|png)$/i.test(f))
+    .sort()
+    .map((f) => {
+      const p = join(seedDir, f);
+      const mime = f.toLowerCase().endsWith(".png") ? "image/png" : "image/jpeg";
+      return `data:${mime};base64,${readFileSync(p).toString("base64")}`;
+    });
+
   for (const variant of ["light", "dark"] as const) {
-    const buf = await generateBrandLogo(apiKey, { primary, secondary }, variant, bp.business.niche);
+    const buf = await generateBrandLogo(apiKey, { primary, secondary }, variant, bp.business.niche, refs);
     const file = join(brandDir, `logo-${variant}.jpg`);
     writeFileSync(file, buf);
     console.log(`  ✓ logo-${variant}.jpg`);
