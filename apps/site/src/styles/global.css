@@ -246,3 +246,15 @@ form.lead :disabled { background: var(--surface); color: var(--muted); cursor: n
 /* ---- Preview ribbon ---- */
 .preview-ribbon { background: repeating-linear-gradient(45deg,#7a2e0e,#7a2e0e 12px,#8f3a14 12px,#8f3a14 24px); color:#fff; text-align:center; font-size:.85rem; font-weight:600; padding:.5rem 1rem; }
 .center { text-align: center; }
+
+/* ---- Sticky mobile call bar ---- */
+.callbar { display: none; }
+@media (max-width: 900px) {
+  .callbar {
+    display: flex; gap: .6rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: var(--card); border-top: 1px solid var(--border); padding: .6rem .9rem;
+    box-shadow: 0 -8px 24px rgba(19,39,52,.14);
+  }
+  .callbar .btn { flex: 1; justify-content: center; }
+  body { padding-bottom: 76px; }
+}
