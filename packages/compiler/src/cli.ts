@@ -270,8 +270,23 @@ async function cmdMedia(flags: Flags): Promise<void> {
   }
 }
 
-async function cmdBrand(flags: Flags): Promise<void> {
-  const asset = loadApprovedAsset(resolveFixture((flags._ as string[])[1]));
+/** Pull the next (or a specific) approved asset from Supabase into a fixture. */
+async function cmdPull(flags: Flags): Promise<void> {
+  const assetId = (flags._ as string[])[1];
+  const { getApprovedAsset, listApprovedAssets, setAssetStatus } = await import("./store/supabase.js");
+  const row = assetId ? await getApprovedAsset(assetId) : (await listApprovedAssets("approved"))[0];
+  if (!row) {
+    console.error(assetId ? `No approved asset "${assetId}" in Supabase` : "No 'approved' assets in Supabase");
+    process.exit(1);
+  }
+  const out = join(REPO_ROOT, "fixtures", `${slugify(row.asset_id)}.approved-asset.json`);
+  writeJson(out, row.asset);
+  await setAssetStatus(row.asset_id, "building");
+  console.log(`✓ Pulled approved asset "${row.asset_id}" → ${out}`);
+  console.log(`  Next: rrde pipeline -- ${out}`);
+}
+
+async function cmdBrand(flags: Flags): Promise<void> {  const asset = loadApprovedAsset(resolveFixture((flags._ as string[])[1]));
   const bp = generateBlueprint(asset);
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
@@ -420,6 +435,8 @@ async function main(): Promise<void> {
       return cmdMedia(flags);
     case "brand":
       return cmdBrand(flags);
+    case "pull":
+      return cmdPull(flags);
     case "rollback":
       return cmdRollback(flags);
     case "history":
