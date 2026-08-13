@@ -113,9 +113,27 @@ export async function runMediaEngine(opts: MediaEngineOptions): Promise<MediaEng
     else if (slot.serviceId) (slots.services ??= {})[slot.serviceId] = mslot;
   }
 
-  const manifest: MediaManifest = { assetId: opts.bp.assetId, slots };
+  const manifest: MediaManifest = {
+    assetId: opts.bp.assetId,
+    slots: {
+      hero: slots.hero,
+      method: slots.method,
+      area: slots.area,
+      services: slots.services,
+      // Preserve non-media slots (brand lockup written by `rrde brand`) across
+      // media re-runs so a media regeneration never clobbers the logo.
+      logoLight: prevManifest(opts.manifestPath)?.slots?.logoLight,
+      logoDark: prevManifest(opts.manifestPath)?.slots?.logoDark,
+    },
+  };
   mkdirSync(dirname(opts.manifestPath), { recursive: true });
   writeFileSync(opts.manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 
   return { plan, candidateCount, selections, manifestPath: opts.manifestPath, ok: selections.every((s) => s.qa.ok) };
+}
+
+/** Read the previously-committed manifest (if any) to preserve non-media slots. */
+function prevManifest(path: string): MediaManifest | null {
+  if (!existsSync(path)) return null;
+  try { return JSON.parse(readFileSync(path, "utf8")) as MediaManifest; } catch { return null; }
 }

@@ -12,10 +12,13 @@
   "primaryService": {
     "name": "Concrete Leveling",
     "supportingServices": [
-      { "name": "Polyurethane Foam Injection", "relationship": "sibling" },
-      { "name": "Mudjacking", "relationship": "sibling" },
-      { "name": "Driveway Leveling", "relationship": "subservice" },
-      { "name": "Garage Floor Leveling", "relationship": "subservice" }
+      { "name": "Driveway Leveling", "relationship": "sibling" },
+      { "name": "Sidewalk Leveling", "relationship": "sibling" },
+      { "name": "Patio Leveling", "relationship": "sibling" },
+      { "name": "Garage Floor Leveling", "relationship": "sibling" },
+      { "name": "Pool Deck Leveling", "relationship": "sibling" },
+      { "name": "Polyurethane Foam Injection", "relationship": "subservice" },
+      { "name": "Mudjacking", "relationship": "subservice" }
     ]
   },
   "primaryGeography": {

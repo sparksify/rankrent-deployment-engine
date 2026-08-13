@@ -25,7 +25,7 @@ describe("Media Plan stage", () => {
     expect(keys).toContain("hero");
     expect(keys).toContain("method");
     expect(keys).toContain("area");
-    expect(keys.filter((k) => k.startsWith("service:")).length).toBe(3);
+    expect(keys.filter((k) => k.startsWith("service:")).length).toBe(6);
     expect(plan.designId).toBe(design.id);
   });
   it("every slot carries a brief, dimensions, provenance policy, and alt", () => {
@@ -75,7 +75,7 @@ describe("Media Engine (plan → generate → rasterize → select/QA → manife
     expect(manifest.slots.hero.provenance).toBe("placeholder");
     expect(manifest.slots.method.provenance).toBe("generated_diagram");
     expect(manifest.slots.area.provenance).toBe("geographic_reference");
-    expect(Object.keys(manifest.slots.services).length).toBe(3);
+    expect(Object.keys(manifest.slots.services).length).toBe(6);
     // Integrity: no slot is ever presented as real completed work.
     const all = [manifest.slots.hero, manifest.slots.method, manifest.slots.area, ...Object.values(manifest.slots.services)];
     expect(all.every((s: any) => s.depictsRealWork === false)).toBe(true);

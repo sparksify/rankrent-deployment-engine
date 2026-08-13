@@ -15,10 +15,13 @@
     "/service-areas/fountain:location",
     "/service-areas/monument:location",
     "/services/concrete-leveling:service",
-    "/services/concrete-leveling/driveway-leveling:subservice",
-    "/services/concrete-leveling/garage-floor-leveling:subservice",
-    "/services/mudjacking:service",
-    "/services/polyurethane-foam-injection:service"
+    "/services/concrete-leveling/mudjacking:subservice",
+    "/services/concrete-leveling/polyurethane-foam-injection:subservice",
+    "/services/driveway-leveling:service",
+    "/services/garage-floor-leveling:service",
+    "/services/patio-leveling:service",
+    "/services/pool-deck-leveling:service",
+    "/services/sidewalk-leveling:service"
   ],
   "homepageStructure": [
     "hero",
@@ -38,7 +41,7 @@
     "/faq",
     "/contact"
   ],
-  "footerLinkCount": 15,
+  "footerLinkCount": 18,
   "sitemap": [
     "https://example.test/",
     "https://example.test/about",
@@ -52,10 +55,13 @@
     "https://example.test/service-areas/fountain",
     "https://example.test/service-areas/monument",
     "https://example.test/services/concrete-leveling",
-    "https://example.test/services/concrete-leveling/driveway-leveling",
-    "https://example.test/services/concrete-leveling/garage-floor-leveling",
-    "https://example.test/services/mudjacking",
-    "https://example.test/services/polyurethane-foam-injection"
+    "https://example.test/services/concrete-leveling/mudjacking",
+    "https://example.test/services/concrete-leveling/polyurethane-foam-injection",
+    "https://example.test/services/driveway-leveling",
+    "https://example.test/services/garage-floor-leveling",
+    "https://example.test/services/patio-leveling",
+    "https://example.test/services/pool-deck-leveling",
+    "https://example.test/services/sidewalk-leveling"
   ],
   "pages": {
     "/": {
@@ -388,68 +394,8 @@
         "robots": "index,follow"
       }
     },
-    "/services/concrete-leveling/driveway-leveling": {
+    "/services/concrete-leveling/mudjacking": {
       "type": "subservice",
-      "indexable": true,
-      "h1": 1,
-      "blocks": [
-        "hero",
-        "richText",
-        "problem",
-        "process",
-        "trust",
-        "relatedLinks",
-        "leadForm",
-        "ctaBanner"
-      ],
-      "schema": [
-        "Service",
-        "BreadcrumbList"
-      ],
-      "conversion": {
-        "cta": true,
-        "form": true,
-        "phone": true
-      },
-      "seo": {
-        "title": "Driveway Leveling Services in Colorado Springs, CO |…",
-        "description": "Driveway Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
-        "canonical": "https://example.test/services/concrete-leveling/driveway-leveling",
-        "robots": "index,follow"
-      }
-    },
-    "/services/concrete-leveling/garage-floor-leveling": {
-      "type": "subservice",
-      "indexable": true,
-      "h1": 1,
-      "blocks": [
-        "hero",
-        "richText",
-        "problem",
-        "process",
-        "trust",
-        "relatedLinks",
-        "leadForm",
-        "ctaBanner"
-      ],
-      "schema": [
-        "Service",
-        "BreadcrumbList"
-      ],
-      "conversion": {
-        "cta": true,
-        "form": true,
-        "phone": true
-      },
-      "seo": {
-        "title": "Garage Floor Leveling Services in Colorado Springs, CO |…",
-        "description": "Garage Floor Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
-        "canonical": "https://example.test/services/concrete-leveling/garage-floor-leveling",
-        "robots": "index,follow"
-      }
-    },
-    "/services/mudjacking": {
-      "type": "service",
       "indexable": true,
       "h1": 1,
       "blocks": [
@@ -474,12 +420,12 @@
       "seo": {
         "title": "Mudjacking Services in Colorado Springs, CO | Colorado…",
         "description": "Mudjacking for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
-        "canonical": "https://example.test/services/mudjacking",
+        "canonical": "https://example.test/services/concrete-leveling/mudjacking",
         "robots": "index,follow"
       }
     },
-    "/services/polyurethane-foam-injection": {
-      "type": "service",
+    "/services/concrete-leveling/polyurethane-foam-injection": {
+      "type": "subservice",
       "indexable": true,
       "h1": 1,
       "blocks": [
@@ -504,7 +450,157 @@
       "seo": {
         "title": "Polyurethane Foam Injection Services in Colorado Springs, CO…",
         "description": "Polyurethane Foam Injection for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
-        "canonical": "https://example.test/services/polyurethane-foam-injection",
+        "canonical": "https://example.test/services/concrete-leveling/polyurethane-foam-injection",
+        "robots": "index,follow"
+      }
+    },
+    "/services/driveway-leveling": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "problem",
+        "process",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Driveway Leveling Services in Colorado Springs, CO |…",
+        "description": "Driveway Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/driveway-leveling",
+        "robots": "index,follow"
+      }
+    },
+    "/services/garage-floor-leveling": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "problem",
+        "process",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Garage Floor Leveling Services in Colorado Springs, CO |…",
+        "description": "Garage Floor Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/garage-floor-leveling",
+        "robots": "index,follow"
+      }
+    },
+    "/services/patio-leveling": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "problem",
+        "process",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Patio Leveling Services in Colorado Springs, CO | Colorado…",
+        "description": "Patio Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/patio-leveling",
+        "robots": "index,follow"
+      }
+    },
+    "/services/pool-deck-leveling": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "problem",
+        "process",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Pool Deck Leveling Services in Colorado Springs, CO |…",
+        "description": "Pool Deck Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/pool-deck-leveling",
+        "robots": "index,follow"
+      }
+    },
+    "/services/sidewalk-leveling": {
+      "type": "service",
+      "indexable": true,
+      "h1": 1,
+      "blocks": [
+        "hero",
+        "richText",
+        "problem",
+        "process",
+        "trust",
+        "relatedLinks",
+        "leadForm",
+        "ctaBanner"
+      ],
+      "schema": [
+        "Service",
+        "BreadcrumbList"
+      ],
+      "conversion": {
+        "cta": true,
+        "form": true,
+        "phone": true
+      },
+      "seo": {
+        "title": "Sidewalk Leveling Services in Colorado Springs, CO |…",
+        "description": "Sidewalk Leveling for homes and businesses in Colorado Springs. Learn how it works, what to expect, and request a free quote.",
+        "canonical": "https://example.test/services/sidewalk-leveling",
         "robots": "index,follow"
       }
     }

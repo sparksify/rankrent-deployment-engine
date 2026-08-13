@@ -27,10 +27,13 @@ describe("Benchmark structural fingerprint (concrete-leveling-cos)", () => {
         "/service-areas/fountain",
         "/service-areas/monument",
         "/services/concrete-leveling",
-        "/services/concrete-leveling/driveway-leveling",
-        "/services/concrete-leveling/garage-floor-leveling",
-        "/services/mudjacking",
-        "/services/polyurethane-foam-injection",
+        "/services/concrete-leveling/mudjacking",
+        "/services/concrete-leveling/polyurethane-foam-injection",
+        "/services/driveway-leveling",
+        "/services/garage-floor-leveling",
+        "/services/patio-leveling",
+        "/services/pool-deck-leveling",
+        "/services/sidewalk-leveling",
       ].sort(),
     );
   });
@@ -40,7 +43,7 @@ describe("Benchmark structural fingerprint (concrete-leveling-cos)", () => {
     for (const p of model.pages) counts[p.type] = (counts[p.type] ?? 0) + 1;
     expect(counts).toEqual({
       homepage: 1,
-      service: 3,
+      service: 6,
       subservice: 2,
       location: 4,
       about: 1,
