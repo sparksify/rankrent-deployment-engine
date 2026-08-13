@@ -1,0 +1,3 @@
+[
+  { "url": "http://localhost:4321/", "out": "docs/visual-qa/sec-services.png", "width": 1440, "selector": "[data-recipe=grid]" }
+]

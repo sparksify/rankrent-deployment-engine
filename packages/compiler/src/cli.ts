@@ -13,6 +13,9 @@ import { deploySite, rollbackSite } from "./deploy/pipeline.js";
 import { runQualityGates } from "./quality/gates.js";
 import { FileDeploymentHistory } from "./deploy/history.js";
 import type { Environment } from "./deploy/adapter.js";
+import { resolveDesignSystem } from "./design/registry.js";
+import { runMediaEngine } from "./media/engine.js";
+import { slugify } from "./util/text.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, "../../.."); // src -> compiler -> packages -> root
@@ -183,6 +186,50 @@ async function cmdDeploy(flags: Flags, defaultEnv: Environment): Promise<void> {
   process.exit(report.ok ? 0 : 1);
 }
 
+async function cmdMedia(flags: Flags): Promise<void> {
+  const asset = loadApprovedAsset(resolveFixture((flags._ as string[])[1]));
+  const bp = generateBlueprint(asset, { playbookId: flags.playbook as string | undefined });
+  const design = resolveDesignSystem(bp.business.niche);
+  const nicheSlug = slugify(bp.business.niche);
+  const publicMediaDir = join(SITE_DIR, "public", "media", nicheSlug);
+
+  // Playwright rasterizer, injected so the engine core stays browser-free.
+  const { chromium } = await import("playwright");
+  const browser = await chromium.launch({ channel: "chrome" });
+  const rasterize = async (svg: string, w: number, h: number, out: string) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
+    const page = await ctx.newPage();
+    await page.setContent(`<!doctype html><html><body style="margin:0">${svg}</body></html>`);
+    await page.waitForTimeout(80);
+    await page.screenshot({ path: out, type: "jpeg", quality: 86 });
+    await ctx.close();
+  };
+
+  console.log(`=== Media Engine: ${bp.business.niche} (design ${design.id}) ===`);
+  try {
+    const report = await runMediaEngine({
+      bp,
+      design,
+      publicMediaDir,
+      publicPrefix: `/media/${nicheSlug}`,
+      candidatesDir: join(BUILD_OUT, "media-candidates", nicheSlug),
+      manifestPath: join(REPO_ROOT, "media", `${slugify(asset.identity.assetId)}.json`),
+      rasterize,
+      variants: flags.variants ? Number(flags.variants) : 2,
+    });
+    console.log(`plan: ${report.plan.slots.length} slots · generated ${report.candidateCount} candidates`);
+    for (const s of report.selections) {
+      console.log(`  ${s.qa.ok ? "✓" : "✗"} ${s.slotKey} → ${s.src} [v${s.variant}, ${s.provenance}]`);
+      for (const c of s.qa.checks.filter((c) => !c.ok)) console.log(`      ✗ ${c.name}: ${c.detail}`);
+    }
+    console.log(`manifest → ${report.manifestPath}`);
+    console.log(report.ok ? "✓ media engine complete" : "✗ some slots failed QA");
+    process.exitCode = report.ok ? 0 : 1;
+  } finally {
+    await browser.close();
+  }
+}
+
 async function cmdRollback(flags: Flags): Promise<void> {
   const args = flags._ as string[];
   const assetId = args[1];
@@ -274,6 +321,8 @@ async function main(): Promise<void> {
       return cmdDeploy(flags, "local");
     case "deploy":
       return cmdDeploy(flags, (flags.target as Environment) ?? "local");
+    case "media":
+      return cmdMedia(flags);
     case "rollback":
       return cmdRollback(flags);
     case "history":

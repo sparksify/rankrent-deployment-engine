@@ -2,22 +2,22 @@
   "assetId": "asset_01HZX_CONCRETE_LEVELING_COS",
   "slots": {
     "hero": {
-      "src": "/media/concrete/hero.jpg",
+      "src": "/media/concrete-leveling/hero.jpg",
       "alt": "Level concrete driveway in front of a home with the Colorado front range beyond — representative image",
       "provenance": "placeholder",
       "kind": "hero",
-      "focal": "50% 60%",
-      "depictsRealWork": false
+      "depictsRealWork": false,
+      "focal": "50% 60%"
     },
     "method": {
-      "src": "/media/concrete/method.jpg",
-      "alt": "Polyurethane foam injection port lifting a settled concrete slab — representative diagram image",
+      "src": "/media/concrete-leveling/method.jpg",
+      "alt": "Polyurethane foam injection lifting a settled concrete slab — representative diagram image",
       "provenance": "generated_diagram",
       "kind": "method",
       "depictsRealWork": false
     },
     "area": {
-      "src": "/media/concrete/area.jpg",
+      "src": "/media/concrete-leveling/area.jpg",
       "alt": "Stylized service-area map of Colorado Springs and nearby towns",
       "provenance": "geographic_reference",
       "kind": "area",
@@ -25,22 +25,22 @@
     },
     "services": {
       "service:concrete-leveling": {
-        "src": "/media/concrete/service-concrete-leveling.jpg",
-        "alt": "Concrete leveling on a residential driveway — representative image",
+        "src": "/media/concrete-leveling/service-concrete-leveling.jpg",
+        "alt": "Concrete Leveling on a residential property — representative image",
         "provenance": "placeholder",
         "kind": "service",
         "depictsRealWork": false
       },
       "service:polyurethane-foam-injection": {
-        "src": "/media/concrete/service-polyurethane-foam-injection.jpg",
-        "alt": "Polyurethane foam injection under a concrete slab — representative image",
+        "src": "/media/concrete-leveling/service-polyurethane-foam-injection.jpg",
+        "alt": "Polyurethane Foam Injection on a residential property — representative image",
         "provenance": "placeholder",
         "kind": "service",
         "depictsRealWork": false
       },
       "service:mudjacking": {
-        "src": "/media/concrete/service-mudjacking.jpg",
-        "alt": "Mudjacking a sunken concrete section — representative image",
+        "src": "/media/concrete-leveling/service-mudjacking.jpg",
+        "alt": "Mudjacking on a residential property — representative image",
         "provenance": "placeholder",
         "kind": "service",
         "depictsRealWork": false

@@ -78,6 +78,8 @@ niches and geographies — the fixture is data, not a special case.
 - [Site Blueprint](docs/site-blueprint.md)
 - [Niche profiles (multi-niche genericness)](docs/niche-profiles.md)
 - [Site Playbooks (structural variation)](docs/playbooks.md)
+- [Media Engine (image pipeline stage)](docs/media-engine.md)
+- [Visual gap audit](docs/VISUAL-GAP-AUDIT.md)
 - [Component & page-type model](docs/components-and-page-types.md)
 - [Provenance & claims integrity](docs/provenance-and-claims.md)
 - [QA gates](docs/qa-gates.md)
