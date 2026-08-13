@@ -117,6 +117,7 @@ export function buildSiteModel(
       id: page.id,
       type: page.type,
       slug: page.slug,
+      name: page.primaryEntity,
       seo,
       breadcrumbs,
       blocks,

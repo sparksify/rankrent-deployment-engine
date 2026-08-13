@@ -2,7 +2,9 @@
 import { model } from "../lib/model.ts";
 import BrandMark from "./art/BrandMark.astro";
 import Icon from "./art/Icon.astro";
-const { nav, site } = model;
+const { site, pages } = model;
+const services = pages.filter((p) => p.type === "service");
+const areas = pages.filter((p) => p.type === "location");
 ---
 <header class="site-header">
   <div class="container bar">
@@ -19,7 +21,21 @@ const { nav, site } = model;
     <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden />
     <label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle menu"><span></span></label>
     <nav class="nav" aria-label="Primary">
-      {nav.map((l) => <a class="link" href={l.href}>{l.anchor}</a>)}
+      <div class="nav-group">
+        <button class="nav-link nav-trigger" type="button" aria-haspopup="true">Services <Icon name="chev" /></button>
+        <div class="nav-dropdown">
+          {services.map((s) => <a href={s.slug}>{s.name}</a>)}
+        </div>
+      </div>
+      <div class="nav-group">
+        <button class="nav-link nav-trigger" type="button" aria-haspopup="true">Service Areas <Icon name="chev" /></button>
+        <div class="nav-dropdown">
+          {areas.map((a) => <a href={a.slug}>{a.name}</a>)}
+        </div>
+      </div>
+      <a class="nav-link" href="/about">About</a>
+      <a class="nav-link" href="/faq">FAQs</a>
+      <a class="nav-link" href="/contact">Contact</a>
     </nav>
     <div class="header-cta">
       <a class="header-phone" href={`tel:${site.phoneToken}`} data-cta="call"><Icon name="phone" /><span class="header-phone__label">{site.callCtaLabel}</span></a>

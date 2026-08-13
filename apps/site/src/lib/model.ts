@@ -42,6 +42,7 @@ export interface RenderedPage {
   id: string;
   type: string;
   slug: string;
+  name: string;
   seo: SeoMeta;
   breadcrumbs: Breadcrumb[];
   blocks: Block[];

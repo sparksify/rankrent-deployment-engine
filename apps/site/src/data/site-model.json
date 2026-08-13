@@ -299,6 +299,7 @@
       "id": "page:home",
       "type": "homepage",
       "slug": "/",
+      "name": "Epoxy Flooring",
       "seo": {
         "title": "Epoxy Flooring in Prosper, TX | Prosper Epoxy Flooring",
         "description": "Professional epoxy and polyaspartic floor coatings for garages, basements, and commercial spaces across Prosper and the DFW metroplex. Serving Prosper &…",
@@ -626,6 +627,7 @@
       "id": "page:service-epoxy-flooring",
       "type": "service",
       "slug": "/services/epoxy-flooring",
+      "name": "Epoxy Flooring",
       "seo": {
         "title": "Epoxy Flooring Services in Prosper, TX | Prosper Epoxy…",
         "description": "Epoxy Flooring for homes and businesses in Prosper. Learn how it works, what to expect, and request a free quote.",
@@ -933,6 +935,7 @@
       "id": "page:service-garage-floor-epoxy",
       "type": "service",
       "slug": "/services/garage-floor-epoxy",
+      "name": "Garage Floor Epoxy",
       "seo": {
         "title": "Garage Floor Epoxy Services in Prosper, TX | Prosper Epoxy…",
         "description": "Garage Floor Epoxy for homes and businesses in Prosper. Learn how it works, what to expect, and request a free quote.",
@@ -1219,6 +1222,7 @@
       "id": "page:service-basement-floor-epoxy",
       "type": "service",
       "slug": "/services/basement-floor-epoxy",
+      "name": "Basement Floor Epoxy",
       "seo": {
         "title": "Basement Floor Epoxy Services in Prosper, TX | Prosper Epoxy…",
         "description": "Basement Floor Epoxy for homes and businesses in Prosper. Learn how it works, what to expect, and request a free quote.",
@@ -1505,6 +1509,7 @@
       "id": "page:service-metallic-epoxy-floors",
       "type": "service",
       "slug": "/services/metallic-epoxy-floors",
+      "name": "Metallic Epoxy Floors",
       "seo": {
         "title": "Metallic Epoxy Floors Services in Prosper, TX | Prosper…",
         "description": "Metallic Epoxy Floors for homes and businesses in Prosper. Learn how it works, what to expect, and request a free quote.",
@@ -1791,6 +1796,7 @@
       "id": "page:service-commercial-epoxy-flooring",
       "type": "service",
       "slug": "/services/commercial-epoxy-flooring",
+      "name": "Commercial Epoxy Flooring",
       "seo": {
         "title": "Commercial Epoxy Flooring Services in Prosper, TX | Prosper…",
         "description": "Commercial Epoxy Flooring for homes and businesses in Prosper. Learn how it works, what to expect, and request a free quote.",
@@ -2077,6 +2083,7 @@
       "id": "page:service-polyaspartic-coating",
       "type": "service",
       "slug": "/services/polyaspartic-coating",
+      "name": "Polyaspartic Coating",
       "seo": {
         "title": "Polyaspartic Coating Services in Prosper, TX | Prosper Epoxy…",
         "description": "Polyaspartic Coating for homes and businesses in Prosper. Learn how it works, what to expect, and request a free quote.",
@@ -2363,6 +2370,7 @@
       "id": "page:service-flake-floor-systems",
       "type": "subservice",
       "slug": "/services/epoxy-flooring/flake-floor-systems",
+      "name": "Flake Floor Systems",
       "seo": {
         "title": "Flake Floor Systems Services in Prosper, TX | Prosper Epoxy…",
         "description": "Flake Floor Systems for homes and businesses in Prosper. Learn how it works, what to expect, and request a free quote.",
@@ -2639,6 +2647,7 @@
       "id": "page:service-solid-color-epoxy",
       "type": "subservice",
       "slug": "/services/epoxy-flooring/solid-color-epoxy",
+      "name": "Solid-color Epoxy",
       "seo": {
         "title": "Solid-color Epoxy Services in Prosper, TX | Prosper Epoxy…",
         "description": "Solid-color Epoxy for homes and businesses in Prosper. Learn how it works, what to expect, and request a free quote.",
@@ -2915,6 +2924,7 @@
       "id": "page:geo-prosper",
       "type": "location",
       "slug": "/service-areas/prosper",
+      "name": "Prosper",
       "seo": {
         "title": "Epoxy Flooring in Prosper, TX — Local Crew | Prosper Epoxy…",
         "description": "Epoxy Flooring in Prosper. Local service, free quotes, and a clear scope before work begins.",
@@ -3160,6 +3170,7 @@
       "id": "page:geo-frisco",
       "type": "location",
       "slug": "/service-areas/frisco",
+      "name": "Frisco",
       "seo": {
         "title": "Epoxy Flooring in Frisco, TX — Local Crew | Prosper Epoxy…",
         "description": "Epoxy Flooring in Frisco. Local service, free quotes, and a clear scope before work begins.",
@@ -3405,6 +3416,7 @@
       "id": "page:geo-mckinney",
       "type": "location",
       "slug": "/service-areas/mckinney",
+      "name": "Mckinney",
       "seo": {
         "title": "Epoxy Flooring in Mckinney, TX — Local Crew | Prosper Epoxy…",
         "description": "Epoxy Flooring in Mckinney. Local service, free quotes, and a clear scope before work begins.",
@@ -3650,6 +3662,7 @@
       "id": "page:geo-celina",
       "type": "location",
       "slug": "/service-areas/celina",
+      "name": "Celina",
       "seo": {
         "title": "Epoxy Flooring in Celina, TX — Local Crew | Prosper Epoxy…",
         "description": "Epoxy Flooring in Celina. Local service, free quotes, and a clear scope before work begins.",
@@ -3895,6 +3908,7 @@
       "id": "page:geo-aubrey",
       "type": "location",
       "slug": "/service-areas/aubrey",
+      "name": "Aubrey",
       "seo": {
         "title": "Epoxy Flooring in Aubrey, TX — Local Crew | Prosper Epoxy…",
         "description": "Epoxy Flooring in Aubrey. Local service, free quotes, and a clear scope before work begins.",
@@ -4140,6 +4154,7 @@
       "id": "page:geo-little-elm",
       "type": "location",
       "slug": "/service-areas/little-elm",
+      "name": "Little Elm",
       "seo": {
         "title": "Epoxy Flooring in Little Elm, TX — Local Crew | Prosper…",
         "description": "Epoxy Flooring in Little Elm. Local service, free quotes, and a clear scope before work begins.",
@@ -4385,6 +4400,7 @@
       "id": "page:about",
       "type": "about",
       "slug": "/about",
+      "name": "About",
       "seo": {
         "title": "About Prosper Epoxy Flooring | Epoxy Flooring in Prosper",
         "description": "Prosper Epoxy Flooring provides epoxy flooring across Prosper & surrounding Texas. Learn about our approach.",
@@ -4532,6 +4548,7 @@
       "id": "page:contact",
       "type": "contact",
       "slug": "/contact",
+      "name": "Contact",
       "seo": {
         "title": "Contact Prosper Epoxy Flooring | Free Epoxy Flooring Quote",
         "description": "Contact Prosper Epoxy Flooring for a free epoxy flooring estimate in Prosper and Prosper & surrounding Texas.",
@@ -4693,6 +4710,7 @@
       "id": "page:faq",
       "type": "faq",
       "slug": "/faq",
+      "name": "FAQ",
       "seo": {
         "title": "Epoxy Flooring FAQs | Prosper Epoxy Flooring",
         "description": "Answers to common questions about epoxy flooring in Prosper: cost, process, timing, and service area.",
@@ -4835,6 +4853,7 @@
       "id": "page:guide:garage-floor-epoxy-prosper",
       "type": "guide",
       "slug": "/guides/garage-floor-epoxy-prosper",
+      "name": "Garage Floor Epoxy Prosper",
       "seo": {
         "title": "Garage Floor Epoxy Prosper | Prosper Epoxy Flooring",
         "description": "Garage Floor Epoxy Prosper: practical guidance for Prosper property owners, with local context.",
@@ -4950,6 +4969,7 @@
       "id": "page:guide:how-much-does-epoxy-flooring-cost",
       "type": "guide",
       "slug": "/guides/how-much-does-epoxy-flooring-cost",
+      "name": "How Much Does Epoxy Flooring Cost",
       "seo": {
         "title": "How Much Does Epoxy Flooring Cost | Prosper Epoxy Flooring",
         "description": "How Much Does Epoxy Flooring Cost: practical guidance for Prosper property owners, with local context.",
@@ -5065,6 +5085,7 @@
       "id": "page:guide:metallic-epoxy-vs-flake",
       "type": "guide",
       "slug": "/guides/metallic-epoxy-vs-flake",
+      "name": "Metallic Epoxy vs Flake",
       "seo": {
         "title": "Metallic Epoxy vs Flake | Prosper Epoxy Flooring",
         "description": "Metallic Epoxy vs Flake: practical guidance for Prosper property owners, with local context.",

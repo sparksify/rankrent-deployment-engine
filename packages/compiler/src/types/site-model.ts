@@ -54,6 +54,8 @@ export interface RenderedPage {
   id: string;
   type: PageType;
   slug: string;
+  /** Human-readable name (service name, city, or topic) for nav/breadcrumbs. */
+  name: string;
   seo: SeoMeta;
   breadcrumbs: Breadcrumb[];
   blocks: Block[];
