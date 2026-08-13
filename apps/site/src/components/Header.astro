@@ -12,7 +12,7 @@ const { nav, site } = model;
       ) : (
         <>
           <BrandMark />
-          <span>{site.name}<small>Colorado Springs, CO</small></span>
+          <span>{site.name}<small>{site.serviceAreaLabel}</small></span>
         </>
       )}
     </a>
@@ -20,10 +20,10 @@ const { nav, site } = model;
     <label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle menu"><span></span></label>
     <nav class="nav" aria-label="Primary">
       {nav.map((l) => <a class="link" href={l.href}>{l.anchor}</a>)}
-      <div class="header-cta">
-        <a class="header-phone" href={`tel:${site.phoneToken}`} data-cta="call"><Icon name="phone" /> {site.callCtaLabel}</a>
-        <a class="btn btn--accent" href="/contact">{site.quoteCtaLabel}</a>
-      </div>
     </nav>
+    <div class="header-cta">
+      <a class="header-phone" href={`tel:${site.phoneToken}`} data-cta="call"><Icon name="phone" /><span class="header-phone__label">{site.callCtaLabel}</span></a>
+      <a class="btn btn--accent" href="/contact">{site.quoteCtaLabel}</a>
+    </div>
   </div>
 </header>
