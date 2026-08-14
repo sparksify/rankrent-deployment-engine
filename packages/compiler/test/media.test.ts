@@ -82,4 +82,31 @@ describe("Media Engine (plan → generate → rasterize → select/QA → manife
     expect(existsSync(join(root, "public", "hero.jpg"))).toBe(true);
     rmSync(root, { recursive: true });
   });
+
+  it("aggregates and persists generation cost into the manifest", async () => {
+    const root = mkdtempSync(join(tmpdir(), "rrde-media-cost-"));
+    const rasterize = async (_svg: string, w: number, h: number, out: string) => {
+      writeFileSync(out, fakeJpeg(w * 2, h * 2));
+    };
+    // A generator that reports a fixed cost per candidate (like the AI generator).
+    const costlyGenerator = {
+      name: "costly",
+      async generate(slot: any, _design: any, variant: number) {
+        return { slotKey: slot.key, variant, jpeg: fakeJpeg(10, 10), width: slot.width, height: slot.height, provenance: "ai_generated", cost: 0.14 };
+      },
+    };
+    const report = await runMediaEngine({
+      bp, design,
+      publicMediaDir: join(root, "public"),
+      publicPrefix: "/media/concrete-leveling",
+      candidatesDir: join(root, "cand"),
+      manifestPath: join(root, "manifest.json"),
+      rasterize, variants: 1,
+      generator: costlyGenerator as any,
+    });
+    const manifest = JSON.parse(readFileSync(report.manifestPath, "utf8"));
+    expect(report.totalCost).toBeCloseTo(0.14 * report.plan.slots.length, 2);
+    expect(manifest.costUsd).toBeGreaterThan(0);
+    rmSync(root, { recursive: true });
+  });
 });

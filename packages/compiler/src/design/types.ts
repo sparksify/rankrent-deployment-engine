@@ -65,6 +65,10 @@ export interface MediaSlot {
 
 export interface MediaManifest {
   assetId: string;
+  /** Total USD spent generating media imagery (hero/method/area/services). */
+  costUsd?: number;
+  /** Total USD spent generating the brand lockup (logo). */
+  logoCostUsd?: number;
   slots: {
     hero?: MediaSlot;
     method?: MediaSlot;

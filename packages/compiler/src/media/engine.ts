@@ -117,6 +117,9 @@ export async function runMediaEngine(opts: MediaEngineOptions): Promise<MediaEng
 
   const manifest: MediaManifest = {
     assetId: opts.bp.assetId,
+    costUsd: Number(totalCost.toFixed(4)),
+    // Preserve the logo cost written by `rrde brand` across media re-runs.
+    logoCostUsd: prevManifest(opts.manifestPath)?.logoCostUsd,
     slots: {
       hero: slots.hero,
       method: slots.method,

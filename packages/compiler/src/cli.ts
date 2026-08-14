@@ -477,6 +477,7 @@ async function cmdBrand(flags: Flags): Promise<void> {  const asset = loadApprov
   });
   manifest.slots.logoLight = mk("light");
   manifest.slots.logoDark = mk("dark");
+  manifest.logoCostUsd = Number(logoCost.toFixed(4));
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
   console.log(`manifest → ${manifestPath}`);
   console.log(`cost:    $${logoCost.toFixed(3)} (logo)`);
