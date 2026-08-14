@@ -48,19 +48,23 @@ async function gen(name, dir) {
     body: JSON.stringify({ model: MODEL, messages: [{ role: "user", content }], modalities: ["image", "text"] }),
     signal: AbortSignal.timeout(180_000),
   });
-  if (!res.ok) { console.error(name, "HTTP", res.status, (await res.text()).slice(0, 200)); return; }
+  if (!res.ok) { console.error(name, "HTTP", res.status, (await res.text()).slice(0, 200)); return 0; }
   const d = await res.json();
   const url = d.choices?.[0]?.message?.images?.[0]?.image_url?.url || "";
   const m = url.match(/^data:image\/(jpeg|png|webp);base64,(.+)$/);
-  if (!m) { console.error(name, "no image"); return; }
+  if (!m) { console.error(name, "no image"); return 0; }
   const file = join(outDir, `${name}.jpg`);
   writeFileSync(file, Buffer.from(m[2], "base64"));
-  console.log("OK", name);
+  const cost = d.usage?.cost ?? 0;
+  console.log("OK", name, `($${cost.toFixed(3)})`);
+  return cost;
 }
 
+let total = 0;
 for (const [name, dir] of Object.entries(directions)) {
-  await gen(name, dir);
+  total += await gen(name, dir);
 }
+console.log(`total cost: $${total.toFixed(3)} (${Object.keys(directions).length} images)`);
 
 // Gallery
 const cards = Object.keys(directions).map((n) => `

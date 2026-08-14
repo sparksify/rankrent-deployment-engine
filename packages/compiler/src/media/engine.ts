@@ -79,12 +79,14 @@ export async function runMediaEngine(opts: MediaEngineOptions): Promise<MediaEng
   const selections: MediaSelection[] = [];
   const slots: MediaManifest["slots"] = {};
   let candidateCount = 0;
+  let totalCost = 0;
 
   for (const slot of plan.slots) {
     const candidates = await Promise.all(
       Array.from({ length: variants }, (_, v) => gen.generate(slot, opts.design, v))
     );
     candidateCount += candidates.length;
+    totalCost += candidates.reduce((sum, c) => sum + (c.cost ?? 0), 0);
     const rastered: Array<{ variant: number; provenance: MediaSlot["provenance"]; file: string; qa: MediaQa }> = [];
     for (const c of candidates) {
       const file = join(opts.candidatesDir, `${slot.key.replace(/:/g, "-")}-v${c.variant}.jpg`);
@@ -129,7 +131,7 @@ export async function runMediaEngine(opts: MediaEngineOptions): Promise<MediaEng
   mkdirSync(dirname(opts.manifestPath), { recursive: true });
   writeFileSync(opts.manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 
-  return { plan, candidateCount, selections, manifestPath: opts.manifestPath, ok: selections.every((s) => s.qa.ok) };
+  return { plan, candidateCount, selections, manifestPath: opts.manifestPath, totalCost, ok: selections.every((s) => s.qa.ok) };
 }
 
 /** Read the previously-committed manifest (if any) to preserve non-media slots. */

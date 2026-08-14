@@ -284,6 +284,7 @@ async function cmdMedia(flags: Flags): Promise<void> {
       for (const c of s.qa.checks.filter((c) => !c.ok)) console.log(`      ✗ ${c.name}: ${c.detail}`);
     }
     console.log(`manifest → ${report.manifestPath}`);
+    console.log(`cost:   $${report.totalCost.toFixed(3)} (${report.candidateCount} images)`);
     console.log(report.ok ? "✓ media engine complete" : "✗ some slots failed QA");
     process.exitCode = report.ok ? 0 : 1;
   } finally {
@@ -453,10 +454,12 @@ async function cmdBrand(flags: Flags): Promise<void> {  const asset = loadApprov
       return `data:${mime};base64,${readFileSync(p).toString("base64")}`;
     });
 
+  let logoCost = 0;
   for (const variant of ["light", "dark"] as const) {
-    const buf = await generateBrandLogo(apiKey, { primary, secondary }, variant, bp.business.niche, refs);
+    const { buffer, cost } = await generateBrandLogo(apiKey, { primary, secondary }, variant, bp.business.niche, refs);
     const file = join(brandDir, `logo-${variant}.jpg`);
-    writeFileSync(file, buf);
+    writeFileSync(file, buffer);
+    logoCost += cost;
     console.log(`  ✓ logo-${variant}.jpg`);
   }
 
@@ -476,6 +479,7 @@ async function cmdBrand(flags: Flags): Promise<void> {  const asset = loadApprov
   manifest.slots.logoDark = mk("dark");
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
   console.log(`manifest → ${manifestPath}`);
+  console.log(`cost:    $${logoCost.toFixed(3)} (logo)`);
 }
 
 async function cmdRollback(flags: Flags): Promise<void> {

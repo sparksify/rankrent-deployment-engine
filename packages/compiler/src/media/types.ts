@@ -43,6 +43,8 @@ export interface MediaCandidate {
   svg?: string;
   /** JPEG source (AI/stock generators) — written directly, then optionally fit. */
   jpeg?: Buffer;
+  /** OpenRouter-reported generation cost (USD), when produced by the AI generator. */
+  cost?: number;
   width: number;
   height: number;
   provenance: MediaProvenance;
@@ -64,5 +66,7 @@ export interface MediaEngineReport {
   candidateCount: number;
   selections: MediaSelection[];
   manifestPath: string;
+  /** Sum of OpenRouter generation costs across all candidates (USD). */
+  totalCost: number;
   ok: boolean;
 }

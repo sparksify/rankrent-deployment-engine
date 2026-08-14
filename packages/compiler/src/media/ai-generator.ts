@@ -31,9 +31,15 @@ export class AiImageGenerator {
   async generate(slot: MediaPlanSlot, design: DesignSystem, variant: number): Promise<MediaCandidate> {
     void design;
     const prompt = `${STYLE}\n\nSubject: ${slot.brief.subject}\nMood: ${slot.brief.mood}`;
-    const jpeg = await generateJpeg(this.apiKey, prompt, variant);
-    return { slotKey: slot.key, variant, jpeg, width: slot.width, height: slot.height, provenance: "ai_generated" };
+    const { buffer, cost } = await generateJpeg(this.apiKey, prompt, variant);
+    return { slotKey: slot.key, variant, jpeg: buffer, width: slot.width, height: slot.height, provenance: "ai_generated", cost };
   }
+}
+
+/** A decoded image plus the OpenRouter-reported cost for that generation (USD). */
+export interface GeneratedImage {
+  buffer: Buffer;
+  cost: number;
 }
 
 /** Raw image payload (decoded) from OpenRouter's image model. */
@@ -42,7 +48,7 @@ export async function generateJpeg(
   prompt: string,
   _variant: number,
   refs?: string[]
-): Promise<Buffer> {
+): Promise<GeneratedImage> {
   const content =
     refs && refs.length
       ? [...refs.map((u) => ({ type: "image_url", image_url: { url: u } })), { type: "text", text: prompt }]
@@ -58,11 +64,14 @@ export async function generateJpeg(
     signal: AbortSignal.timeout(180_000),
   });
   if (!res.ok) throw new Error(`OpenRouter ${res.status}: ${(await res.text()).slice(0, 300)}`);
-  const data = (await res.json()) as { choices?: Array<{ message?: { images?: Array<{ image_url?: { url?: string } }> } }> };
+  const data = (await res.json()) as {
+    usage?: { cost?: number };
+    choices?: Array<{ message?: { images?: Array<{ image_url?: { url?: string } }> } }>;
+  };
   const url = data.choices?.[0]?.message?.images?.[0]?.image_url?.url ?? "";
   const m = url.match(/^data:image\/(jpeg|png|webp);base64,(.+)$/);
   if (!m) throw new Error(`Unexpected image payload (${url.slice(0, 40)}…)`);
-  return Buffer.from(m[2]!, "base64");
+  return { buffer: Buffer.from(m[2]!, "base64"), cost: data.usage?.cost ?? 0 };
 }
 
 /**
@@ -76,7 +85,7 @@ export async function generateBrandLogo(
   variant: "light" | "dark",
   niche?: string,
   refs?: string[]
-): Promise<Buffer> {
+): Promise<GeneratedImage> {
   const bg = variant === "dark"
     ? "a solid dark navy (#0d1b2a) background filling the whole canvas, with white/light icon and text"
     : "a pure white background, with a dark navy (#0d1b2a) icon and text";
