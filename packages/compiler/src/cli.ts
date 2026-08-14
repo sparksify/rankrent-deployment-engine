@@ -270,7 +270,23 @@ async function cmdMedia(flags: Flags): Promise<void> {
   }
 }
 
-/** Pull the next (or a specific) approved asset from Supabase into a fixture. */
+/** Write a deployment record back to Supabase + advance the asset status. */
+async function cmdRecordDeployment(flags: Flags): Promise<void> {
+  const args = flags._ as string[];
+  const assetId = args[1];
+  const buildId = args[2];
+  const status = (args[3] ?? "built") as "built" | "deployed" | "rolled_back" | "failed";
+  if (!assetId || !buildId) {
+    console.error("Usage: rrde record-deployment <assetId> <buildId> [built|deployed|failed|rolled_back]");
+    process.exit(2);
+  }
+  const { recordDeployment, setAssetStatus } = await import("./store/supabase.js");
+  await recordDeployment({ asset_id: assetId, build_id: buildId, environment: "preview", status });
+  const next = status === "deployed" ? "deployed" : status === "failed" ? "failed" : "built";
+  await setAssetStatus(assetId, next);
+  console.log(`✓ recorded deployment ${buildId} for ${assetId} (status → ${next})`);
+}
+
 async function cmdPull(flags: Flags): Promise<void> {
   const assetId = (flags._ as string[])[1];
   const { getApprovedAsset, listApprovedAssets, setAssetStatus } = await import("./store/supabase.js");
@@ -437,6 +453,8 @@ async function main(): Promise<void> {
       return cmdBrand(flags);
     case "pull":
       return cmdPull(flags);
+    case "record-deployment":
+      return cmdRecordDeployment(flags);
     case "rollback":
       return cmdRollback(flags);
     case "history":
