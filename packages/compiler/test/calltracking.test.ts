@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { normalizeCall } from "../src/calltracking/normalize.js";
+import { callRecordFromCallRail, normalizeCall } from "../src/calltracking/normalize.js";
 import { SimulatedCallRailAdapter } from "../src/calltracking/callrail.js";
 
 describe("call normalization (provider → system of record)", () => {
   it("maps a CallRail call payload to a neutral Lead + RECEIVED event", () => {
-    const { lead, events } = normalizeCall({
+    const record = callRecordFromCallRail({
       id: "CAL12345",
       tracking_number: "+19725550142",
       customer_name: "Jane Doe",
@@ -18,6 +18,7 @@ describe("call normalization (provider → system of record)", () => {
       keywords: "garage floor epoxy",
       start_time: "2026-08-13T22:00:00Z",
     });
+    const { lead, events } = normalizeCall(record);
 
     expect(lead.channel).toBe("CALL");
     expect(lead.provider).toBe("callrail");
@@ -30,13 +31,13 @@ describe("call normalization (provider → system of record)", () => {
   });
 
   it("marks missed calls with a MISSED event and keeps recording flag false", () => {
-    const { lead, events } = normalizeCall({ id: "CAL999", answered: false, start_time: "2026-08-13T22:00:00Z" });
+    const { lead, events } = normalizeCall(callRecordFromCallRail({ id: "CAL999", answered: false, start_time: "2026-08-13T22:00:00Z" }));
     expect(lead.recordingAvailable).toBe(false);
     expect(events.map((e) => e.event)).toEqual(["RECEIVED", "MISSED"]);
   });
 
   it("never copies audio — only a recording_available flag", () => {
-    const { lead } = normalizeCall({ id: "CAL1", recording: true, start_time: "2026-08-13T22:00:00Z" });
+    const { lead } = normalizeCall(callRecordFromCallRail({ id: "CAL1", recording: true, start_time: "2026-08-13T22:00:00Z" }));
     expect(lead.recordingAvailable).toBe(true);
     expect(Object.keys(lead).some((k) => /recording.*url|audio/i.test(k))).toBe(false);
   });

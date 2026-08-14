@@ -1,15 +1,15 @@
 import type { CallRecord, LeadEvent, NormalizedCall } from "./types.js";
 
 /**
- * Normalize a provider call payload into the system-of-record shape.
+ * Provider → system-of-record normalization. Two steps:
  *
- * This is the single place provider-specific call fields map to the neutral
- * Lead + LeadEvents model. It is PURE (no I/O) so it is trivially testable and
- * shared by BOTH the webhook ingestion path and the reconciliation worker.
+ *   1. `callRecordFromCallRail` — maps the raw provider payload into the
+ *      provider-agnostic `CallRecord` (the ONLY place CallRail field names live).
+ *   2. `normalizeCall` — turns a `CallRecord` into the neutral Lead + LeadEvents.
  *
- * Recording policy (V1): store only `recordingAvailable` + the provider call id
- * — never copy the audio into the system of record. Recordings are fetched from
- * the provider on demand by call id.
+ * Both are PURE, so they are shared by the webhook ingestion path AND the
+ * reconciliation worker. Recording policy (V1): store only `recordingAvailable`
+ * + the provider call id — never copy the audio into the system of record.
  */
 
 /** A CallRail-style post-call / list-calls payload (loosely typed). */
@@ -30,39 +30,56 @@ export interface CallRailCallPayload {
   [k: string]: unknown;
 }
 
-export function normalizeCall(
-  payload: CallRailCallPayload,
-  fallbacks: { occurredAt?: string; channel?: "CALL" | "FORM" | "SMS" } = {}
-): NormalizedCall {
-  const occurredAt = payload.start_time ?? fallbacks.occurredAt ?? new Date().toISOString();
-
+export function callRecordFromCallRail(p: CallRailCallPayload): CallRecord {
   const attribution: Record<string, unknown> = {};
-  if (payload.keywords) attribution.keywords = payload.keywords;
-  if (payload.campaign) attribution.campaign = payload.campaign;
-  if (payload.source_name) attribution.source = payload.source_name;
+  if (p.keywords) attribution.keywords = p.keywords;
+  if (p.campaign) attribution.campaign = p.campaign;
+  if (p.source_name) attribution.source = p.source_name;
+
+  return {
+    providerCallId: p.id ?? "",
+    trackingNumber: p.tracking_number,
+    callerName: p.customer_name,
+    callerNumber: p.customer_phone_number,
+    source: p.source_name,
+    landingPage: p.landing_page_url,
+    answered: p.answered,
+    durationSeconds: p.duration,
+    firstTimeCaller: p.first_call,
+    recordingAvailable: Boolean(p.recording),
+    attribution: Object.keys(attribution).length ? attribution : undefined,
+    occurredAt: p.start_time ?? new Date().toISOString(),
+  };
+}
+
+export function normalizeCall(
+  record: CallRecord,
+  fallbacks: { channel?: "CALL" | "FORM" | "SMS" } = {}
+): NormalizedCall {
+  const occurredAt = record.occurredAt;
 
   const lead = {
     channel: fallbacks.channel ?? "CALL",
     provider: "callrail",
-    externalCallId: payload.id,
-    trackingNumber: payload.tracking_number,
-    callerName: payload.customer_name,
-    callerNumber: payload.customer_phone_number,
-    source: payload.source_name,
-    landingPage: payload.landing_page_url,
-    answered: payload.answered,
-    durationSeconds: payload.duration,
-    firstTimeCaller: payload.first_call,
-    recordingAvailable: Boolean(payload.recording),
-    attribution: Object.keys(attribution).length ? attribution : undefined,
+    externalCallId: record.providerCallId || undefined,
+    trackingNumber: record.trackingNumber,
+    callerName: record.callerName,
+    callerNumber: record.callerNumber,
+    source: record.source,
+    landingPage: record.landingPage,
+    answered: record.answered,
+    durationSeconds: record.durationSeconds,
+    firstTimeCaller: record.firstTimeCaller,
+    recordingAvailable: record.recordingAvailable ?? false,
+    attribution: record.attribution,
     occurredAt,
   };
 
-  // Post-call always starts the lead as RECEIVED; a missed/voicemail call is
+  // A post-call event always opens the lead as RECEIVED; a missed call is
   // additionally MISSED. ROUTED/CONTACTED/… are appended later by operators.
   const events: LeadEvent[] = [
     { event: "RECEIVED", occurredAt },
-    ...(payload.answered === false ? [{ event: "MISSED" as const, occurredAt }] : []),
+    ...(record.answered === false ? [{ event: "MISSED" as const, occurredAt }] : []),
   ];
 
   return { lead, events };

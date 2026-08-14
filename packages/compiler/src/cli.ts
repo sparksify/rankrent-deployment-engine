@@ -162,6 +162,23 @@ async function cmdDeploy(flags: Flags, defaultEnv: Environment): Promise<void> {
   const fixture = resolveFixture((flags._ as string[])[1]);
   // Environment: default per command; production requires explicit --production.
   const environment: Environment = flags.production ? "production" : (flags.target as Environment) ?? defaultEnv;
+
+  // Post-build token resolution (tracking phone / lead gateway).
+  const tokens: Record<string, string> = {};
+  if (flags.tracking) tokens["{{TRACKING_PHONE}}"] = flags.tracking as string;
+  else if (flags["resolve-tracking"]) {
+    try {
+      const asset = loadApprovedAsset(fixture);
+      const { getActiveCallTracking } = await import("./store/supabase.js");
+      const ct = await getActiveCallTracking(asset.identity.assetId);
+      if (ct?.tracking_number) tokens["{{TRACKING_PHONE}}"] = ct.tracking_number;
+      else console.warn(`no active call_tracking for ${asset.identity.assetId} — leaving placeholder inert`);
+    } catch (err) {
+      console.warn(`tracking resolution skipped: ${(err as Error).message}`);
+    }
+  }
+  if (flags["lead-gateway"]) tokens["{{LEAD_GATEWAY_ENDPOINT}}"] = flags["lead-gateway"] as string;
+
   const report = await deploySite({
     fixture,
     environment,
@@ -169,6 +186,7 @@ async function cmdDeploy(flags: Flags, defaultEnv: Environment): Promise<void> {
     linkStrategy: flags.strategy as InternalLinkStrategy | undefined,
     origin: flags.origin as string | undefined,
     strictQuality: Boolean(flags["strict-quality"]),
+    tokens: Object.keys(tokens).length ? tokens : undefined,
     now: new Date().toISOString(),
   });
   console.log(`\n=== deploy (${environment}) ===`);
@@ -271,6 +289,50 @@ async function cmdMedia(flags: Flags): Promise<void> {
   } finally {
     await browser.close();
   }
+}
+
+/** Reconcile calls from the provider (guaranteed ingestion, complements webhooks). */
+async function cmdReconcileCalls(flags: Flags): Promise<void> {
+  const assetId = (flags._ as string[])[1];
+  if (!assetId) {
+    console.error("Usage: rrde reconcile-calls <assetId> [--since ISO] [--dry-run]");
+    process.exit(2);
+  }
+  const dryRun = Boolean(flags["dry-run"]);
+  const since = new Date((flags.since as string) ?? (Date.now() - 24 * 3600_000));
+
+  const { CallRailAdapter, SimulatedCallRailAdapter } = await import("./calltracking/callrail.js");
+  const { normalizeCall } = await import("./calltracking/normalize.js");
+  let adapter: CallTrackingAdapter;
+  if (dryRun) {
+    adapter = new SimulatedCallRailAdapter([
+      { providerCallId: "SIM-CALL-1", callerName: "Jane Doe", callerNumber: "+12145550199", answered: true, durationSeconds: 180, recordingAvailable: true, occurredAt: new Date().toISOString() },
+      { providerCallId: "SIM-CALL-2", callerName: "John Smith", callerNumber: "+12145550200", answered: false, occurredAt: new Date().toISOString() },
+    ]);
+  } else {
+    const apiKey = process.env.CALLRAIL_API_KEY, accountId = process.env.CALLRAIL_ACCOUNT_ID;
+    if (!apiKey || !accountId) {
+      console.error("Live reconciliation requires CALLRAIL_API_KEY + CALLRAIL_ACCOUNT_ID (or use --dry-run).");
+      process.exit(2);
+    }
+    adapter = new CallRailAdapter(apiKey, accountId);
+  }
+
+  const { recordLead, recordLeadEvents } = await import("./store/supabase.js");
+  const calls = await adapter.listCalls(since);
+  let created = 0, skipped = 0;
+  for (const call of calls) {
+    const { lead, events } = normalizeCall(call);
+    if (dryRun) {
+      created++;
+      console.log(`  [dry-run] ${lead.callerName ?? lead.callerNumber} ${lead.answered ? "answered" : "missed"} (${lead.durationSeconds ?? 0}s) → ${events.map((e) => e.event).join(", ")}`);
+      continue;
+    }
+    const r = await recordLead(assetId, lead);
+    if (r.created) { await recordLeadEvents(r.id, events); created++; }
+    else skipped++;
+  }
+  console.log(`✓ reconciled ${calls.length} calls since ${since.toISOString()} (${created} new, ${skipped} existing)`);
 }
 
 /** Write a deployment record back to Supabase + advance the asset status. */
@@ -517,6 +579,8 @@ async function main(): Promise<void> {
       return cmdRecordDeployment(flags);
     case "provision-callrail":
       return cmdProvisionCallrail(flags);
+    case "reconcile-calls":
+      return cmdReconcileCalls(flags);
     case "rollback":
       return cmdRollback(flags);
     case "history":

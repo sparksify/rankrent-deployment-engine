@@ -13,6 +13,7 @@ import { runSmoke, waitForReady, type SmokeResult } from "./smoke.js";
 import { FileDeploymentHistory } from "./history.js";
 import { LocalEmulationAdapter, type DeployAdapter, type Environment } from "./adapter.js";
 import { CloudflareStaticAssetsAdapter } from "./cloudflare.js";
+import { resolveTokens } from "./tokens.js";
 import { slugify } from "../util/text.js";
 import type { InternalLinkStrategy } from "../types/blueprint.js";
 
@@ -32,6 +33,8 @@ export interface DeployOptions {
   mode?: "preview" | "production";
   /** Block the run if quality gates fall below threshold. */
   strictQuality?: boolean;
+  /** Post-build token substitutions (e.g. {{TRACKING_PHONE}} → CallRail number). */
+  tokens?: Record<string, string>;
   now: string; // ISO timestamp injected by caller (keeps core testable)
 }
 
@@ -86,6 +89,15 @@ export async function deploySite(opts: DeployOptions): Promise<DeployReport> {
 
   // 6. build
   if (!astroBuild()) return { ok: false, stage: "build", messages: [...messages, "astro build failed"] };
+
+  // 6.5 post-build token resolution (tracking phone / lead gateway)
+  if (opts.tokens) {
+    const tokenReport = resolveTokens(DIST, opts.tokens);
+    messages.push(
+      `tokens: ${tokenReport.filesChanged}/${tokenReport.filesScanned} files updated` +
+        (tokenReport.remainingPlaceholders.length ? ` — UNRESOLVED: ${tokenReport.remainingPlaceholders.join(", ")}` : "")
+    );
+  }
 
   // 7. immutable artifact + build dir (content-addressed)
   let artifact = buildDeploymentArtifact({ asset, bp, model, distDir: DIST, fixture: opts.fixture, mode, qa, builtAt: opts.now });

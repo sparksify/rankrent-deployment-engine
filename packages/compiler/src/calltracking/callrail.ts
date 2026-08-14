@@ -1,6 +1,6 @@
 import type { CallTrackingAdapter } from "./adapter.js";
 import type { CallRecord, ProvisionRequest, TrackingProvision } from "./types.js";
-import { normalizeCall, type CallRailCallPayload } from "./normalize.js";
+import { callRecordFromCallRail, type CallRailCallPayload } from "./normalize.js";
 
 /**
  * CallRail implementation (API v3) — the telephony provider, kept behind
@@ -90,7 +90,7 @@ export class CallRailAdapter implements CallTrackingAdapter {
       `calls.json?date_range=${sinceStr}_${new Date().toISOString().slice(0, 10)}`,
       "GET"
     );
-    return (data.calls ?? []).map((c) => normalizeCall(c).lead as unknown as CallRecord);
+    return (data.calls ?? []).map(callRecordFromCallRail);
   }
 }
 
