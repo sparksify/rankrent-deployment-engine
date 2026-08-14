@@ -16,6 +16,9 @@ import type { Environment } from "./deploy/adapter.js";
 import { resolveDesignSystem } from "./design/registry.js";
 import { runMediaEngine } from "./media/engine.js";
 import { slugify, titleCase } from "./util/text.js";
+import type { ApprovedAsset } from "./contract/types.js";
+import type { CallTrackingAdapter } from "./calltracking/adapter.js";
+import type { TrackingMode } from "./calltracking/types.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, "../../.."); // src -> compiler -> packages -> root
@@ -271,8 +274,7 @@ async function cmdMedia(flags: Flags): Promise<void> {
 }
 
 /** Write a deployment record back to Supabase + advance the asset status. */
-async function cmdRecordDeployment(flags: Flags): Promise<void> {
-  const args = flags._ as string[];
+async function cmdRecordDeployment(flags: Flags): Promise<void> {  const args = flags._ as string[];
   const assetId = args[1];
   const buildId = args[2];
   const status = (args[3] ?? "built") as "built" | "deployed" | "rolled_back" | "failed";
@@ -300,6 +302,64 @@ async function cmdPull(flags: Flags): Promise<void> {
   await setAssetStatus(row.asset_id, "building");
   console.log(`✓ Pulled approved asset "${row.asset_id}" → ${out}`);
   console.log(`  Next: rrde pipeline -- ${out}`);
+}
+
+/** Provision call tracking for an asset (create company/tracker/number, route, webhooks). */
+async function cmdProvisionCallrail(flags: Flags): Promise<void> {
+  const arg = (flags._ as string[])[1];
+  if (!arg) {
+    console.error("Usage: rrde provision-callrail <assetId | fixture> [--destination +1…] [--mode asset_tracking|visitor_attribution] [--dry-run]");
+    process.exit(2);
+  }
+
+  const { getApprovedAsset, recordCallTracking } = await import("./store/supabase.js");
+  const base = process.env.INIT_CWD ?? process.cwd();
+  const filePath = [resolve(base, arg), resolve(process.cwd(), arg), resolve(REPO_ROOT, arg)].find((p) => existsSync(p));
+  let asset: ApprovedAsset;
+  if (filePath) {
+    asset = loadApprovedAsset(filePath);
+  } else {
+    const row = await getApprovedAsset(arg);
+    if (!row) { console.error(`No approved asset "${arg}" in Supabase`); process.exit(1); }
+    asset = row.asset;
+  }
+
+  const assetId = asset.identity.assetId;
+  const mode = (flags.mode as TrackingMode) ?? "asset_tracking";
+  const destination =
+    (flags.destination as string) ?? process.env.CALLTRACKING_DESTINATION ?? "+15555550142"; // test destination until a renter is signed
+  const dryRun = Boolean(flags["dry-run"]);
+
+  const { CallRailAdapter, SimulatedCallRailAdapter } = await import("./calltracking/callrail.js");
+  let adapter: CallTrackingAdapter;
+  if (dryRun) {
+    adapter = new SimulatedCallRailAdapter();
+  } else {
+    const apiKey = process.env.CALLRAIL_API_KEY;
+    const accountId = process.env.CALLRAIL_ACCOUNT_ID;
+    if (!apiKey || !accountId) {
+      console.error("Live provisioning requires CALLRAIL_API_KEY + CALLRAIL_ACCOUNT_ID (or use --dry-run).");
+      process.exit(2);
+    }
+    adapter = new CallRailAdapter(apiKey, accountId);
+  }
+
+  const bp = generateBlueprint(asset);
+  const provision = await adapter.provision({
+    assetId,
+    assetName: asset.content?.brandName ?? bp.brand.siteName,
+    serviceArea: bp.business.serviceAreaLabel,
+    destinationNumber: destination,
+    mode,
+    webhookUrl: process.env.CALLRAIL_WEBHOOK_URL,
+  });
+
+  if (!dryRun) await recordCallTracking(assetId, provision);
+
+  console.log(`✓ ${dryRun ? "[dry-run] " : ""}tracking provisioned for ${assetId}`);
+  console.log(`  number:   ${provision.trackingNumber}`);
+  console.log(`  routes →  ${provision.destinationNumber} (${provision.mode})`);
+  console.log(`  tracker:  ${provision.trackerId} · company: ${provision.companyId} · webhooks: ${provision.webhookIds.length}`);
 }
 
 async function cmdBrand(flags: Flags): Promise<void> {  const asset = loadApprovedAsset(resolveFixture((flags._ as string[])[1]));
@@ -455,6 +515,8 @@ async function main(): Promise<void> {
       return cmdPull(flags);
     case "record-deployment":
       return cmdRecordDeployment(flags);
+    case "provision-callrail":
+      return cmdProvisionCallrail(flags);
     case "rollback":
       return cmdRollback(flags);
     case "history":
