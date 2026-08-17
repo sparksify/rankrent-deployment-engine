@@ -19,3 +19,5 @@ deployments/
 # Regenerable screenshot captures (reproduce with scripts/shoot.mjs)
 docs/audit/*.png
 docs/visual-qa/*.png
+
+.env
